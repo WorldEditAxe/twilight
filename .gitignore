@@ -1,0 +1,24 @@
+/target/
+/examples/raytracer/out/*.log
+
+# Local: session logs, sandbox build trees, benchmark library copies
+.claude/
+/examples/.sb-build-*/
+/bench/results/**/*.libs/
+
+# Local: old agent working copies of the Vulkan layer, benchmark output
+/vulkan-base/
+/vulkan-bc/
+/vulkan-bc.base/
+/vulkan-bc.patch
+/vulkan-fmt/
+/vulkan-fmt-base/
+/vulkan-mesh/
+/vulkan-wasm/
+/bench/results/
+__pycache__/
+/bench/games/*/results/
+/bench/micro/results/
+*.orig
+*.rej
+/bench/micro/**/build/

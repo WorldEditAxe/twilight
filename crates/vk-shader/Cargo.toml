@@ -1,0 +1,19 @@
+[package]
+name = "vk-shader"
+description = "SPIR-V (Vulkan environment) to WGSL for the Vulkan emulator, over gl-shader's SPIR-V frontend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[features]
+# Tests that validate the generated WGSL with Tint, through Dawn (libwebgpu_dawn.so from $DAWN_DIR/lib).
+dawn = ["dep:gpu", "dep:gpu-dawn"]
+
+[dependencies]
+gl-shader = { workspace = true }
+gpu = { workspace = true, optional = true }
+gpu-dawn = { workspace = true, optional = true }
+
+[lints]
+workspace = true

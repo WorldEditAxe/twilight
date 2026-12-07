@@ -1,0 +1,8 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+layout(local_size_x = 2) in;
+taskPayloadSharedEXT vec4 payload[2];
+void main() {
+    payload[gl_LocalInvocationIndex] = vec4(gl_WorkGroupID, float(gl_LocalInvocationIndex));
+    EmitMeshTasksEXT(2, 1, 1);
+}

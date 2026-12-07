@@ -1,0 +1,5 @@
+{ "id": "0ad", "title": "0 A.D. 0.28 (skirmish with PetraBot AIs, fixed camera, very high settings, MSAA 4x)", "apis": ["gl", "vk"], "size": [1280, 720],
+  "frames": { "warmup": 300, "measure": 1500 }, "timeout": 420, "shot": 1000,
+  "bytes": 1820944888, "license": "GPL-2.0+ (code), CC-BY-SA 3.0 (art)",
+  "tags_vk": ["DI off"],
+  "env_gl": { "SDL_DYNAMIC_API": "{sdl}" } }

@@ -1,0 +1,2 @@
+{ "id": "vkquake", "title": "vkQuake: timedemo demo1 (Vulkan calibration, the earlier native-vs-Twilight reference)", "apis": ["vk"], "tags": ["calibration"],
+  "size": [1280, 720], "frames": { "warmup": 100, "measure": 650 }, "timeout": 180, "license": "GPL" }

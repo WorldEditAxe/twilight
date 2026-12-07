@@ -1,0 +1,48 @@
+; A store into a component of a vector variable picked by a value of the run (the graphicsfuzz case
+; `create-color-in-do-while-for-loop`: the driver's compiler wrote the first component when an array was stored at the same
+; index): the vector is written whole.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+     %v2float = OpTypeVector %float 2
+      %block = OpTypeStruct %int %float %float
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+      %p_int = OpTypePointer StorageBuffer %int
+    %p_float = OpTypePointer StorageBuffer %float
+   %p_fn_v2 = OpTypePointer Function %v2float
+   %p_fn_f = OpTypePointer Function %float
+         %i0 = OpConstant %int 0
+         %i1 = OpConstant %int 1
+         %i2 = OpConstant %int 2
+         %f0 = OpConstant %float 0
+         %f1 = OpConstant %float 1
+      %zero2 = OpConstantComposite %v2float %f0 %f0
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %v = OpVariable %p_fn_v2 Function
+         %pi = OpAccessChain %p_int %buf %i0
+        %idx = OpLoad %int %pi
+               OpStore %v %zero2
+        %acc = OpAccessChain %p_fn_f %v %idx
+               OpStore %acc %f1
+        %vec = OpLoad %v2float %v
+          %x = OpCompositeExtract %float %vec 0
+          %y = OpCompositeExtract %float %vec 1
+         %p1 = OpAccessChain %p_float %buf %i1
+               OpStore %p1 %x
+         %p2 = OpAccessChain %p_float %buf %i2
+               OpStore %p2 %y
+               OpReturn
+               OpFunctionEnd

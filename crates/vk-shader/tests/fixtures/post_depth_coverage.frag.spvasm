@@ -1,0 +1,38 @@
+; A fragment shader with early fragment tests and post-depth coverage that colors its fragment by the number of samples in gl_SampleMaskIn[0].
+               OpCapability Shader
+               OpCapability SampleMaskPostDepthCoverage
+               OpExtension "SPV_KHR_post_depth_coverage"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %out %mask
+               OpExecutionMode %main OriginUpperLeft
+               OpExecutionMode %main EarlyFragmentTests
+               OpExecutionMode %main PostDepthCoverage
+               OpDecorate %out Location 0
+               OpDecorate %mask BuiltIn SampleMask
+               OpDecorate %mask Flat
+       %void = OpTypeVoid
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+         %fn = OpTypeFunction %void
+     %uint_1 = OpConstant %uint 1
+      %int_0 = OpConstant %int 0
+   %float_16 = OpConstant %float 0.0625
+    %arr_int = OpTypeArray %int %uint_1
+   %mask_ptr = OpTypePointer Input %arr_int
+       %mask = OpVariable %mask_ptr Input
+ %int_ptr_in = OpTypePointer Input %int
+    %out_ptr = OpTypePointer Output %v4float
+        %out = OpVariable %out_ptr Output
+       %main = OpFunction %void None %fn
+      %label = OpLabel
+          %p = OpAccessChain %int_ptr_in %mask %int_0
+          %m = OpLoad %int %p
+          %n = OpBitCount %int %m
+          %f = OpConvertSToF %float %n
+          %s = OpFMul %float %f %float_16
+          %c = OpCompositeConstruct %v4float %s %s %s %s
+               OpStore %out %c
+               OpReturn
+               OpFunctionEnd

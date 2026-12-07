@@ -1,0 +1,4 @@
+vkBuildAccelerationStructuresKHR: pointer to pointer ppBuildRangeInfos
+vkCmdBuildAccelerationStructuresIndirectKHR: pointer to pointer ppMaxPrimitiveCounts
+vkCmdBuildAccelerationStructuresKHR: pointer to pointer ppBuildRangeInfos
+vkGetMemoryRemoteAddressNV: parameter pAddress of kind ptr

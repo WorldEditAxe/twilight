@@ -1,0 +1,89 @@
+; An image read of a 64-bit integer image without a format (the CTS robustness2 'no_fmt_qual' r64i null descriptor case): the alpha of the texel is the bound view's, zero without one.
+               OpCapability Shader
+               OpCapability StorageImageExtendedFormats
+               OpCapability Int64ImageEXT
+               OpCapability StorageImageReadWithoutFormat
+               OpCapability Int64
+               OpCapability LongVectorEXT
+               OpExtension "SPV_KHR_variable_pointers"
+               OpExtension "SPV_KHR_storage_buffer_storage_class"
+               OpExtension "SPV_EXT_shader_image_int64"
+               OpExtension "SPV_EXT_shader_image_int64"
+               OpExtension "SPV_EXT_long_vector"
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %2 "main" %gl_GlobalInvocationID %4 %5
+               OpExecutionMode %2 LocalSize 1 1 1
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+               OpDecorate %4 DescriptorSet 0
+               OpDecorate %4 Binding 0
+               OpDecorate %_runtimearr_v4ulong ArrayStride 32
+               OpMemberDecorate %_struct_7 0 Offset 0
+               OpDecorate %_struct_7 Block
+               OpDecorate %5 DescriptorSet 0
+               OpDecorate %5 Binding 1
+       %void = OpTypeVoid
+          %9 = OpTypeFunction %void
+       %long = OpTypeInt 64 1
+      %ulong = OpTypeInt 64 0
+     %v4long = OpTypeVector %long 4
+     %v3long = OpTypeVector %long 3
+     %v2long = OpTypeVector %long 2
+    %v4ulong = OpTypeVector %ulong 4
+    %v3ulong = OpTypeVector %ulong 3
+    %v2ulong = OpTypeVector %ulong 2
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+    %v5float = OpTypeVector %float 5
+      %v5int = OpTypeVector %int 5
+     %v5uint = OpTypeVector %uint 5
+     %v5long = OpTypeVector %long 5
+    %v5ulong = OpTypeVector %ulong 5
+    %v4float = OpTypeVector %float 4
+    %v3float = OpTypeVector %float 3
+    %v2float = OpTypeVector %float 2
+      %v4int = OpTypeVector %int 4
+      %v3int = OpTypeVector %int 3
+      %v2int = OpTypeVector %int 2
+     %v4uint = OpTypeVector %uint 4
+     %v3uint = OpTypeVector %uint 3
+     %v2uint = OpTypeVector %uint 2
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+         %36 = OpTypeImage %ulong 2D 0 0 0 2 Unknown
+%_ptr_UniformConstant_36 = OpTypePointer UniformConstant %36
+          %4 = OpVariable %_ptr_UniformConstant_36 UniformConstant
+     %int_60 = OpConstant %int 60
+     %int_16 = OpConstant %int 16
+     %uint_0 = OpConstant %uint 0
+%_runtimearr_v4ulong = OpTypeRuntimeArray %v4ulong
+  %_struct_7 = OpTypeStruct %_runtimearr_v4ulong
+%_ptr_StorageBuffer__struct_7 = OpTypePointer StorageBuffer %_struct_7
+          %5 = OpVariable %_ptr_StorageBuffer__struct_7 StorageBuffer
+   %uint_0_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_3 = OpConstant %uint 3
+%_ptr_StorageBuffer_ulong = OpTypePointer StorageBuffer %ulong
+%_ptr_StorageBuffer_v4ulong = OpTypePointer StorageBuffer %v4ulong
+%_ptr_Function_int = OpTypePointer Function %int
+          %2 = OpFunction %void None %9
+         %48 = OpLabel
+         %49 = OpVariable %_ptr_Function_int Function
+         %50 = OpLoad %v3uint %gl_GlobalInvocationID
+         %51 = OpCompositeExtract %uint %50 0
+         %52 = OpBitcast %int %51
+         %53 = OpCompositeExtract %uint %50 1
+         %54 = OpBitcast %int %53
+         %55 = OpCompositeConstruct %v2int %52 %54
+         %56 = OpIMul %int %54 %int_60
+         %57 = OpIAdd %int %56 %52
+               OpStore %49 %57
+         %58 = OpLoad %36 %4
+         %59 = OpLoad %int %49
+         %68 = OpImageRead %v4ulong %58 %55
+         %60 = OpAccessChain %_ptr_StorageBuffer_v4ulong %5 %uint_0 %59
+               OpStore %60 %68
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,54 @@
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability Int64Atomics
+               OpCapability Int64ImageEXT
+               OpCapability ShaderNonUniform
+               OpCapability StorageImageArrayNonUniformIndexing
+               OpExtension "SPV_EXT_shader_image_int64"
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %4 "main" %11 %20
+               OpExecutionMode %4 LocalSize 1 1 1
+               OpDecorate %11 BuiltIn GlobalInvocationId
+               OpDecorate %20 Binding 0
+               OpDecorate %20 DescriptorSet 0
+               OpDecorate %22 NonUniform
+               OpDecorate %24 NonUniform
+               OpDecorate %31 NonUniform
+          %2 = OpTypeVoid
+          %3 = OpTypeFunction %2
+          %6 = OpTypeInt 32 0
+          %7 = OpTypePointer Function %6
+          %9 = OpTypeVector %6 3
+         %10 = OpTypePointer Input %9
+         %11 = OpVariable %10 Input
+         %12 = OpConstant %6 0
+         %40 = OpConstant %6 20
+         %13 = OpTypePointer Input %6
+         %16 = OpTypeInt 64 0
+         %17 = OpTypeImage %16 2D 0 0 0 2 R64ui
+         %18 = OpTypeArray %17 %40
+         %19 = OpTypePointer UniformConstant %18
+         %20 = OpVariable %19 UniformConstant
+         %23 = OpTypePointer UniformConstant %17
+         %25 = OpTypeInt 32 1
+         %26 = OpTypeVector %25 2
+         %27 = OpConstant %25 0
+         %28 = OpConstantComposite %26 %27 %27
+         %29 = OpConstant %16 81985529216487135
+         %30 = OpTypePointer Image %16
+         %32 = OpConstant %6 1
+         %34 = OpConstantComposite %9 %32 %32 %32
+          %4 = OpFunction %2 None %3
+          %5 = OpLabel
+          %8 = OpVariable %7 Function
+         %14 = OpAccessChain %13 %11 %12
+         %15 = OpLoad %6 %14
+               OpStore %8 %15
+         %21 = OpLoad %6 %8
+         %22 = OpCopyObject %6 %21
+         %24 = OpAccessChain %23 %20 %22
+         %31 = OpImageTexelPointer %30 %24 %28 %12
+         %33 = OpAtomicOr %16 %31 %32 %12 %29
+               OpReturn
+               OpFunctionEnd

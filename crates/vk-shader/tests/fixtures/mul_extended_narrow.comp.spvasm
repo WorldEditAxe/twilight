@@ -1,0 +1,93 @@
+; OpSMulExtended and OpUMulExtended on 8, 16 and 64 bits give the low and the high half of the product at the width
+; of the operands (the CTS's `spirv_assembly.instruction.compute.mul_extended.*`), not those of a 32-bit product.
+               OpCapability Shader
+               OpCapability Int8
+               OpCapability Int16
+               OpCapability Int64
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 12
+               OpMemberDecorate %block 4 Offset 16
+               OpMemberDecorate %block 5 Offset 20
+               OpMemberDecorate %block 6 Offset 24
+               OpMemberDecorate %block 7 Offset 28
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+       %char = OpTypeInt 8 1
+      %uchar = OpTypeInt 8 0
+      %short = OpTypeInt 16 1
+     %ushort = OpTypeInt 16 0
+       %ulong = OpTypeInt 64 0
+       %long = OpTypeInt 64 1
+      %s8s8 = OpTypeStruct %char %char
+      %u16u16 = OpTypeStruct %ushort %ushort
+      %u64u64 = OpTypeStruct %ulong %ulong
+      %s64s64 = OpTypeStruct %long %long
+      %block = OpTypeStruct %uint %uint %uint %uint %uint %uint %uint %uint
+        %ptr = OpTypePointer StorageBuffer %block
+       %pu32 = OpTypePointer StorageBuffer %uint
+        %buf = OpVariable %ptr StorageBuffer
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+         %c5 = OpConstant %int 5
+         %c6 = OpConstant %int 6
+         %c7 = OpConstant %int 7
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pa = OpAccessChain %pu32 %buf %c0
+          %a = OpLoad %uint %pa
+         %pb = OpAccessChain %pu32 %buf %c1
+          %b = OpLoad %uint %pb
+         %a8 = OpSConvert %char %a
+         %b8 = OpSConvert %char %b
+        %m8 = OpSMulExtended %s8s8 %a8 %b8
+        %m8lo = OpCompositeExtract %char %m8 0
+        %m8hi = OpCompositeExtract %char %m8 1
+        %m8lo32 = OpSConvert %int %m8lo
+        %m8hi32 = OpSConvert %int %m8hi
+        %m8lou = OpBitcast %uint %m8lo32
+        %m8hiu = OpBitcast %uint %m8hi32
+         %p2 = OpAccessChain %pu32 %buf %c2
+               OpStore %p2 %m8lou
+         %p3 = OpAccessChain %pu32 %buf %c3
+               OpStore %p3 %m8hiu
+        %a16 = OpUConvert %ushort %a
+        %b16 = OpUConvert %ushort %b
+       %m16 = OpUMulExtended %u16u16 %a16 %b16
+       %m16lo = OpCompositeExtract %ushort %m16 0
+       %m16hi = OpCompositeExtract %ushort %m16 1
+       %m16lo32 = OpUConvert %uint %m16lo
+       %m16hi32 = OpUConvert %uint %m16hi
+         %p4 = OpAccessChain %pu32 %buf %c4
+               OpStore %p4 %m16lo32
+         %p5 = OpAccessChain %pu32 %buf %c5
+               OpStore %p5 %m16hi32
+        %a64 = OpUConvert %ulong %a
+        %b64 = OpUConvert %ulong %b
+       %m64 = OpUMulExtended %u64u64 %a64 %b64
+       %m64hi = OpCompositeExtract %ulong %m64 1
+       %m64hi32 = OpUConvert %uint %m64hi
+         %p6 = OpAccessChain %pu32 %buf %c6
+               OpStore %p6 %m64hi32
+       %sa64 = OpSConvert %long %a
+       %sb64 = OpSConvert %long %b
+       %sm64 = OpSMulExtended %s64s64 %sa64 %sb64
+       %sm64hi = OpCompositeExtract %long %sm64 1
+       %sm64hi32 = OpSConvert %int %sm64hi
+       %sm64hiu = OpBitcast %uint %sm64hi32
+         %p7 = OpAccessChain %pu32 %buf %c7
+               OpStore %p7 %sm64hiu
+               OpReturn
+               OpFunctionEnd

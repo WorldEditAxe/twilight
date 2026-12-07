@@ -1,0 +1,9 @@
+{
+  global:
+    gl*;
+    egl*;
+    glX*;
+    twilight_*;
+  local:
+    *;
+};

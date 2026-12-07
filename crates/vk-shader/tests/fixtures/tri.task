@@ -1,0 +1,10 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+layout(local_size_x = 2) in;
+struct P { vec4 v; uint n; };
+taskPayloadSharedEXT P payload;
+void main() {
+    payload.v = vec4(1.0, 2.0, 3.0, 4.0);
+    payload.n = gl_WorkGroupID.x;
+    EmitMeshTasksEXT(2, 1, 1);
+}

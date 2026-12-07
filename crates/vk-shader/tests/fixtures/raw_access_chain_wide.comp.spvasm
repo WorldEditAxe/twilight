@@ -1,0 +1,42 @@
+; OpRawAccessChainNV (SPV_NV_raw_access_chains): a vector of 64-bit integers (an array of two-word values in WGSL) loaded per
+; element, whose range check cannot be a `select` of the whole vector.
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability RawAccessChainsNV
+               OpExtension "SPV_NV_raw_access_chains"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %inputBuffer %outputBuffer
+               OpExecutionMode %main LocalSize 32 1 1
+               OpDecorate %gl_LocalInvocationID BuiltIn LocalInvocationId
+               OpDecorate %TypeStructUint Block
+               OpMemberDecorate %TypeStructUint 0 Offset 0
+               OpDecorate %outputBuffer DescriptorSet 1
+               OpDecorate %outputBuffer Binding 0
+               OpDecorate %inputBuffer DescriptorSet 0
+               OpDecorate %inputBuffer Binding 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+      %ulong = OpTypeInt 64 0
+    %v2ulong = OpTypeVector %ulong 2
+     %v3uint = OpTypeVector %uint 3
+         %fn = OpTypeFunction %void
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%_ptr_Input_uint = OpTypePointer Input %uint
+%gl_LocalInvocationID = OpVariable %_ptr_Input_v3uint Input
+%TypeStructUint = OpTypeStruct %uint
+%TypePointerBuffer = OpTypePointer StorageBuffer %TypeStructUint
+%_ptr_Storage_v2ulong = OpTypePointer StorageBuffer %v2ulong
+%outputBuffer = OpVariable %TypePointerBuffer StorageBuffer
+%inputBuffer = OpVariable %TypePointerBuffer StorageBuffer
+     %uint_0 = OpConstant %uint 0
+    %uint_16 = OpConstant %uint 16
+       %main = OpFunction %void None %fn
+  %mainLabel = OpLabel
+    %localPtr = OpAccessChain %_ptr_Input_uint %gl_LocalInvocationID %uint_0
+      %local = OpLoad %uint %localPtr
+    %pointer = OpRawAccessChainNV %_ptr_Storage_v2ulong %inputBuffer %uint_16 %local %uint_0 RobustnessPerElementNV
+      %value = OpLoad %v2ulong %pointer Aligned 8
+%storePointer = OpRawAccessChainNV %_ptr_Storage_v2ulong %outputBuffer %uint_16 %local %uint_0 RobustnessPerElementNV
+               OpStore %storePointer %value Aligned 8
+               OpReturn
+               OpFunctionEnd

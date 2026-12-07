@@ -1,0 +1,3 @@
+{ "id": "supertuxkart", "title": "SuperTuxKart 1.5 (AI race, black_forest, max graphics)", "apis": ["gl"], "size": [1280, 720],
+  "frames": { "warmup": 300, "measure": 2000 }, "timeout": 420, "shot": 1500,
+  "bytes": 735211939, "license": "GPL-3.0+ (code), CC-BY-SA / CC0 (assets)" }

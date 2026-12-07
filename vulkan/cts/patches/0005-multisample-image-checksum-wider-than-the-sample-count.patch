@@ -1,0 +1,15 @@
+diff --git a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleImageTests.cpp b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleImageTests.cpp
+index 3994a06..aabfc18 100644
+--- a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleImageTests.cpp
++++ b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleImageTests.cpp
+@@ -1228,7 +1228,9 @@ tcu::TestStatus test(Context &context, const CaseDef caseDef)
+         const Unique<VkSampler> colorSampler(makeSampler(vk, device));
+ 
+         // Checksum image
+-        const VkFormat checksumFormat = VK_FORMAT_R8G8_UINT;
++        // The counts are stored per texel: with 64 samples and 4 layers a texel that is all one color counts 256, which an
++        // 8-bit channel wraps to 0 (a sum of 0 is then reported as incorrect samples).
++        const VkFormat checksumFormat = VK_FORMAT_R16G16_UINT;
+         const Unique<VkImage> checksumImage(
+             makeImage(vk, device, checksumFormat, caseDef.renderSize, 1u, VK_SAMPLE_COUNT_1_BIT,
+                       VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT));

@@ -1,0 +1,36 @@
+diff --git a/external/vulkancts/modules/vulkan/cooperative_vector/vktCooperativeVectorBasicTests.cpp b/external/vulkancts/modules/vulkan/cooperative_vector/vktCooperativeVectorBasicTests.cpp
+index 0aa6086..a5aeac3 100644
+--- a/external/vulkancts/modules/vulkan/cooperative_vector/vktCooperativeVectorBasicTests.cpp
++++ b/external/vulkancts/modules/vulkan/cooperative_vector/vktCooperativeVectorBasicTests.cpp
+@@ -3760,6 +3760,31 @@ tcu::TestStatus CooperativeVectorTestInstance::iterate(void)
+                         {
+                             int64_t inputC = getDataIntOffsetIndex(ptrs[2], dataTypes[2], biasOffset2, o);
+                             outArray[o] += inputC;
++                            // The shader adds in the width of the output type: a negative bias that is stored as an unsigned
++                            // word (rand & 0xff) - 128 wraps there, and the reference has to wrap too before the activation.
++                            switch (dataTypes[3])
++                            {
++                            case VK_COMPONENT_TYPE_UINT8_KHR:
++                                outArray[o] = (uint8_t)outArray[o];
++                                break;
++                            case VK_COMPONENT_TYPE_SINT8_KHR:
++                                outArray[o] = (int8_t)outArray[o];
++                                break;
++                            case VK_COMPONENT_TYPE_UINT16_KHR:
++                                outArray[o] = (uint16_t)outArray[o];
++                                break;
++                            case VK_COMPONENT_TYPE_SINT16_KHR:
++                                outArray[o] = (int16_t)outArray[o];
++                                break;
++                            case VK_COMPONENT_TYPE_UINT32_KHR:
++                                outArray[o] = (uint32_t)outArray[o];
++                                break;
++                            case VK_COMPONENT_TYPE_SINT32_KHR:
++                                outArray[o] = (int32_t)outArray[o];
++                                break;
++                            default:
++                                break;
++                            }
+                         }
+                     };
+ 

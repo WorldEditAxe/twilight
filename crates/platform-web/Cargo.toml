@@ -1,0 +1,20 @@
+[package]
+name = "platform-web"
+description = "The browser build: one wasm cdylib exporting the OpenGL and Vulkan entry points over WebGPU (JS loader and facades in js/)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gpu.workspace = true
+gl-core.workspace = true
+gl-api.workspace = true
+gpu-web.workspace = true
+vk-api.workspace = true
+vk-types.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,43 @@
+; Copied from the Vulkan CTS (vktBindingDescriptorHeapTests.cpp, SpirvTestType::UntypedArrayLength)
+               OpCapability Shader
+               OpCapability UntypedPointersKHR
+               OpCapability DescriptorHeapEXT
+               OpExtension "SPV_KHR_untyped_pointers"
+               OpExtension "SPV_EXT_descriptor_heap"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %1 "main" %2
+               OpExecutionMode %1 LocalSize 1 1 1
+               OpDecorate %3 SpecId 0
+               OpDecorate %2 BuiltIn ResourceHeapEXT
+               OpMemberDecorateIdEXT %4 0 OffsetIdEXT %3
+               OpDecorate %5 ArrayStride 16
+               OpMemberDecorate %6 0 Offset 0
+               OpMemberDecorate %6 1 Offset 16
+               OpDecorate %6 Block
+          %7 = OpTypeVoid
+          %8 = OpTypeFunction %7
+          %9 = OpTypeInt 32 0
+         %10 = OpConstant %9 51966
+         %11 = OpConstant %9 0
+          %3 = OpSpecConstant %9 64
+         %12 = OpTypeUntypedPointerKHR UniformConstant
+         %13 = OpTypeUntypedPointerKHR StorageBuffer
+         %14 = OpTypeVector %9 4
+          %5 = OpTypeRuntimeArray %14
+          %6 = OpTypeStruct %14 %5
+         %15 = OpTypePointer StorageBuffer %6
+         %16 = OpTypePointer StorageBuffer %14
+         %17 = OpTypeBufferEXT StorageBuffer
+          %4 = OpTypeStruct %17
+          %2 = OpUntypedVariableKHR %12 UniformConstant
+          %1 = OpFunction %7 None %8
+         %18 = OpLabel
+         %19 = OpUntypedAccessChainKHR %12 %4 %2 %11
+         %20 = OpBufferPointerEXT %15 %19
+         %21 = OpUntypedAccessChainKHR %13 %6 %20
+         %22 = OpUntypedArrayLengthKHR %9 %6 %21 1
+         %23 = OpCompositeConstruct %14 %22 %11 %11 %11
+         %24 = OpAccessChain %16 %20 %11
+               OpStore %24 %23
+               OpReturn
+               OpFunctionEnd

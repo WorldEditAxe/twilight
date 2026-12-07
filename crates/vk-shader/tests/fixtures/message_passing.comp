@@ -1,0 +1,19 @@
+#version 450
+#extension GL_KHR_memory_scope_semantics : require
+// The message passing of the CTS's memory model tests between invocations of different workgroups: a payload image written,
+// then a guard set with a release at queue family scope; the partner acquires the guard and reads the payload.
+layout(local_size_x = 4) in;
+layout(set = 0, binding = 0, r32f) uniform image2D payload;
+layout(set = 0, binding = 1, r32ui) uniform uimage2D guard;
+layout(set = 0, binding = 2) buffer Fail { uint x[]; } fail;
+void main() {
+    ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 partner = ivec2(63, 0) - at;
+    imageStore(payload, at, vec4(float(at.x), 0, 0, 0));
+    imageAtomicExchange(guard, at, 1u, gl_ScopeQueueFamily, gl_StorageSemanticsImage, gl_SemanticsRelease | gl_SemanticsMakeAvailable);
+    bool skip = imageAtomicExchange(guard, partner, 2u, gl_ScopeQueueFamily, gl_StorageSemanticsImage, gl_SemanticsAcquire | gl_SemanticsMakeVisible) == 0u;
+    float r = imageLoad(payload, partner).x;
+    if (!skip && r != float(partner.x)) {
+        fail.x[at.x] = 1u;
+    }
+}

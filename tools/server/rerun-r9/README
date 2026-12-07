@@ -1,0 +1,54 @@
+r9: combined full verification run of master ecd19a7 (baseline ~/baseline/ecd19a7, README there), 2026-10-04 04:07-06:35 UTC,
+plus alone reruns. Compared with r8 (master cb84dcf, ~/rerun-r8) using the r8 an/ scripts.
+
+Phase 1  launch.sh   04:07-04:45, 38.6 min (r8 49.8), run-suites peak 15.6 GiB (r8 21.0): KHR-GL46 11.3 min (7 jobs), Piglit
+                     core+compat 27.3 min (pool 6, -j 6), WebGL dEQP-GLES3 27.3 min + conformance2 8.3 min alongside.
+Phase 2  phase2.sh   04:45-06:11: ES via glcts (gles2 193 s, gles3 512 s, gles31 1129 s; KHR-GLES2/3/31/32/EXT 14/100/114/87/76 s),
+                     NoContext 1 s, KHR-Single 2131 s, WebGL 1 355 s, dEQP-EGL 355 s, Piglit glx@ 19 s.
+                     dEQP-EGL runner changed vs r8 (coordinator request, before the EGL step): egl-run.sh is chunked (40 cases per
+                     deqp-egl, MemoryMax=4G, MemorySwapMax=0; copy of ~/v-r10/egl-chunk.sh) because in-process deqp-egl leaks tens of
+                     MB per case (pre-existing). The r8-style per-group runner is kept as egl-run-group.sh (unused).
+Phase 3  phase3.sh (06:11; its inline Python lost its quotes when written, so only Piglit alone + bitonic ran; the phase3.times
+                     lines with a directory listing / 0 s are that broken run), then phase3b.sh 06:12-06:33 (all other steps; its
+                     0-2 s steps are real short runs of 1-4 cases), + alone/piglit-skip (the 46 pass->skip, 06:35).
+                     Non-pass list sizes (lists/nonpass-counts.txt): EGL 0, ES 0 except KHR-GLES31 1, KHR-GL46 1, NoContext 0,
+                     KHR-Single 2, supplement 0, Piglit 7, WebGL gles3 0, conf2 4, webgl1 17.
+                     KHR-Single supplement (352 enhanced_layouts dvec cases): khrx/single-supp, 19 s, 352/352 Pass.
+Memory   mem.log (builds.slice every 20 s): peak during r9 phases 19.5 GiB (05:07, dEQP-GLES31); 21.15 GiB at 05:43 while another
+         agent ran a targeted dEQP-EGL run on this baseline during KHR-Single (not part of r9).
+
+Results (final = alone substituted)          r8                                  r9
+  KHR-GL46                      19,489 P / 0 F / 2 T / 223 NS        19,490 P / 1 F / 0 T / 223 NS
+  Piglit core+compat            42,770 P / 20 F / 8 T                42,738 P / 7 F / 0 T  (skip +46)
+  Piglit glx@                   115 P / 0 F / 8 skip                 115 P / 0 F / 8 skip
+  WebGL dEQP-GLES3 (pages)      757 / 759                            759 / 759
+  WebGL conformance2 (pages)    1027 / 1029 (run-all)                1027 / 1029 (same 2 failing + 2 jsdom-error pages)
+  WebGL 1 (pages, wgc strict)   781 / 875 (run-all 791)              858 / 875 (run-all 867)
+  dEQP-GLES2                    16,981 P / 2 F                       16,986 P / 0 F
+  dEQP-GLES3                    44,682 P / 1 F / 5 T                 44,688 P / 0 F / 0 T
+  dEQP-GLES31                   37,606 P / 145 F                     37,751 P / 0 F
+  KHR-GLES2/3/31/32 fails       0 / 51 / 30 / 9                      0 / 0 / 1 / 0
+  KHR-GLESEXT                   10 P / 1 C / 1086 NS                 1095 P / 0 / 2 NS
+  KHR-NoContext                 22 / 22                              22 / 22
+  KHR-Single-GL46 (+supp)       10,243 P / 243 F / 4 T (+352 P)      10,490 P (2 T in full run, pass alone) (+352 P)
+  dEQP-EGL                      1,722 P / 230 F / 20 C / 1811 NS     3,029 P / 0 F / 0 C / 755 NS (5 QW)
+
+Confirmed regressions (deterministic alone):
+  KHR-GL46.shader_atomic_counters.negative-large-offset, KHR-GLES31.core.shader_atomic_counters.negative-large-offset: 725115b moved
+    the "atomic counter offset beyond MAX_ATOMIC_COUNTER_BUFFER_SIZE" error from compile to link time; the test needs a compile error.
+  Piglit compat, 7 fails: gl-1.0-swapbuffers-behavior, gl-1.0-drawbuffer-modes, gl-1.0-front-invalidate-back,
+    fcc-front-buffer-distraction, fbo-blit-check-limits, fbo-sys-blit, fbo-sys-sub-blit: e5b42fa made EGL pbuffers shared
+    single-buffered drawables (front and back of the surfaceless window are no longer separate).
+  Piglit 46 pass->skip "Failed to create a compat profile" (42 glsl-1.40 compiler@arb_compatibility, arb_draw_indirect-draw-*-compat,
+    drawid-single-draw-display-list, glsl-1.40-compat built-in-constants): e5b42fa makes every GL 3.1 eglCreateContext a core
+    profile (no GL_ARB_compatibility); Piglit asks for 3.1 + ARB_compatibility.
+  (Coordinator: atomic counters + pbuffer double-buffering fixed on master b6b423c.)
+Flakes: KHR-Single partitioned.graphics.subgroupmul_dvec2 / _vec4 Timeout in full run, Pass alone.
+Remaining non-pass (not regressions): conformance2 4 pages (no-experimental-webgl2, npot-video-sizing, origin-clean offscreencanvas,
+  pbo-texture-uploads: jsdom / video / cross-origin harness limits); WebGL 1 17 pages: 10 video (image_bitmap_from_video x7,
+  texture-corner-case-videos, texture-npot-video, video-rotation), 2 context-release (workers / reload), 2 origin-clean,
+  shader-with-double-underscore (1 case), shader-with-reserved-words (4 cases: foo__bar accepted).
+Other: conformance2 case count -65 (ext-color-buffer-[half-]float, multisample-with-full-sample-counts, rgb-format-support) from
+  WebGL MAX_SAMPLES 16 (3d2f9c6): fewer sample counts tested, no failures. texelfetch@32 (patched texelFetch): all pass.
+Files: full/ (khr, piglit, piglit.tsv, webgl/*.json, suites.log), es/, khrx/{noctx,single,single-supp}, egl/, glx/, alone/,
+  final.tsv, lists/, an/*-cmp.txt, an/egl-clusters.txt, phase2.times, phase3.times, mem.log.

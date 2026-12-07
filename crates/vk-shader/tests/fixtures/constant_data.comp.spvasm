@@ -1,0 +1,35 @@
+; SPV_KHR_constant_data (the CTS's `spirv_assembly.constant_data`): an array of eight words given as data (OpSpecConstantDataKHR) and
+; stored to a storage buffer through OpCopyLogical. The spirv-as of the build tools predates the extension: this text was assembled
+; with the data as an OpSpecConstantComposite of eight ids, then the instruction's opcode was changed to OpSpecConstantDataKHR (5148)
+; and its eight operand words to the data, 0x64636261 0x68676665 0x6c6b6a69 0x706f6e6d 0x74737271 0x78777675 0x00007a79 0.
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %ssbo
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %strided_array_type ArrayStride 4
+               OpDecorate %SSBO_Block Block
+               OpMemberDecorate %SSBO_Block 0 Offset 0
+               OpDecorate %ssbo Binding 0
+               OpDecorate %ssbo DescriptorSet 0
+               OpDecorate %item_count SpecId 0
+               OpDecorate %data SpecId 1
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+  %void_func = OpTypeFunction %void
+ %item_count = OpSpecConstant %uint 8
+     %uint_0 = OpConstant %uint 0
+%data_array_type = OpTypeArray %uint %item_count
+%strided_array_type = OpTypeArray %uint %item_count
+       %data = OpSpecConstantComposite %data_array_type %uint_0 %uint_0 %uint_0 %uint_0 %uint_0 %uint_0 %uint_0 %uint_0
+%SSBO_Block = OpTypeStruct %strided_array_type
+%ssbo_ptr_type = OpTypePointer StorageBuffer %SSBO_Block
+%ssbo_array_ptr_type = OpTypePointer StorageBuffer %strided_array_type
+       %ssbo = OpVariable %ssbo_ptr_type StorageBuffer
+       %main = OpFunction %void None %void_func
+ %main_label = OpLabel
+%strided_data = OpCopyLogical %strided_array_type %data
+%ssbo_array_ptr = OpAccessChain %ssbo_array_ptr_type %ssbo %uint_0
+               OpStore %ssbo_array_ptr %strided_data
+               OpReturn
+               OpFunctionEnd

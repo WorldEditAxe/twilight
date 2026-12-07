@@ -1,0 +1,8 @@
+{
+  global:
+    __glx_Main;
+    __egl_Main;
+    twilight_*;
+  local:
+    *;
+};

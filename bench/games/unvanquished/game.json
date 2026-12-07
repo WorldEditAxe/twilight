@@ -1,0 +1,3 @@
+{ "id": "unvanquished", "title": "Unvanquished 0.56.2 (plat23, 16 bots, follow camera)", "apis": ["gl"], "size": [1280, 720],
+  "frames": { "warmup": 300, "measure": 2000 }, "timeout": 300, "shot": 1500,
+  "bytes": 626828717, "license": "GPL (engine) / CC-BY-SA (assets)" }

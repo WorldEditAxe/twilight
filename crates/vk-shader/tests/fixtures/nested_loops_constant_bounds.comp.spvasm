@@ -1,0 +1,167 @@
+; Loops nested in each other with the constant bound 1 (the graphicsfuzz case `cov-nested-loops-float-array-select-by-fragcoord` has
+; 35): the driver's compiler takes a long chain of them for a nest to unroll and compiles it for minutes, so the bound of
+; every eighth loop goes through the call that hides it (`spvOpqI`).
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %bool = OpTypeBool
+      %block = OpTypeStruct %int
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+      %p_int = OpTypePointer StorageBuffer %int
+         %i0 = OpConstant %int 0
+         %i1 = OpConstant %int 1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+               OpBranch %h1
+         %h1 = OpLabel
+         %iv1 = OpPhi %int %i0 %entry %n1 %c1
+               OpLoopMerge %m1 %c1 None
+               OpBranch %t1
+         %t1 = OpLabel
+         %q1 = OpSLessThan %bool %iv1 %i1
+               OpBranchConditional %q1 %b1 %m1
+         %b1 = OpLabel
+               OpBranch %h2
+         %h2 = OpLabel
+         %iv2 = OpPhi %int %i0 %b1 %n2 %c2
+               OpLoopMerge %m2 %c2 None
+               OpBranch %t2
+         %t2 = OpLabel
+         %q2 = OpSLessThan %bool %iv2 %i1
+               OpBranchConditional %q2 %b2 %m2
+         %b2 = OpLabel
+               OpBranch %h3
+         %h3 = OpLabel
+         %iv3 = OpPhi %int %i0 %b2 %n3 %c3
+               OpLoopMerge %m3 %c3 None
+               OpBranch %t3
+         %t3 = OpLabel
+         %q3 = OpSLessThan %bool %iv3 %i1
+               OpBranchConditional %q3 %b3 %m3
+         %b3 = OpLabel
+               OpBranch %h4
+         %h4 = OpLabel
+         %iv4 = OpPhi %int %i0 %b3 %n4 %c4
+               OpLoopMerge %m4 %c4 None
+               OpBranch %t4
+         %t4 = OpLabel
+         %q4 = OpSLessThan %bool %iv4 %i1
+               OpBranchConditional %q4 %b4 %m4
+         %b4 = OpLabel
+               OpBranch %h5
+         %h5 = OpLabel
+         %iv5 = OpPhi %int %i0 %b4 %n5 %c5
+               OpLoopMerge %m5 %c5 None
+               OpBranch %t5
+         %t5 = OpLabel
+         %q5 = OpSLessThan %bool %iv5 %i1
+               OpBranchConditional %q5 %b5 %m5
+         %b5 = OpLabel
+               OpBranch %h6
+         %h6 = OpLabel
+         %iv6 = OpPhi %int %i0 %b5 %n6 %c6
+               OpLoopMerge %m6 %c6 None
+               OpBranch %t6
+         %t6 = OpLabel
+         %q6 = OpSLessThan %bool %iv6 %i1
+               OpBranchConditional %q6 %b6 %m6
+         %b6 = OpLabel
+               OpBranch %h7
+         %h7 = OpLabel
+         %iv7 = OpPhi %int %i0 %b6 %n7 %c7
+               OpLoopMerge %m7 %c7 None
+               OpBranch %t7
+         %t7 = OpLabel
+         %q7 = OpSLessThan %bool %iv7 %i1
+               OpBranchConditional %q7 %b7 %m7
+         %b7 = OpLabel
+               OpBranch %h8
+         %h8 = OpLabel
+         %iv8 = OpPhi %int %i0 %b7 %n8 %c8
+               OpLoopMerge %m8 %c8 None
+               OpBranch %t8
+         %t8 = OpLabel
+         %q8 = OpSLessThan %bool %iv8 %i1
+               OpBranchConditional %q8 %b8 %m8
+         %b8 = OpLabel
+               OpBranch %h9
+         %h9 = OpLabel
+         %iv9 = OpPhi %int %i0 %b8 %n9 %c9
+               OpLoopMerge %m9 %c9 None
+               OpBranch %t9
+         %t9 = OpLabel
+         %q9 = OpSLessThan %bool %iv9 %i1
+               OpBranchConditional %q9 %b9 %m9
+         %b9 = OpLabel
+               OpBranch %h10
+         %h10 = OpLabel
+         %iv10 = OpPhi %int %i0 %b9 %n10 %c10
+               OpLoopMerge %m10 %c10 None
+               OpBranch %t10
+         %t10 = OpLabel
+         %q10 = OpSLessThan %bool %iv10 %i1
+               OpBranchConditional %q10 %b10 %m10
+         %b10 = OpLabel
+         %po = OpAccessChain %p_int %buf %i0
+               OpStore %po %i1
+               OpBranch %c10
+         %c10 = OpLabel
+         %n10 = OpIAdd %int %iv10 %i1
+               OpBranch %h10
+         %m10 = OpLabel
+               OpBranch %c9
+         %c9 = OpLabel
+         %n9 = OpIAdd %int %iv9 %i1
+               OpBranch %h9
+         %m9 = OpLabel
+               OpBranch %c8
+         %c8 = OpLabel
+         %n8 = OpIAdd %int %iv8 %i1
+               OpBranch %h8
+         %m8 = OpLabel
+               OpBranch %c7
+         %c7 = OpLabel
+         %n7 = OpIAdd %int %iv7 %i1
+               OpBranch %h7
+         %m7 = OpLabel
+               OpBranch %c6
+         %c6 = OpLabel
+         %n6 = OpIAdd %int %iv6 %i1
+               OpBranch %h6
+         %m6 = OpLabel
+               OpBranch %c5
+         %c5 = OpLabel
+         %n5 = OpIAdd %int %iv5 %i1
+               OpBranch %h5
+         %m5 = OpLabel
+               OpBranch %c4
+         %c4 = OpLabel
+         %n4 = OpIAdd %int %iv4 %i1
+               OpBranch %h4
+         %m4 = OpLabel
+               OpBranch %c3
+         %c3 = OpLabel
+         %n3 = OpIAdd %int %iv3 %i1
+               OpBranch %h3
+         %m3 = OpLabel
+               OpBranch %c2
+         %c2 = OpLabel
+         %n2 = OpIAdd %int %iv2 %i1
+               OpBranch %h2
+         %m2 = OpLabel
+               OpBranch %c1
+         %c1 = OpLabel
+         %n1 = OpIAdd %int %iv1 %i1
+               OpBranch %h1
+         %m1 = OpLabel
+               OpReturn
+               OpFunctionEnd

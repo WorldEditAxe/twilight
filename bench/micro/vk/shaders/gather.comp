@@ -1,0 +1,23 @@
+#version 450
+// reads word 0 of each of 5 bound storage buffers into out[0..4] (the descriptor update benchmarks rebind them)
+// (6 storage buffers in all: the limit of the smallest implementation here, Twilight's maxPerStageDescriptorStorageBuffers)
+layout(local_size_x = 8) in;
+layout(std430, binding = 0) readonly buffer B0 { uint w[]; } b0;
+layout(std430, binding = 1) readonly buffer B1 { uint w[]; } b1;
+layout(std430, binding = 2) readonly buffer B2 { uint w[]; } b2;
+layout(std430, binding = 3) readonly buffer B3 { uint w[]; } b3;
+layout(std430, binding = 4) readonly buffer B4 { uint w[]; } b4;
+layout(std430, binding = 5) writeonly buffer Out { uint outv[]; };
+void main() {
+  uint t = gl_LocalInvocationID.x;
+  uint v = 0u;
+  switch (t) {
+    case 0u: v = b0.w[0]; break;
+    case 1u: v = b1.w[0]; break;
+    case 2u: v = b2.w[0]; break;
+    case 3u: v = b3.w[0]; break;
+    case 4u: v = b4.w[0]; break;
+    default: v = 0u; break;
+  }
+  outv[t] = v;
+}

@@ -1,0 +1,166 @@
+--- /home/agent/tw-tools/tcuLnxX11EglDisplayFactory.cpp.orig	2026-10-12 03:02:16.344172237 +0000
++++ tcuLnxX11EglDisplayFactory.cpp	2026-10-12 03:39:42.664203664 +0000
+@@ -28,6 +28,8 @@
+ #include "eglwFunctions.hpp"
+ #include "eglwEnums.hpp"
+ #include "deUniquePtr.hpp"
++#include "tcuTexture.hpp"
++#include "tcuVector.hpp"
+ 
+ namespace tcu
+ {
+@@ -239,49 +241,115 @@
+     return new Window(display, params, visual);
+ }
+ 
+-#if 0
+ class Pixmap : public NativePixmap
+ {
+ public:
+-    enum {
+-        CAPABILITIES = (CAPABILITY_CREATE_SURFACE_LEGACY |
+-                        CAPABILITY_CREATE_SURFACE_PLATFORM_EXTENSION |
+-                        CAPABILITY_READ_PIXELS)
+-    };
+-
+-                            Pixmap                (MovePtr<x11::Pixmap> x11Pixmap)
+-                                : NativePixmap    (CAPABILITIES)
+-                                , m_pixmap        (x11Pixmap) {}
++    static const Capability CAPABILITIES =
++        Capability(CAPABILITY_CREATE_SURFACE_LEGACY | CAPABILITY_CREATE_SURFACE_PLATFORM_EXTENSION | CAPABILITY_READ_PIXELS);
+ 
+-    void*                    getPlatformNative    (void) { return &m_pixmap.getXID(); }
+-    void                    readPixels            (TextureLevel* dst);
++    Pixmap(Display &display, int width, int height, int depth)
++        : NativePixmap(CAPABILITIES)
++        , m_xdisplay(display.getX11Display().getXDisplay())
++        , m_width(width)
++        , m_height(height)
++    {
++        m_pixmap = XCreatePixmap(m_xdisplay, DefaultRootWindow(m_xdisplay), (unsigned)width, (unsigned)height, (unsigned)depth);
++        if (!m_pixmap)
++            TCU_THROW(ResourceError, "XCreatePixmap() failed");
++        XFlush(m_xdisplay);
++    }
++    ~Pixmap(void)
++    {
++        XFreePixmap(m_xdisplay, m_pixmap);
++        XFlush(m_xdisplay);
++    }
++
++    eglw::EGLNativePixmapType getLegacyNative(void)
++    {
++        return reinterpret_cast<eglw::EGLNativePixmapType>(m_pixmap);
++    }
++    void *getPlatformExtension(void)
++    {
++        return &m_pixmap;
++    }
++    void readPixels(tcu::TextureLevel *dst);
+ 
+ private:
+-    UniquePtr<x11::Pixmap>    m_pixmap;
++    ::Display *m_xdisplay;
++    int m_width;
++    int m_height;
++    ::Pixmap m_pixmap;
+ };
+ 
++// Decodes the pixmap's pixels through the masks of the XImage (any 15 / 16 / 24 / 32-bit TrueColor layout) into RGBA8.
++static uint32_t scaleChannel(unsigned long value, unsigned long mask)
++{
++    if (mask == 0)
++        return 255;
++    int shift = 0;
++    while (((mask >> shift) & 1) == 0)
++        shift++;
++    unsigned long max = mask >> shift;
++    return (uint32_t)(((value & mask) >> shift) * 255 + max / 2) / (uint32_t)max;
++}
++
++void Pixmap::readPixels(tcu::TextureLevel *dst)
++{
++    XSync(m_xdisplay, False);
++    XImage *image = XGetImage(m_xdisplay, m_pixmap, 0, 0, (unsigned)m_width, (unsigned)m_height, AllPlanes, ZPixmap);
++    if (!image)
++        TCU_THROW(ResourceError, "XGetImage() failed");
++    dst->setStorage(tcu::TextureFormat(tcu::TextureFormat::RGBA, tcu::TextureFormat::UNORM_INT8), m_width, m_height);
++    tcu::PixelBufferAccess access = dst->getAccess();
++    // XGetImage on a pixmap carries no visual: the channel masks are those of the default visual of the same depth.
++    unsigned long rmask = image->red_mask, gmask = image->green_mask, bmask = image->blue_mask;
++    if (rmask == 0 && gmask == 0 && bmask == 0)
++    {
++        ::Visual *v = DefaultVisual(m_xdisplay, DefaultScreen(m_xdisplay));
++        rmask       = v->red_mask;
++        gmask       = v->green_mask;
++        bmask       = v->blue_mask;
++    }
++    for (int y = 0; y < m_height; y++)
++        for (int x = 0; x < m_width; x++)
++        {
++            unsigned long px = XGetPixel(image, x, y);
++            int r = (int)scaleChannel(px, rmask);
++            int g = (int)scaleChannel(px, gmask);
++            int b = (int)scaleChannel(px, bmask);
++            access.setPixel(tcu::Vec4((float)r / 255.0f, (float)g / 255.0f, (float)b / 255.0f, 1.0f), x, y);
++        }
++    XDestroyImage(image);
++}
++
+ class PixmapFactory : public NativePixmapFactory
+ {
+ public:
+-                    PixmapFactory    (void)
+-                        : NativePixmapFactory ("pixmap", "X11 Pixmap", Pixmap::CAPABILITIES) {}
+-
+-    NativePixmap*    createPixmap    (NativeDisplay* nativeDisplay,
+-                                     int            width,
+-                                     int            height) const;
+-};
++    PixmapFactory(void) : NativePixmapFactory("pixmap", "X11 Pixmap", Pixmap::CAPABILITIES)
++    {
++    }
+ 
+-NativePixmap* PixmapFactory::createPixmap (NativeDisplay* nativeDisplay,
+-                                           int            width,
+-                                           int            height) const
++    NativePixmap *createPixmap(NativeDisplay *nativeDisplay, int width, int height) const
++    {
++        Display &display = *dynamic_cast<Display *>(nativeDisplay);
++        return new Pixmap(display, width, height, DefaultDepth(display.getX11Display().getXDisplay(), DefaultScreen(display.getX11Display().getXDisplay())));
++    }
+ 
+-{
+-    Display*                display = dynamic_cast<Display*>(nativeDisplay);
+-    MovePtr<x11::Pixmap>    x11Pixmap    (new x11::Pixmap(display->getX11Display(),
+-                                                         width, height));
+-    return new Pixmap(x11Pixmap);
+-}
+-#endif
++    NativePixmap *createPixmap(NativeDisplay *nativeDisplay, eglw::EGLDisplay eglDisplay, eglw::EGLConfig config,
++                               const eglw::EGLAttrib *attribList, int width, int height) const
++    {
++        DE_UNREF(attribList);
++        Display &display      = *dynamic_cast<Display *>(nativeDisplay);
++        ::Display *xdisplay   = display.getX11Display().getXDisplay();
++        eglw::EGLint visualID = 0;
++        int depth             = DefaultDepth(xdisplay, DefaultScreen(xdisplay));
++        nativeDisplay->getLibrary().getConfigAttrib(eglDisplay, config, EGL_NATIVE_VISUAL_ID, &visualID);
++        XVisualInfo info;
++        if (visualID != 0 && display.getX11Display().getVisualInfo((VisualID)visualID, info))
++            depth = info.depth;
++        return new Pixmap(display, width, height, depth);
++    }
++};
+ 
+ class DisplayFactory : public NativeDisplayFactory
+ {
+@@ -300,7 +368,7 @@
+     , m_eventState(eventState)
+ {
+     m_nativeWindowRegistry.registerFactory(new WindowFactory());
+-    // m_nativePixmapRegistry.registerFactory(new PixmapFactory());
++    m_nativePixmapRegistry.registerFactory(new PixmapFactory());
+ }
+ 
+ NativeDisplay *DisplayFactory::createDisplay(const eglw::EGLAttrib *attribList) const

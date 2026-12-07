@@ -1,0 +1,3 @@
+# dEQP-EGL cases that no EGL implementation can pass: tools/native/egl-run.sh reports their Fail as NotSupported.
+# Format: <case-name regex><TAB><reason>. Keep this list short and explain each entry in tools/SKIPS.md.
+^dEQP-EGL\.functional\.native_(color|coord)_mapping\.pbuffer_to_native_pixmap\.	the test creates its pbuffer with eglCreatePbufferSurface(display, config, NULL), which EGL defines as 0x0 (EGL_WIDTH and EGL_HEIGHT default to 0), then expects eglCopyBuffers to fill a 128x128 pixmap from it

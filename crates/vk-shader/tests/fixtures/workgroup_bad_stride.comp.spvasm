@@ -1,0 +1,86 @@
+; The pointer type of a Workgroup pointer carries an ArrayStride that is no use for it (the CTS's
+; `spirv_assembly.instruction.compute.ptr_access_chain.workgroup_bad_stride`): OpPtrAccessChain steps over whole elements of the size they have.
+               OpCapability Shader
+               OpCapability VariablePointers
+      OpCapability WorkgroupMemoryExplicitLayoutKHR
+               OpExtension "SPV_KHR_storage_buffer_storage_class"
+               OpExtension "SPV_KHR_variable_pointers"
+      OpExtension "SPV_KHR_workgroup_memory_explicit_layout"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %30 "main" %gl_LocalInvocationID %20 %22 %23 %24
+               OpExecutionMode %30 LocalSize 16 1 1
+               OpSource OpenCL_C 120
+               OpDecorate %_runtimearr_uint ArrayStride 4
+               OpMemberDecorate %_struct_3 0 Offset 0
+               OpDecorate %_struct_3 Block
+               OpDecorate %gl_LocalInvocationID BuiltIn LocalInvocationId
+               OpDecorate %22 DescriptorSet 0
+               OpDecorate %22 Binding 0
+               OpDecorate %23 DescriptorSet 0
+               OpDecorate %23 Binding 1
+               OpDecorate %24 DescriptorSet 0
+               OpDecorate %24 Binding 2
+               OpDecorate %_arr_uint_uint_17 ArrayStride 4
+               OpDecorate %_ptr_Workgroup_uint ArrayStride 8
+               OpMemberDecorate %_wg_struct 0 Offset 0
+               OpDecorate %_wg_struct Block
+       %uint = OpTypeInt 32 0
+%_runtimearr_uint = OpTypeRuntimeArray %uint
+  %_struct_3 = OpTypeStruct %_runtimearr_uint
+%_ptr_StorageBuffer__struct_3 = OpTypePointer StorageBuffer %_struct_3
+%_ptr_Workgroup_uint = OpTypePointer Workgroup %uint
+          %6 = OpTypeFunction %uint %_ptr_Workgroup_uint
+       %void = OpTypeVoid
+          %8 = OpTypeFunction %void
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%_ptr_Input_uint = OpTypePointer Input %uint
+%_ptr_StorageBuffer_uint = OpTypePointer StorageBuffer %uint
+    %uint_17 = OpConstant %uint 17
+%_arr_uint_uint_17 = OpTypeArray %uint %uint_17
+%_wg_struct = OpTypeStruct %_arr_uint_uint_17
+%_ptr_Workgroup__wg_struct = OpTypePointer Workgroup %_wg_struct
+       %bool = OpTypeBool
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_0 = OpConstant %uint 0
+    %uint_16 = OpConstant %uint 16
+   %uint_264 = OpConstant %uint 264
+         %20 = OpVariable %_ptr_Workgroup__wg_struct Workgroup
+%gl_LocalInvocationID = OpVariable %_ptr_Input_v3uint Input
+         %22 = OpVariable %_ptr_StorageBuffer__struct_3 StorageBuffer
+         %23 = OpVariable %_ptr_StorageBuffer__struct_3 StorageBuffer
+         %24 = OpVariable %_ptr_StorageBuffer__struct_3 StorageBuffer
+         %25 = OpFunction %uint Pure %6
+         %26 = OpFunctionParameter %_ptr_Workgroup_uint
+         %27 = OpLabel
+         %28 = OpPtrAccessChain %_ptr_Workgroup_uint %26 %uint_1
+         %29 = OpLoad %uint %28
+               OpReturnValue %29
+               OpFunctionEnd
+         %30 = OpFunction %void None %8
+         %31 = OpLabel
+         %32 = OpAccessChain %_ptr_Input_uint %gl_LocalInvocationID %uint_0
+         %33 = OpLoad %uint %32
+         %34 = OpAccessChain %_ptr_StorageBuffer_uint %22 %uint_0 %33
+         %35 = OpLoad %uint %34
+         %36 = OpAccessChain %_ptr_StorageBuffer_uint %23 %uint_0 %33
+         %37 = OpLoad %uint %36
+         %38 = OpIMul %uint %37 %35
+         %39 = OpAccessChain %_ptr_Workgroup_uint %20 %uint_0 %33
+               OpStore %39 %38
+         %40 = OpIEqual %bool %33 %uint_0
+               OpSelectionMerge %43 None
+               OpBranchConditional %40 %41 %43
+         %41 = OpLabel
+         %42 = OpAccessChain %_ptr_Workgroup_uint %20 %uint_0 %uint_16
+               OpStore %42 %uint_0
+               OpBranch %43
+         %43 = OpLabel
+               OpControlBarrier %uint_2 %uint_1 %uint_264
+         %44 = OpFunctionCall %uint %25 %39
+         %45 = OpAccessChain %_ptr_StorageBuffer_uint %24 %uint_0 %33
+               OpStore %45 %44
+               OpReturn
+               OpFunctionEnd
+

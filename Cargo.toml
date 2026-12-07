@@ -1,0 +1,73 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/gpu",
+    "crates/gpu-dawn",
+    "crates/gpu-web",
+    "crates/gl-shader",
+    "crates/gl-core",
+    "crates/gl-api",
+    "crates/platform-desktop",
+    "crates/platform-web",
+    "crates/platform-nanite",
+    "crates/gpu-remote",
+    "crates/vk-inline-guard",
+    "crates/vk-types",
+    "crates/vk-shader",
+    "crates/vk-decode",
+    "crates/vk-core",
+    "crates/vk-api",
+]
+# Crates that build on every target without Dawn (gpu-dawn needs Dawn to link, platform-web is a wasm cdylib, vk-api is a
+# driver only with a platform feature).
+default-members = [
+    "crates/gpu",
+    "crates/gl-shader",
+    "crates/gl-core",
+    "crates/gl-api",
+    "crates/vk-inline-guard",
+    "crates/vk-types",
+    "crates/vk-shader",
+    "crates/vk-decode",
+    "crates/vk-core",
+]
+
+[workspace.package]
+version = "1.0.0-beta"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+gpu = { path = "crates/gpu" }
+gpu-dawn = { path = "crates/gpu-dawn" }
+gpu-web = { path = "crates/gpu-web" }
+gpu-remote = { path = "crates/gpu-remote" }
+gl-shader = { path = "crates/gl-shader" }
+gl-core = { path = "crates/gl-core" }
+gl-api = { path = "crates/gl-api" }
+vk-types = { path = "crates/vk-types" }
+vk-shader = { path = "crates/vk-shader" }
+vk-decode = { path = "crates/vk-decode" }
+vk-core = { path = "crates/vk-core" }
+vk-api = { path = "crates/vk-api" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "warn"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = "line-tables-only"
+
+# The browser build: small and fast (wasm-opt -O3 runs afterwards).
+[profile.wasm]
+inherits = "release"
+lto = "fat"
+codegen-units = 1
+debug = false
+strip = "debuginfo"

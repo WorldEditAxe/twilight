@@ -1,0 +1,36 @@
+; A Private variable that holds a pointer to a Workgroup variable, starting with the variable (the CTS's
+; `spirv_assembly.instruction.compute.variable_init.private.float_from_workgroup`): the pointer is a value of the module like one
+; a selection makes, so the workgroup memory is addressed by encodings.
+               OpCapability Shader
+               OpCapability VariablePointers
+               OpExtension "SPV_KHR_variable_pointers"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %out %wg %held
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %float
+     %sb_ptr = OpTypePointer StorageBuffer %block
+   %sb_float = OpTypePointer StorageBuffer %float
+        %out = OpVariable %sb_ptr StorageBuffer
+  %wg_float = OpTypePointer Workgroup %float
+         %wg = OpVariable %wg_float Workgroup
+ %held_type = OpTypePointer Private %wg_float
+       %held = OpVariable %held_type Private %wg
+         %c0 = OpConstant %int 0
+        %one = OpConstant %float 1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+        %ptr = OpLoad %wg_float %held
+               OpStore %wg %one
+        %val = OpLoad %float %ptr
+        %dst = OpAccessChain %sb_float %out %c0
+               OpStore %dst %val
+               OpReturn
+               OpFunctionEnd

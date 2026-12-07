@@ -1,0 +1,65 @@
+diff --git a/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp b/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp
+index 2224f41..33d0d84 100644
+--- a/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp
++++ b/framework/platform/surfaceless/tcuSurfacelessPlatform.cpp
+@@ -44,6 +44,7 @@
+ #include "tcuPlatform.hpp"
+ #include "tcuRenderTarget.hpp"
+ #include "vkPlatform.hpp"
++#include "vkWsiPlatform.hpp"
+ 
+ #include <EGL/egl.h>
+ 
+@@ -122,10 +123,52 @@ private:
+     const vk::PlatformDriver m_driver;
+ };
+ 
++
++// Local test patch: the headless WSI display of the Linux platform (tcuLnxVulkanPlatform.cpp), so that the
++// dEQP-VK.wsi.headless.* tests can run against a driver with VK_EXT_headless_surface.
++struct VulkanWindowHeadless : public vk::wsi::Window
++{
++public:
++    void setVisible(bool) override
++    {
++    }
++    bool setForeground(void) override
++    {
++        return true;
++    }
++    void setMinimized(bool) override
++    {
++    }
++    void resize(const UVec2 &) override
++    {
++    }
++};
++class VulkanDisplayHeadless : public vk::wsi::Display
++{
++public:
++    VulkanDisplayHeadless()
++    {
++    }
++    vk::wsi::Window *createWindow(const Maybe<UVec2> &) const
++    {
++        return new VulkanWindowHeadless();
++    }
++};
++
+ // Copied from tcuX11Platform.cpp
+ class VulkanPlatform : public vk::Platform
+ {
+ public:
++    vk::wsi::Display *createWsiDisplay(vk::wsi::Type wsiType) const
++    {
++        if (wsiType != vk::wsi::TYPE_HEADLESS)
++            TCU_THROW(NotSupportedError, "WSI type not supported");
++        return new VulkanDisplayHeadless();
++    }
++    bool hasDisplay(vk::wsi::Type wsiType) const
++    {
++        return wsiType == vk::wsi::TYPE_HEADLESS;
++    }
+     vk::Library *createLibrary(const char *libraryPath) const
+     {
+         return new VulkanLibrary(libraryPath);

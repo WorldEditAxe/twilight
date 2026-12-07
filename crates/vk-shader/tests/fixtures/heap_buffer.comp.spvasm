@@ -1,0 +1,41 @@
+               OpCapability Shader
+               OpCapability UntypedPointersKHR
+               OpCapability DescriptorHeapEXT
+               OpExtension "SPV_KHR_untyped_pointers"
+               OpExtension "SPV_EXT_descriptor_heap"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %1 "main" %2
+               OpExecutionMode %1 LocalSize 1 1 1
+               OpDecorate %3 SpecId 0
+               OpDecorate %2 BuiltIn ResourceHeapEXT
+               OpMemberDecorateIdEXT %4 0 OffsetIdEXT %3
+               OpMemberDecorate %5 0 Offset 0
+               OpMemberDecorate %5 1 Offset 4
+               OpMemberDecorate %5 2 Offset 8
+               OpMemberDecorate %5 3 Offset 12
+               OpDecorate %5 Block
+          %6 = OpTypeVoid
+          %7 = OpTypeFunction %6
+          %8 = OpTypeInt 32 0
+          %9 = OpConstant %8 51966
+         %10 = OpConstant %8 0
+         %11 = OpConstant %8 3
+          %3 = OpSpecConstant %8 64
+         %12 = OpTypeUntypedPointerKHR UniformConstant
+         %13 = OpTypeUntypedPointerKHR StorageBuffer
+         %14 = OpTypeVector %8 4
+         %15 = OpTypeRuntimeArray %14
+          %5 = OpTypeStruct %8 %8 %8 %8
+         %16 = OpTypePointer StorageBuffer %5
+         %17 = OpTypePointer StorageBuffer %14
+         %18 = OpTypeBufferEXT StorageBuffer
+          %4 = OpTypeStruct %18
+          %2 = OpUntypedVariableKHR %12 UniformConstant
+          %1 = OpFunction %6 None %7
+         %19 = OpLabel
+         %20 = OpUntypedAccessChainKHR %12 %4 %2 %10
+         %21 = OpBufferPointerEXT %16 %20
+         %22 = OpUntypedAccessChainKHR %13 %5 %21 %11
+               OpStore %22 %9
+               OpReturn
+               OpFunctionEnd

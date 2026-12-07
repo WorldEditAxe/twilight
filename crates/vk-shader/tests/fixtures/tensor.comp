@@ -1,0 +1,21 @@
+#version 450
+#extension GL_ARM_tensors : require
+#extension GL_EXT_shader_explicit_arithmetic_types : require
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+layout(set=0, binding = 0) uniform tensorARM<uint, 3> tens;
+layout(set=0, binding = 1, std430) buffer _buff { uint data[]; };
+void main()
+{
+	const uint size_d0 = tensorSizeARM(tens, 0);
+	const uint size_d1 = tensorSizeARM(tens, 1);
+	const uint size_d2 = tensorSizeARM(tens, 2);
+	const uint n = size_d0 * size_d1 * size_d2;
+	if (gl_GlobalInvocationID.x >= n) return;
+	const uint c2 = gl_GlobalInvocationID.x % size_d2;
+	const uint c1 = gl_GlobalInvocationID.x / size_d2 % size_d1;
+	const uint c0 = gl_GlobalInvocationID.x / (size_d1*size_d2) % size_d0;
+	uint value;
+	tensorReadARM(tens, uint[](c0,c1,c2), value);
+	data[gl_GlobalInvocationID.x] = value;
+	tensorWriteARM(tens, uint[](c0,c1,c2), data[gl_GlobalInvocationID.x]);
+}

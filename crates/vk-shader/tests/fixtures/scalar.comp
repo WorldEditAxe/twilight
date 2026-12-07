@@ -1,0 +1,11 @@
+#version 450
+#extension GL_EXT_scalar_block_layout : require
+layout(local_size_x=1) in;
+layout(set=0,binding=0,scalar) buffer Out { float head; vec3 v[2]; float tail; } o;
+layout(set=0,binding=1,scalar) readonly buffer In { vec3 a; vec3 b; mat2x3 m; } i;
+layout(set=0,binding=2,scalar) uniform U { float x; vec3 w[2]; } u;
+void main() {
+  o.head = i.a.x + u.x;
+  o.v[1] = i.a + i.b + u.w[1];
+  o.tail = i.m[1].z + float(o.v.length());
+}

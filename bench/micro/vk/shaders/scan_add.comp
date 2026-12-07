@@ -1,0 +1,9 @@
+#version 450
+layout(local_size_x = 1024) in;
+layout(std430, binding = 0) buffer Data { uvec4 dst[]; };
+layout(std430, binding = 1) readonly buffer Sums { uint sums[]; };
+layout(push_constant) uniform P { uint n4; } p;
+void main() {
+  uint gid = gl_GlobalInvocationID.x;
+  if (gid < p.n4) dst[gid] += uvec4(sums[gl_WorkGroupID.x]);
+}

@@ -1,0 +1,49 @@
+; SPV_KHR_abort (the CTS's `postmortem.shader_abort.large_constant`): the message of an abort is two arrays of constant data in a
+; structure whose layout type gives the offsets. The text is assembled with the instructions of SPV_KHR_abort and
+; SPV_KHR_constant_data as placeholders (OpConstantNull, OpMemoryBarrier) that the build of the fixture patches to
+; OpConstantDataKHR (5147) and OpAbortKHR (5121).
+               OpCapability Shader
+               OpCapability Int8
+               OpCapability AbortKHR
+               OpCapability ConstantDataKHR
+               OpExtension "SPV_KHR_abort"
+               OpExtension "SPV_KHR_constant_data"
+       %glsl = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %fmt_arr UTFEncodedKHR
+               OpDecorate %fmt_arr ArrayStride 1
+               OpDecorate %data_arr ArrayStride 4
+               OpDecorate %fmt_arr_no_stride UTFEncodedKHR
+               OpMemberDecorate %AbortMsgLayout 0 Offset 0
+               OpMemberDecorate %AbortMsgLayout 1 Offset 48
+               OpDecorate %OutBuf BufferBlock
+               OpMemberDecorate %OutBuf 0 Offset 0
+               OpDecorate %outputBuffer Binding 0
+               OpDecorate %outputBuffer DescriptorSet 0
+       %void = OpTypeVoid
+       %char = OpTypeInt 8 1
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+     %uint_1 = OpConstant %uint 1
+      %int_0 = OpConstant %int 0
+    %uint_48 = OpConstant %uint 48
+    %uint_18 = OpConstant %uint 18
+    %fmt_arr = OpTypeArray %char %uint_48
+   %data_arr = OpTypeArray %uint %uint_18
+%fmt_arr_no_stride = OpTypeArray %char %uint_48
+%data_arr_no_stride = OpTypeArray %uint %uint_18
+    %fmt_str = OpConstantDataKHR %fmt_arr_no_stride 0x6772614c 0x6f632065 0x6174736e 0x6120746e 0x74726f62 0x73656d20 0x65676173 0x79617020 0x64616f6c 0x0000003a 0x00000000 0x00000000
+ %data_const = OpConstantDataKHR %data_arr_no_stride 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef 0xdeadbeef
+   %AbortMsg = OpTypeStruct %fmt_arr_no_stride %data_arr_no_stride
+%AbortMsgLayout = OpTypeStruct %fmt_arr %data_arr
+     %OutBuf = OpTypeStruct %uint
+%ptr_Uniform_OutBuf = OpTypePointer Uniform %OutBuf
+%outputBuffer = OpVariable %ptr_Uniform_OutBuf Uniform
+  %void_func = OpTypeFunction %void
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+        %msg = OpCompositeConstruct %AbortMsg %fmt_str %data_const
+               OpAbortKHR %AbortMsgLayout %msg
+               OpFunctionEnd

@@ -1,0 +1,90 @@
+//! The Vulkan engine: Vulkan objects and commands over the `gpu::GraphicsAdapter` (WebGPU) interface.
+//!
+//! The `api` module holds the C entry points (`vkCreateBuffer` ...); the other modules are the objects they
+//! manipulate. `vk-api` exports the entry points with their C names.
+
+pub use vk_types;
+
+pub mod abort_gpu;
+pub mod exact_count;
+pub mod consts_gpu;
+pub mod lock_gpu;
+pub mod ms_gpu;
+pub mod adapter;
+pub mod conformance;
+pub mod apitime;
+pub mod clock;
+pub mod api;
+pub mod bda;
+pub mod bda_gpu;
+pub mod blit;
+pub mod blocks;
+pub mod bufview;
+pub mod clear;
+pub mod command;
+pub mod coopmat;
+pub mod coopvec;
+pub mod descbuf;
+pub mod heap;
+pub mod descriptor;
+pub mod debug_ext;
+pub mod depthrange;
+pub mod depthwrite;
+pub mod device;
+pub mod display;
+pub mod dgc;
+pub mod dgc_nv;
+pub mod dyncache;
+pub mod exec;
+pub mod features;
+pub mod formats;
+pub mod fsr;
+pub mod gfxstate;
+pub mod handle;
+pub mod host_budget;
+pub mod host_copy;
+pub mod hostsync;
+pub mod hostmem;
+pub mod image_processing;
+pub mod instance;
+pub mod maintenance_ext;
+pub mod memory;
+pub mod mesh;
+pub mod memory_ext;
+pub mod native_ms;
+pub mod latency;
+pub mod present_timing;
+pub mod misc_ext;
+pub mod packedwrite;
+pub mod decompress;
+pub mod perf_query;
+pub mod pipeline;
+pub mod pipeline_ext;
+pub mod geometry;
+pub mod pulled;
+pub mod query;
+pub mod restart;
+pub mod queue;
+pub mod renderpass;
+pub mod resolve;
+pub mod resource;
+pub mod sampler_state;
+pub mod scaled;
+pub mod shader_object;
+pub mod sparse;
+pub mod sparse_bind;
+pub mod sync;
+pub mod tensor;
+pub mod bindless;
+pub mod tosa;
+pub mod datagraph;
+pub mod tessellation;
+pub mod transfer;
+pub mod util;
+pub mod vertex_bounds;
+pub mod windows;
+pub mod wsi;
+pub mod ycbcr;
+
+#[cfg(test)]
+pub mod testutil;

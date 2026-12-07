@@ -1,0 +1,40 @@
+diff --git a/external/vulkancts/modules/vulkan/fragment_shader_interlock/vktFragmentShaderInterlockBasic.cpp b/external/vulkancts/modules/vulkan/fragment_shader_interlock/vktFragmentShaderInterlockBasic.cpp
+index 8344342..7121958 100644
+--- a/external/vulkancts/modules/vulkan/fragment_shader_interlock/vktFragmentShaderInterlockBasic.cpp
++++ b/external/vulkancts/modules/vulkan/fragment_shader_interlock/vktFragmentShaderInterlockBasic.cpp
+@@ -757,6 +757,7 @@ tcu::TestStatus FSITestInstance::iterate(void)
+     invalidateAlloc(vk, device, copyBuffer->getAllocation());
+ 
+     qpTestResult res = QP_TEST_RESULT_PASS;
++    bool logged = false;
+ 
+     for (uint32_t i = 0; i < copyDimX * copyDimY; ++i)
+     {
+@@ -767,6 +768,27 @@ tcu::TestStatus FSITestInstance::iterate(void)
+         }
+         else if (ptr[i] != expectedValue)
+             res = QP_TEST_RESULT_FAIL;
++        if (res == QP_TEST_RESULT_FAIL && !logged)
++        {
++            logged = true;
++            m_context.getTestContext().getLog() << tcu::TestLog::Message << "DIAG first mismatch index " << i << " x " << (i % copyDimX) << " y " << (i / copyDimX) << " value 0x" << std::hex << ptr[i] << std::dec << " dimX " << copyDimX << " dimY " << copyDimY << tcu::TestLog::EndMessage;
++        }
++    }
++    if (res != QP_TEST_RESULT_PASS)
++    {
++        uint32_t bad = 0, zero = 0;
++        for (uint32_t i = 0; i < copyDimX * copyDimY; ++i)
++        {
++            if (ptr[i] != expectedValue)
++            {
++                if (bad < 24)
++                    m_context.getTestContext().getLog() << tcu::TestLog::Message << "DIAG bad cell x " << (i % copyDimX) << " y " << (i / copyDimX) << " value 0x" << std::hex << ptr[i] << std::dec << tcu::TestLog::EndMessage;
++                ++bad;
++            }
++            if (ptr[i] == 0)
++                ++zero;
++        }
++        m_context.getTestContext().getLog() << tcu::TestLog::Message << "DIAG bad " << bad << " zero " << zero << " of " << copyDimX * copyDimY << " v0 0x" << std::hex << ptr[0] << " v1 0x" << ptr[1] << " vlast 0x" << ptr[copyDimX * copyDimY - 1] << std::dec << tcu::TestLog::EndMessage;
+     }
+ 
+     return tcu::TestStatus(res, qpGetTestResultName(res));

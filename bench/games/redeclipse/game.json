@@ -1,0 +1,3 @@
+{ "id": "redeclipse", "title": "Red Eclipse 2.0 (16 bots, TV spectator camera)", "apis": ["gl"], "size": [1280, 720],
+  "frames": { "warmup": 600, "measure": 3000 }, "timeout": 300, "shot": 2000,
+  "bytes": 948705751, "license": "zlib / CC (assets), engine: Cube 2 (zlib)" }

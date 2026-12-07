@@ -1,0 +1,40 @@
+#version 450
+// C = A * B (square, row-major), 64x64 block per workgroup, 16x16 threads each computing 4x4 outputs, shared-memory tiles.
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(std430, binding = 0) readonly buffer A { float a[]; };
+layout(std430, binding = 1) readonly buffer B { float b[]; };
+layout(std430, binding = 2) writeonly buffer C { float c[]; };
+layout(push_constant) uniform P { uint n; } p;
+const uint BM = 64, BN = 64, BK = 16;
+shared float As[BK][BM + 1];
+shared float Bs[BK][BN];
+void main() {
+  uint tx = gl_LocalInvocationID.x, ty = gl_LocalInvocationID.y;
+  uint tid = ty * 16u + tx;
+  uint row0 = gl_WorkGroupID.y * BM, col0 = gl_WorkGroupID.x * BN;
+  float acc[4][4];
+  for (uint i = 0u; i < 4u; i++)
+    for (uint j = 0u; j < 4u; j++) acc[i][j] = 0.0;
+  for (uint k0 = 0u; k0 < p.n; k0 += BK) {
+    for (uint i = 0u; i < 4u; i++) {
+      uint idx = tid + i * 256u;
+      uint m = idx / BK, k = idx % BK;
+      As[k][m] = a[(row0 + m) * p.n + k0 + k];
+      uint kk = idx / BN, nn = idx % BN;
+      Bs[kk][nn] = b[(k0 + kk) * p.n + col0 + nn];
+    }
+    barrier();
+    for (uint k = 0u; k < BK; k++) {
+      float ra[4], rb[4];
+      for (uint i = 0u; i < 4u; i++) {
+        ra[i] = As[k][ty + 16u * i];
+        rb[i] = Bs[k][tx + 16u * i];
+      }
+      for (uint i = 0u; i < 4u; i++)
+        for (uint j = 0u; j < 4u; j++) acc[i][j] += ra[i] * rb[j];
+    }
+    barrier();
+  }
+  for (uint i = 0u; i < 4u; i++)
+    for (uint j = 0u; j < 4u; j++) c[(row0 + ty + 16u * i) * p.n + col0 + tx + 16u * j] = acc[i][j];
+}

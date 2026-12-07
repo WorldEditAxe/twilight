@@ -1,0 +1,32 @@
+; A fragment shader that demotes its invocation and then reads the built-in HelperInvocation (volatile, SPIR-V 1.6): the invocation
+; is a helper one from the demote on, which the read sees.
+               OpCapability Shader
+               OpCapability DemoteToHelperInvocation
+               OpExtension "SPV_EXT_demote_to_helper_invocation"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %helper %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %helper BuiltIn HelperInvocation
+               OpDecorate %helper Flat
+               OpDecorate %helper Volatile
+               OpDecorate %color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %bool = OpTypeBool
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+    %float_0 = OpConstant %float 0
+    %float_1 = OpConstant %float 1
+%_ptr_In_bool = OpTypePointer Input %bool
+%_ptr_Out_v4float = OpTypePointer Output %v4float
+     %helper = OpVariable %_ptr_In_bool Input
+      %color = OpVariable %_ptr_Out_v4float Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+               OpDemoteToHelperInvocation
+          %h = OpLoad %bool %helper Volatile
+          %v = OpSelect %float %h %float_1 %float_0
+          %c = OpCompositeConstruct %v4float %v %v %v %v
+               OpStore %color %c
+               OpReturn
+               OpFunctionEnd

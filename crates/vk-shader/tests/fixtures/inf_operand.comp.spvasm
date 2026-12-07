@@ -1,0 +1,49 @@
+; A float operation on an infinity or a NaN constant and a value of the run (the CTS's `spirv_assembly.instruction.graphics.opquantize`
+; adds an infinity to a color): the constant goes through the call that hides it from the driver's compiler.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 12
+               OpMemberDecorate %block 4 Offset 16
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %float %float %float %float %float
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+    %p_float = OpTypePointer StorageBuffer %float
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+        %inf = OpConstant %float 0x1.0p128
+       %ninf = OpConstant %float -0x1.0p128
+        %nan = OpConstant %float 0x1.1p128
+        %two = OpConstant %float 2
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pi = OpAccessChain %p_float %buf %c0
+         %in = OpLoad %float %pi
+        %add = OpFAdd %float %inf %in
+         %p1 = OpAccessChain %p_float %buf %c1
+               OpStore %p1 %add
+        %mul = OpFMul %float %in %ninf
+         %p2 = OpAccessChain %p_float %buf %c2
+               OpStore %p2 %mul
+        %sum = OpFAdd %float %nan %in
+         %p3 = OpAccessChain %p_float %buf %c3
+               OpStore %p3 %sum
+       %fin = OpFAdd %float %two %in
+         %p4 = OpAccessChain %p_float %buf %c4
+               OpStore %p4 %fin
+               OpReturn
+               OpFunctionEnd

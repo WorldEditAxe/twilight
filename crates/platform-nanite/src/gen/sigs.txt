@@ -1,0 +1,3639 @@
+glAccum if:v
+glAccumxOES ii:v
+glActiveProgramEXT i:v
+glActiveShaderProgram ii:v
+glActiveShaderProgramEXT ii:v
+glActiveStencilFaceEXT i:v
+glActiveTexture i:v
+glActiveTextureARB i:v
+glActiveVaryingNV in:v
+glAlphaFragmentOp1ATI iiiiii:v
+glAlphaFragmentOp2ATI iiiiiiiii:v
+glAlphaFragmentOp3ATI iiiiiiiiiiii:v
+glAlphaFunc if:v
+glAlphaFuncx ii:v
+glAlphaFuncxOES ii:v
+glAlphaToCoverageDitherControlNV i:v
+glAreTexturesResident inn:i
+glAreTexturesResidentEXT inn:i
+glArrayElement i:v
+glArrayElementEXT i:v
+glArrayObjectATI iiiiii:v
+glAsyncMarkerSGIX i:v
+glAttachObjectARB ii:v
+glAttachShader ii:v
+glBegin i:v
+glBeginConditionalRender ii:v
+glBeginConditionalRenderNV ii:v
+glBeginConditionalRenderNVX i:v
+glBeginFragmentShaderATI v:v
+glBeginOcclusionQueryNV i:v
+glBeginPerfMonitorAMD i:v
+glBeginQuery ii:v
+glBeginQueryARB ii:v
+glBeginQueryEXT ii:v
+glBeginQueryIndexed iii:v
+glBeginTransformFeedback i:v
+glBeginTransformFeedbackEXT i:v
+glBeginTransformFeedbackNV i:v
+glBindAttribLocation iin:v
+glBindAttribLocationARB iin:v
+glBindBuffer ii:v
+glBindBufferARB ii:v
+glBindBufferBase iii:v
+glBindBufferBaseEXT iii:v
+glBindBufferBaseNV iii:v
+glBindBufferOffsetEXT iiil:v
+glBindBufferOffsetNV iiil:v
+glBindBufferRange iiill:v
+glBindBufferRangeEXT iiill:v
+glBindBufferRangeNV iiill:v
+glBindBuffersBase iiin:v
+glBindBuffersRange iiilll:v nb_glBindBuffersRange
+glBindFragDataLocation iin:v
+glBindFragDataLocationEXT iin:v
+glBindFragDataLocationIndexed iiin:v
+glBindFragDataLocationIndexedEXT iiin:v
+glBindFragmentShaderATI i:v
+glBindFramebuffer ii:v
+glBindFramebufferEXT ii:v
+glBindFramebufferOES ii:v
+glBindImageTexture iiibiii:v
+glBindImageTextureEXT iiibiii:v
+glBindImageTextures iin:v
+glBindMultiTextureEXT iii:v
+glBindProgramARB ii:v
+glBindProgramNV ii:v
+glBindProgramPipeline i:v
+glBindProgramPipelineEXT i:v
+glBindRenderbuffer ii:v
+glBindRenderbufferEXT ii:v
+glBindRenderbufferOES ii:v
+glBindSampler ii:v
+glBindSamplers iin:v
+glBindTexture ii:v
+glBindTextureEXT ii:v
+glBindTextureUnit ii:v
+glBindTextures iin:v
+glBindTransformFeedback ii:v
+glBindTransformFeedbackNV ii:v
+glBindVertexArray i:v
+glBindVertexArrayAPPLE i:v
+glBindVertexArrayOES i:v
+glBindVertexBuffer iili:v
+glBindVertexBuffers iilll:v nb_glBindVertexBuffers
+glBinormal3bEXT ccc:v
+glBinormal3bvEXT n:v
+glBinormal3dEXT ddd:v
+glBinormal3dvEXT n:v
+glBinormal3fEXT fff:v
+glBinormal3fvEXT n:v
+glBinormal3iEXT iii:v
+glBinormal3ivEXT n:v
+glBinormal3sEXT sss:v
+glBinormal3svEXT n:v
+glBinormalPointerEXT iin:v
+glBitmap iiffffl:v nb_glBitmap
+glBitmapxOES iiiiiin:v
+glBlendBarrier v:v
+glBlendBarrierKHR v:v
+glBlendBarrierNV v:v
+glBlendColor ffff:v
+glBlendColorEXT ffff:v
+glBlendColorxOES iiii:v
+glBlendEquation i:v
+glBlendEquationEXT i:v
+glBlendEquationIndexedAMD ii:v
+glBlendEquationOES i:v
+glBlendEquationSeparate ii:v
+glBlendEquationSeparateEXT ii:v
+glBlendEquationSeparateIndexedAMD iii:v
+glBlendEquationSeparateOES ii:v
+glBlendEquationSeparatei iii:v
+glBlendEquationSeparateiARB iii:v
+glBlendEquationSeparateiEXT iii:v
+glBlendEquationSeparateiOES iii:v
+glBlendEquationi ii:v
+glBlendEquationiARB ii:v
+glBlendEquationiEXT ii:v
+glBlendEquationiOES ii:v
+glBlendFunc ii:v
+glBlendFuncIndexedAMD iii:v
+glBlendFuncSeparate iiii:v
+glBlendFuncSeparateEXT iiii:v
+glBlendFuncSeparateINGR iiii:v
+glBlendFuncSeparateIndexedAMD iiiii:v
+glBlendFuncSeparateOES iiii:v
+glBlendFuncSeparatei iiiii:v
+glBlendFuncSeparateiARB iiiii:v
+glBlendFuncSeparateiEXT iiiii:v
+glBlendFuncSeparateiOES iiiii:v
+glBlendFunci iii:v
+glBlendFunciARB iii:v
+glBlendFunciEXT iii:v
+glBlendFunciOES iii:v
+glBlendParameteriNV ii:v
+glBlitFramebuffer iiiiiiiiii:v
+glBlitFramebufferANGLE iiiiiiiiii:v
+glBlitFramebufferEXT iiiiiiiiii:v
+glBlitFramebufferLayerEXT iiiiiiiiiiii:v
+glBlitFramebufferLayersEXT iiiiiiiiii:v
+glBlitFramebufferNV iiiiiiiiii:v
+glBlitNamedFramebuffer iiiiiiiiiiii:v
+glBufferData ilni:v
+glBufferDataARB ilni:v
+glBufferPageCommitmentARB illb:v
+glBufferParameteriAPPLE iii:v
+glBufferStorage ilni:v
+glBufferStorageEXT ilni:v
+glBufferStorageMemEXT ilij:v
+glBufferSubData illn:v
+glBufferSubDataARB illn:v
+glCallList i:v
+glCallLists iin:v
+glCheckFramebufferStatus i:i
+glCheckFramebufferStatusEXT i:i
+glCheckFramebufferStatusOES i:i
+glCheckNamedFramebufferStatus ii:i
+glCheckNamedFramebufferStatusEXT ii:i
+glClampColor ii:v
+glClampColorARB ii:v
+glClear i:v
+glClearAccum ffff:v
+glClearAccumxOES iiii:v
+glClearBufferData iiiin:v
+glClearBufferSubData iilliin:v
+glClearBufferfi iifi:v
+glClearBufferfv iin:v
+glClearBufferiv iin:v
+glClearBufferuiv iin:v
+glClearColor ffff:v
+glClearColorIiEXT iiii:v
+glClearColorIuiEXT iiii:v
+glClearColorx iiii:v
+glClearColorxOES iiii:v
+glClearDepth d:v
+glClearDepthdNV d:v
+glClearDepthf f:v
+glClearDepthfOES f:v
+glClearDepthx i:v
+glClearDepthxOES i:v
+glClearIndex f:v
+glClearNamedBufferData iiiin:v
+glClearNamedBufferDataEXT iiiin:v
+glClearNamedBufferSubData iilliin:v
+glClearNamedBufferSubDataEXT iilliin:v
+glClearNamedFramebufferfi iiifi:v
+glClearNamedFramebufferfv iiin:v
+glClearNamedFramebufferiv iiin:v
+glClearNamedFramebufferuiv iiin:v
+glClearStencil i:v
+glClearTexImage iiiin:v
+glClearTexImageEXT iiiin:v
+glClearTexSubImage iiiiiiiiiin:v
+glClearTexSubImageEXT iiiiiiiiiin:v
+glClientActiveTexture i:v
+glClientActiveTextureARB i:v
+glClientAttribDefaultEXT i:v
+glClientWaitSync lij:i
+glClientWaitSyncAPPLE lij:i
+glClipControl ii:v
+glClipControlEXT ii:v
+glClipPlane in:v
+glClipPlanef in:v
+glClipPlanefOES in:v
+glClipPlanex in:v
+glClipPlanexOES in:v
+glColor3b ccc:v
+glColor3bv n:v
+glColor3d ddd:v
+glColor3dv n:v
+glColor3f fff:v
+glColor3fv n:v
+glColor3hNV hhh:v
+glColor3hvNV n:v
+glColor3i iii:v
+glColor3iv n:v
+glColor3s sss:v
+glColor3sv n:v
+glColor3ub bbb:v
+glColor3ubv n:v
+glColor3ui iii:v
+glColor3uiv n:v
+glColor3us hhh:v
+glColor3usv n:v
+glColor3xOES iii:v
+glColor3xvOES n:v
+glColor4b cccc:v
+glColor4bv n:v
+glColor4d dddd:v
+glColor4dv n:v
+glColor4f ffff:v
+glColor4fv n:v
+glColor4hNV hhhh:v
+glColor4hvNV n:v
+glColor4i iiii:v
+glColor4iv n:v
+glColor4s ssss:v
+glColor4sv n:v
+glColor4ub bbbb:v
+glColor4ubv n:v
+glColor4ui iiii:v
+glColor4uiv n:v
+glColor4us hhhh:v
+glColor4usv n:v
+glColor4x iiii:v
+glColor4xOES iiii:v
+glColor4xvOES n:v
+glColorFragmentOp1ATI iiiiiii:v
+glColorFragmentOp2ATI iiiiiiiiii:v
+glColorFragmentOp3ATI iiiiiiiiiiiii:v
+glColorMask bbbb:v
+glColorMaskIndexedEXT ibbbb:v
+glColorMaski ibbbb:v
+glColorMaskiEXT ibbbb:v
+glColorMaskiOES ibbbb:v
+glColorMaterial ii:v
+glColorP3ui ii:v
+glColorP3uiv in:v
+glColorP4ui ii:v
+glColorP4uiv in:v
+glColorPointer iiil:v nb_glColorPointer
+glColorPointerEXT iiiil:v nb_glColorPointerEXT
+glColorSubTable iiiiil:v nb_glColorSubTable
+glColorSubTableEXT iiiiin:v
+glColorTable iiiiil:v nb_glColorTable
+glColorTableEXT iiiiin:v
+glColorTableParameterfv iin:v
+glColorTableParameterfvSGI iin:v
+glColorTableParameteriv iin:v
+glColorTableParameterivSGI iin:v
+glColorTableSGI iiiiin:v
+glCombinerInputNV iiiiii:v
+glCombinerOutputNV iiiiiiibbb:v
+glCombinerParameterfNV if:v
+glCombinerParameterfvNV in:v
+glCombinerParameteriNV ii:v
+glCombinerParameterivNV in:v
+glCombinerStageParameterfvNV iin:v
+glCompileShader i:v
+glCompileShaderARB i:v
+glCompileShaderIncludeARB iill:v nb_glCompileShaderIncludeARB
+glCompressedMultiTexImage1DEXT iiiiiiin:v
+glCompressedMultiTexImage2DEXT iiiiiiiin:v
+glCompressedMultiTexImage3DEXT iiiiiiiiin:v
+glCompressedMultiTexSubImage1DEXT iiiiiiin:v
+glCompressedMultiTexSubImage2DEXT iiiiiiiiin:v
+glCompressedMultiTexSubImage3DEXT iiiiiiiiiiin:v
+glCompressedTexImage1D iiiiiil:v nb_glCompressedTexImage1D
+glCompressedTexImage1DARB iiiiiin:v
+glCompressedTexImage2D iiiiiiil:v nb_glCompressedTexImage2D
+glCompressedTexImage2DARB iiiiiiin:v
+glCompressedTexImage3D iiiiiiiil:v nb_glCompressedTexImage3D
+glCompressedTexImage3DARB iiiiiiiin:v
+glCompressedTexImage3DOES iiiiiiiil:v nb_glCompressedTexImage3DOES
+glCompressedTexSubImage1D iiiiiil:v nb_glCompressedTexSubImage1D
+glCompressedTexSubImage1DARB iiiiiin:v
+glCompressedTexSubImage2D iiiiiiiil:v nb_glCompressedTexSubImage2D
+glCompressedTexSubImage2DARB iiiiiiiin:v
+glCompressedTexSubImage3D iiiiiiiiiil:v nb_glCompressedTexSubImage3D
+glCompressedTexSubImage3DARB iiiiiiiiiin:v
+glCompressedTexSubImage3DOES iiiiiiiiiil:v nb_glCompressedTexSubImage3DOES
+glCompressedTextureImage1DEXT iiiiiiin:v
+glCompressedTextureImage2DEXT iiiiiiiin:v
+glCompressedTextureImage3DEXT iiiiiiiiin:v
+glCompressedTextureSubImage1D iiiiiil:v nb_glCompressedTextureSubImage1D
+glCompressedTextureSubImage1DEXT iiiiiiin:v
+glCompressedTextureSubImage2D iiiiiiiil:v nb_glCompressedTextureSubImage2D
+glCompressedTextureSubImage2DEXT iiiiiiiiin:v
+glCompressedTextureSubImage3D iiiiiiiiiil:v nb_glCompressedTextureSubImage3D
+glCompressedTextureSubImage3DEXT iiiiiiiiiiin:v
+glConvolutionFilter1D iiiiil:v nb_glConvolutionFilter1D
+glConvolutionFilter1DEXT iiiiin:v
+glConvolutionFilter2D iiiiiil:v nb_glConvolutionFilter2D
+glConvolutionFilter2DEXT iiiiiin:v
+glConvolutionParameterf iif:v
+glConvolutionParameterfEXT iif:v
+glConvolutionParameterfv iin:v
+glConvolutionParameterfvEXT iin:v
+glConvolutionParameteri iii:v
+glConvolutionParameteriEXT iii:v
+glConvolutionParameteriv iin:v
+glConvolutionParameterivEXT iin:v
+glConvolutionParameterxOES iii:v
+glConvolutionParameterxvOES iin:v
+glCopyBufferSubData iilll:v
+glCopyBufferSubDataNV iilll:v
+glCopyColorSubTable iiiii:v
+glCopyColorSubTableEXT iiiii:v
+glCopyColorTable iiiii:v
+glCopyColorTableSGI iiiii:v
+glCopyConvolutionFilter1D iiiii:v
+glCopyConvolutionFilter1DEXT iiiii:v
+glCopyConvolutionFilter2D iiiiii:v
+glCopyConvolutionFilter2DEXT iiiiii:v
+glCopyImageSubData iiiiiiiiiiiiiii:v
+glCopyImageSubDataEXT iiiiiiiiiiiiiii:v
+glCopyImageSubDataNV iiiiiiiiiiiiiii:v
+glCopyImageSubDataOES iiiiiiiiiiiiiii:v
+glCopyMultiTexImage1DEXT iiiiiiii:v
+glCopyMultiTexImage2DEXT iiiiiiiii:v
+glCopyMultiTexSubImage1DEXT iiiiiii:v
+glCopyMultiTexSubImage2DEXT iiiiiiiii:v
+glCopyMultiTexSubImage3DEXT iiiiiiiiii:v
+glCopyNamedBufferSubData iilll:v
+glCopyPixels iiiii:v
+glCopyTexImage1D iiiiiii:v
+glCopyTexImage1DEXT iiiiiii:v
+glCopyTexImage2D iiiiiiii:v
+glCopyTexImage2DEXT iiiiiiii:v
+glCopyTexSubImage1D iiiiii:v
+glCopyTexSubImage1DEXT iiiiii:v
+glCopyTexSubImage2D iiiiiiii:v
+glCopyTexSubImage2DEXT iiiiiiii:v
+glCopyTexSubImage3D iiiiiiiii:v
+glCopyTexSubImage3DEXT iiiiiiiii:v
+glCopyTexSubImage3DOES iiiiiiiii:v
+glCopyTextureImage1DEXT iiiiiiii:v
+glCopyTextureImage2DEXT iiiiiiiii:v
+glCopyTextureLevelsAPPLE iiii:v
+glCopyTextureSubImage1D iiiiii:v
+glCopyTextureSubImage1DEXT iiiiiii:v
+glCopyTextureSubImage2D iiiiiiii:v
+glCopyTextureSubImage2DEXT iiiiiiiii:v
+glCopyTextureSubImage3D iiiiiiiii:v
+glCopyTextureSubImage3DEXT iiiiiiiiii:v
+glCreateBuffers in:v
+glCreateFramebuffers in:v
+glCreateMemoryObjectsEXT in:v
+glCreateProgram v:i
+glCreateProgramObjectARB v:i
+glCreateProgramPipelines in:v
+glCreateQueries iin:v
+glCreateRenderbuffers in:v
+glCreateSamplers in:v
+glCreateShader i:i
+glCreateShaderObjectARB i:i
+glCreateShaderProgramEXT in:i
+glCreateShaderProgramv iil:i nb_glCreateShaderProgramv
+glCreateShaderProgramvEXT iil:i nb_glCreateShaderProgramvEXT
+glCreateTextures iin:v
+glCreateTransformFeedbacks in:v
+glCreateVertexArrays in:v
+glCullFace i:v
+glCurrentPaletteMatrixARB i:v
+glDebugMessageCallback ll:v nb_glDebugMessageCallback
+glDebugMessageCallbackAMD ll:v nb_glDebugMessageCallbackAMD
+glDebugMessageCallbackARB ll:v nb_glDebugMessageCallbackARB
+glDebugMessageCallbackKHR ll:v nb_glDebugMessageCallbackKHR
+glDebugMessageControl iiiinb:v
+glDebugMessageControlARB iiiinb:v
+glDebugMessageControlKHR iiiinb:v
+glDebugMessageEnableAMD iiinb:v
+glDebugMessageInsert iiiiin:v
+glDebugMessageInsertAMD iiiin:v
+glDebugMessageInsertARB iiiiin:v
+glDebugMessageInsertKHR iiiiin:v
+glDeformSGIX i:v
+glDeformationMap3dSGIX iddiiddiiddiin:v
+glDeformationMap3fSGIX iffiiffiiffiin:v
+glDeleteAsyncMarkersSGIX ii:v
+glDeleteBuffers in:v
+glDeleteBuffersARB in:v
+glDeleteFencesAPPLE in:v
+glDeleteFencesNV in:v
+glDeleteFragmentShaderATI i:v
+glDeleteFramebuffers in:v
+glDeleteFramebuffersEXT in:v
+glDeleteFramebuffersOES in:v
+glDeleteLists ii:v
+glDeleteMemoryObjectsEXT in:v
+glDeleteNamedStringARB in:v
+glDeleteNamesAMD iin:v
+glDeleteObjectARB i:v
+glDeleteOcclusionQueriesNV in:v
+glDeletePerfMonitorsAMD in:v
+glDeleteProgram i:v
+glDeleteProgramPipelines in:v
+glDeleteProgramPipelinesEXT in:v
+glDeleteProgramsARB in:v
+glDeleteProgramsNV in:v
+glDeleteQueries in:v
+glDeleteQueriesARB in:v
+glDeleteQueriesEXT in:v
+glDeleteRenderbuffers in:v
+glDeleteRenderbuffersEXT in:v
+glDeleteRenderbuffersOES in:v
+glDeleteSamplers in:v
+glDeleteSemaphoresEXT in:v
+glDeleteShader i:v
+glDeleteSync l:v
+glDeleteSyncAPPLE l:v
+glDeleteTextures in:v
+glDeleteTexturesEXT in:v
+glDeleteTransformFeedbacks in:v
+glDeleteTransformFeedbacksNV in:v
+glDeleteVertexArrays in:v
+glDeleteVertexArraysAPPLE in:v
+glDeleteVertexArraysOES in:v
+glDepthBoundsEXT dd:v
+glDepthBoundsdNV dd:v
+glDepthFunc i:v
+glDepthMask b:v
+glDepthRange dd:v
+glDepthRangeArraydvNV iin:v
+glDepthRangeArrayfvNV iin:v
+glDepthRangeArrayfvOES iin:v
+glDepthRangeArrayv iin:v
+glDepthRangeIndexed idd:v
+glDepthRangeIndexeddNV idd:v
+glDepthRangeIndexedfNV iff:v
+glDepthRangeIndexedfOES iff:v
+glDepthRangedNV dd:v
+glDepthRangef ff:v
+glDepthRangefOES ff:v
+glDepthRangex ii:v
+glDepthRangexOES ii:v
+glDetachObjectARB ii:v
+glDetachShader ii:v
+glDisable i:v
+glDisableClientState i:v
+glDisableClientStateIndexedEXT ii:v
+glDisableClientStateiEXT ii:v
+glDisableDriverControlQCOM i:v
+glDisableIndexedEXT ii:v
+glDisableVertexArrayAttrib ii:v
+glDisableVertexArrayAttribEXT ii:v
+glDisableVertexArrayEXT ii:v
+glDisableVertexAttribArray i:v
+glDisableVertexAttribArrayARB i:v
+glDisablei ii:v
+glDisableiEXT ii:v
+glDisableiNV ii:v
+glDisableiOES ii:v
+glDiscardFramebufferEXT iin:v
+glDispatchCompute iii:v
+glDispatchComputeGroupSizeARB iiiiii:v
+glDispatchComputeIndirect l:v
+glDrawArrays iii:v
+glDrawArraysEXT iii:v
+glDrawArraysIndirect il:v nb_glDrawArraysIndirect
+glDrawArraysInstanced iiii:v
+glDrawArraysInstancedANGLE iiii:v
+glDrawArraysInstancedARB iiii:v
+glDrawArraysInstancedBaseInstance iiiii:v
+glDrawArraysInstancedBaseInstanceEXT iiiii:v
+glDrawArraysInstancedEXT iiii:v
+glDrawArraysInstancedNV iiii:v
+glDrawBuffer i:v
+glDrawBuffers in:v
+glDrawBuffersARB in:v
+glDrawBuffersATI in:v
+glDrawBuffersEXT in:v
+glDrawBuffersNV in:v
+glDrawElementArrayAPPLE iii:v
+glDrawElementArrayATI ii:v
+glDrawElements iiil:v nb_glDrawElements
+glDrawElementsBaseVertex iiili:v nb_glDrawElementsBaseVertex
+glDrawElementsBaseVertexEXT iiili:v nb_glDrawElementsBaseVertexEXT
+glDrawElementsBaseVertexOES iiili:v nb_glDrawElementsBaseVertexOES
+glDrawElementsIndirect iil:v nb_glDrawElementsIndirect
+glDrawElementsInstanced iiili:v nb_glDrawElementsInstanced
+glDrawElementsInstancedANGLE iiini:v
+glDrawElementsInstancedARB iiili:v nb_glDrawElementsInstancedARB
+glDrawElementsInstancedBaseInstance iiilii:v nb_glDrawElementsInstancedBaseInstance
+glDrawElementsInstancedBaseInstanceEXT iiilii:v nb_glDrawElementsInstancedBaseInstanceEXT
+glDrawElementsInstancedBaseVertex iiilii:v nb_glDrawElementsInstancedBaseVertex
+glDrawElementsInstancedBaseVertexBaseInstance iiiliii:v nb_glDrawElementsInstancedBaseVertexBaseInstance
+glDrawElementsInstancedBaseVertexBaseInstanceEXT iiiliii:v nb_glDrawElementsInstancedBaseVertexBaseInstanceEXT
+glDrawElementsInstancedBaseVertexEXT iiilii:v nb_glDrawElementsInstancedBaseVertexEXT
+glDrawElementsInstancedBaseVertexOES iiilii:v nb_glDrawElementsInstancedBaseVertexOES
+glDrawElementsInstancedEXT iiili:v nb_glDrawElementsInstancedEXT
+glDrawElementsInstancedNV iiini:v
+glDrawMeshTasksEXT iii:v
+glDrawMeshTasksIndirectEXT l:v
+glDrawPixels iiiil:v nb_glDrawPixels
+glDrawRangeElementArrayAPPLE iiiii:v
+glDrawRangeElementArrayATI iiii:v
+glDrawRangeElements iiiiil:v nb_glDrawRangeElements
+glDrawRangeElementsBaseVertex iiiiili:v nb_glDrawRangeElementsBaseVertex
+glDrawRangeElementsBaseVertexEXT iiiiili:v nb_glDrawRangeElementsBaseVertexEXT
+glDrawRangeElementsBaseVertexOES iiiiili:v nb_glDrawRangeElementsBaseVertexOES
+glDrawRangeElementsEXT iiiiil:v nb_glDrawRangeElementsEXT
+glDrawTransformFeedback ii:v
+glDrawTransformFeedbackEXT ii:v
+glDrawTransformFeedbackInstanced iii:v
+glDrawTransformFeedbackInstancedEXT iii:v
+glDrawTransformFeedbackNV ii:v
+glDrawTransformFeedbackStream iii:v
+glDrawTransformFeedbackStreamInstanced iiii:v
+glEGLImageTargetRenderbufferStorageOES in:v
+glEGLImageTargetTexStorageEXT inn:v
+glEGLImageTargetTexture2DOES in:v
+glEGLImageTargetTextureStorageEXT inn:v
+glEdgeFlag b:v
+glEdgeFlagPointer il:v nb_glEdgeFlagPointer
+glEdgeFlagPointerEXT iil:v nb_glEdgeFlagPointerEXT
+glEdgeFlagv n:v
+glElementPointerAPPLE in:v
+glElementPointerATI in:v
+glEnable i:v
+glEnableClientState i:v
+glEnableClientStateIndexedEXT ii:v
+glEnableClientStateiEXT ii:v
+glEnableDriverControlQCOM i:v
+glEnableIndexedEXT ii:v
+glEnableVertexArrayAttrib ii:v
+glEnableVertexArrayAttribEXT ii:v
+glEnableVertexArrayEXT ii:v
+glEnableVertexAttribArray i:v
+glEnableVertexAttribArrayARB i:v
+glEnablei ii:v
+glEnableiEXT ii:v
+glEnableiNV ii:v
+glEnableiOES ii:v
+glEnd v:v
+glEndConditionalRender v:v
+glEndConditionalRenderNV v:v
+glEndConditionalRenderNVX v:v
+glEndFragmentShaderATI v:v
+glEndList v:v
+glEndOcclusionQueryNV v:v
+glEndPerfMonitorAMD i:v
+glEndQuery i:v
+glEndQueryARB i:v
+glEndQueryEXT i:v
+glEndQueryIndexed ii:v
+glEndTilingQCOM i:v
+glEndTransformFeedback v:v
+glEndTransformFeedbackEXT v:v
+glEndTransformFeedbackNV v:v
+glEvalCoord1d d:v
+glEvalCoord1dv n:v
+glEvalCoord1f f:v
+glEvalCoord1fv n:v
+glEvalCoord1xOES i:v
+glEvalCoord1xvOES n:v
+glEvalCoord2d dd:v
+glEvalCoord2dv n:v
+glEvalCoord2f ff:v
+glEvalCoord2fv n:v
+glEvalCoord2xOES ii:v
+glEvalCoord2xvOES n:v
+glEvalMesh1 iii:v
+glEvalMesh2 iiiii:v
+glEvalPoint1 i:v
+glEvalPoint2 ii:v
+glEvaluateDepthValuesARB v:v
+glExtGetBufferPointervQCOM in:v
+glExtGetBuffersQCOM nin:v
+glExtGetFramebuffersQCOM nin:v
+glExtGetProgramBinarySourceQCOM iinn:v
+glExtGetProgramsQCOM nin:v
+glExtGetRenderbuffersQCOM nin:v
+glExtGetShadersQCOM nin:v
+glExtGetTexLevelParameterivQCOM iiiin:v
+glExtGetTexSubImageQCOM iiiiiiiiiin:v
+glExtGetTexturesQCOM nin:v
+glExtIsProgramBinaryQCOM i:i
+glFeedbackBuffer iin:v
+glFeedbackBufferxOES iin:v
+glFenceSync ii:l
+glFenceSyncAPPLE ii:l
+glFinalCombinerInputNV iiii:v
+glFinish v:v
+glFinishAsyncSGIX n:i
+glFinishFenceAPPLE i:v
+glFinishFenceNV i:v
+glFinishObjectAPPLE ii:v
+glFinishTextureSUNX v:v
+glFlush v:v
+glFlushMappedBufferRange ill:v
+glFlushMappedBufferRangeAPPLE ill:v
+glFlushMappedBufferRangeEXT ill:v
+glFlushMappedNamedBufferRange ill:v
+glFlushMappedNamedBufferRangeEXT ill:v
+glFlushPixelDataRangeNV i:v
+glFlushRasterSGIX v:v
+glFlushVertexArrayRangeAPPLE in:v
+glFlushVertexArrayRangeNV v:v
+glFogCoordPointer iil:v nb_glFogCoordPointer
+glFogCoordPointerEXT iil:v nb_glFogCoordPointerEXT
+glFogCoordd d:v
+glFogCoorddEXT d:v
+glFogCoorddv n:v
+glFogCoorddvEXT n:v
+glFogCoordf f:v
+glFogCoordfEXT f:v
+glFogCoordfv n:v
+glFogCoordfvEXT n:v
+glFogCoordhNV h:v
+glFogCoordhvNV n:v
+glFogFuncSGIS in:v
+glFogf if:v
+glFogfv in:v
+glFogi ii:v
+glFogiv in:v
+glFogx ii:v
+glFogxOES ii:v
+glFogxv in:v
+glFogxvOES in:v
+glFrameTerminatorGREMEDY v:v
+glFramebufferDrawBufferEXT ii:v
+glFramebufferDrawBuffersEXT iin:v
+glFramebufferFetchBarrierEXT v:v
+glFramebufferFetchBarrierQCOM v:v
+glFramebufferParameteri iii:v
+glFramebufferParameteriMESA iii:v
+glFramebufferReadBufferEXT ii:v
+glFramebufferRenderbuffer iiii:v
+glFramebufferRenderbufferEXT iiii:v
+glFramebufferRenderbufferOES iiii:v
+glFramebufferSampleLocationsfvARB iiin:v
+glFramebufferSampleLocationsfvNV iiin:v
+glFramebufferSamplePositionsfvAMD iiin:v
+glFramebufferShadingRateEXT iiiiiii:v
+glFramebufferTexture iiii:v
+glFramebufferTexture1D iiiii:v
+glFramebufferTexture1DEXT iiiii:v
+glFramebufferTexture2D iiiii:v
+glFramebufferTexture2DEXT iiiii:v
+glFramebufferTexture2DMultisampleEXT iiiiii:v
+glFramebufferTexture2DMultisampleIMG iiiiii:v
+glFramebufferTexture2DOES iiiii:v
+glFramebufferTexture3D iiiiii:v
+glFramebufferTexture3DEXT iiiiii:v
+glFramebufferTexture3DOES iiiiii:v
+glFramebufferTextureARB iiii:v
+glFramebufferTextureEXT iiii:v
+glFramebufferTextureFaceARB iiiii:v
+glFramebufferTextureFaceEXT iiiii:v
+glFramebufferTextureLayer iiiii:v
+glFramebufferTextureLayerARB iiiii:v
+glFramebufferTextureLayerEXT iiiii:v
+glFramebufferTextureMultisampleMultiviewOVR iiiiiii:v
+glFramebufferTextureMultiviewOVR iiiiii:v
+glFramebufferTextureOES iiii:v
+glFreeObjectBufferATI i:v
+glFrontFace i:v
+glFrustum dddddd:v
+glFrustumf ffffff:v
+glFrustumfOES ffffff:v
+glFrustumx iiiiii:v
+glFrustumxOES iiiiii:v
+glGenAsyncMarkersSGIX i:i
+glGenBuffers in:v
+glGenBuffersARB in:v
+glGenFencesAPPLE in:v
+glGenFencesNV in:v
+glGenFragmentShadersATI i:i
+glGenFramebuffers in:v
+glGenFramebuffersEXT in:v
+glGenFramebuffersOES in:v
+glGenLists i:i
+glGenNamesAMD iin:v
+glGenOcclusionQueriesNV in:v
+glGenPerfMonitorsAMD in:v
+glGenProgramPipelines in:v
+glGenProgramPipelinesEXT in:v
+glGenProgramsARB in:v
+glGenProgramsNV in:v
+glGenQueries in:v
+glGenQueriesARB in:v
+glGenQueriesEXT in:v
+glGenRenderbuffers in:v
+glGenRenderbuffersEXT in:v
+glGenRenderbuffersOES in:v
+glGenSamplers in:v
+glGenSemaphoresEXT in:v
+glGenTextures in:v
+glGenTexturesEXT in:v
+glGenTransformFeedbacks in:v
+glGenTransformFeedbacksNV in:v
+glGenVertexArrays in:v
+glGenVertexArraysAPPLE in:v
+glGenVertexArraysOES in:v
+glGenerateMipmap i:v
+glGenerateMipmapEXT i:v
+glGenerateMipmapOES i:v
+glGenerateMultiTexMipmapEXT ii:v
+glGenerateTextureMipmap i:v
+glGenerateTextureMipmapEXT ii:v
+glGetActiveAtomicCounterBufferiv iiin:v
+glGetActiveAttrib iiinnnn:v
+glGetActiveAttribARB iiinnnn:v
+glGetActiveSubroutineName iiiinn:v
+glGetActiveSubroutineUniformName iiiinn:v
+glGetActiveSubroutineUniformiv iiiin:v
+glGetActiveUniform iiinnnn:v
+glGetActiveUniformARB iiinnnn:v
+glGetActiveUniformBlockName iiinn:v
+glGetActiveUniformBlockiv iiin:v
+glGetActiveUniformName iiinn:v
+glGetActiveUniformsiv iinin:v
+glGetActiveVaryingNV iiinnnn:v
+glGetArrayObjectfvATI iin:v
+glGetArrayObjectivATI iin:v
+glGetAttachedObjectsARB iinn:v
+glGetAttachedShaders iinn:v
+glGetAttribLocation in:i
+glGetAttribLocationARB in:i
+glGetBooleanIndexedvEXT iin:v
+glGetBooleani_v iin:v
+glGetBooleanv in:v
+glGetBufferParameteri64v iin:v
+glGetBufferParameteriv iin:v
+glGetBufferParameterivARB iin:v
+glGetBufferPointerv iil:v nb_glGetBufferPointerv
+glGetBufferPointervARB iil:v nb_glGetBufferPointervARB
+glGetBufferPointervOES iil:v nb_glGetBufferPointervOES
+glGetBufferSubData illn:v
+glGetBufferSubDataARB illn:v
+glGetClipPlane in:v
+glGetClipPlanef in:v
+glGetClipPlanefOES in:v
+glGetClipPlanex in:v
+glGetClipPlanexOES in:v
+glGetColorTable iiin:v
+glGetColorTableEXT iiin:v
+glGetColorTableParameterfv iin:v
+glGetColorTableParameterfvEXT iin:v
+glGetColorTableParameterfvSGI iin:v
+glGetColorTableParameteriv iin:v
+glGetColorTableParameterivEXT iin:v
+glGetColorTableParameterivSGI iin:v
+glGetColorTableSGI iiin:v
+glGetCombinerInputParameterfvNV iiiin:v
+glGetCombinerInputParameterivNV iiiin:v
+glGetCombinerOutputParameterfvNV iiin:v
+glGetCombinerOutputParameterivNV iiin:v
+glGetCombinerStageParameterfvNV iin:v
+glGetCompressedMultiTexImageEXT iiin:v
+glGetCompressedTexImage iil:v nb_glGetCompressedTexImage
+glGetCompressedTexImageARB iin:v
+glGetCompressedTextureImage iiil:v nb_glGetCompressedTextureImage
+glGetCompressedTextureImageEXT iiin:v
+glGetCompressedTextureSubImage iiiiiiiiil:v nb_glGetCompressedTextureSubImage
+glGetConvolutionFilter iiin:v
+glGetConvolutionFilterEXT iiin:v
+glGetConvolutionParameterfv iin:v
+glGetConvolutionParameterfvEXT iin:v
+glGetConvolutionParameteriv iin:v
+glGetConvolutionParameterivEXT iin:v
+glGetConvolutionParameterxvOES iin:v
+glGetDebugMessageLog iinnnnnn:i
+glGetDebugMessageLogAMD iinnnnn:i
+glGetDebugMessageLogARB iinnnnnn:i
+glGetDebugMessageLogKHR iinnnnnn:i
+glGetDoubleIndexedvEXT iin:v
+glGetDoublei_v iin:v
+glGetDoublei_vEXT iin:v
+glGetDoublev in:v
+glGetDriverControlStringQCOM iinn:v
+glGetDriverControlsQCOM nin:v
+glGetError v:i
+glGetFenceivNV iin:v
+glGetFinalCombinerInputParameterfvNV iin:v
+glGetFinalCombinerInputParameterivNV iin:v
+glGetFixedv in:v
+glGetFixedvOES in:v
+glGetFloatIndexedvEXT iin:v
+glGetFloati_v iin:v
+glGetFloati_vEXT iin:v
+glGetFloati_vNV iin:v
+glGetFloati_vOES iin:v
+glGetFloatv in:v
+glGetFogFuncSGIS n:v
+glGetFragDataIndex in:i
+glGetFragDataIndexEXT in:i
+glGetFragDataLocation in:i
+glGetFragDataLocationEXT in:i
+glGetFragmentShadingRatesEXT iinn:v
+glGetFramebufferAttachmentParameteriv iiin:v
+glGetFramebufferAttachmentParameterivEXT iiin:v
+glGetFramebufferAttachmentParameterivOES iiin:v
+glGetFramebufferParameterfvAMD iiiiin:v
+glGetFramebufferParameteriv iin:v
+glGetFramebufferParameterivEXT iin:v
+glGetFramebufferParameterivMESA iin:v
+glGetGraphicsResetStatus v:i
+glGetGraphicsResetStatusARB v:i
+glGetGraphicsResetStatusEXT v:i
+glGetGraphicsResetStatusKHR v:i
+glGetHandleARB i:i
+glGetHistogram ibiin:v
+glGetHistogramEXT ibiin:v
+glGetHistogramParameterfv iin:v
+glGetHistogramParameterfvEXT iin:v
+glGetHistogramParameteriv iin:v
+glGetHistogramParameterivEXT iin:v
+glGetHistogramParameterxvOES iin:v
+glGetImageHandleARB iibii:j
+glGetImageHandleNV iibii:j
+glGetImageTransformParameterfvHP iin:v
+glGetImageTransformParameterivHP iin:v
+glGetInfoLogARB iinn:v
+glGetInstrumentsSGIX v:i
+glGetInteger64i_v iin:v
+glGetInteger64v in:v
+glGetInteger64vAPPLE in:v
+glGetInteger64vEXT in:v
+glGetIntegerIndexedvEXT iin:v
+glGetIntegeri_v iin:v
+glGetIntegeri_vEXT iin:v
+glGetIntegerv in:v
+glGetInternalformatSampleivNV iiiiin:v
+glGetInternalformati64v iiiin:v
+glGetInternalformativ iiiin:v
+glGetLightfv iin:v
+glGetLightiv iin:v
+glGetLightxOES iin:v
+glGetLightxv iin:v
+glGetLightxvOES iin:v
+glGetListParameterfvSGIX iin:v
+glGetListParameterivSGIX iin:v
+glGetMapdv iin:v
+glGetMapfv iin:v
+glGetMapiv iin:v
+glGetMapxvOES iin:v
+glGetMaterialfv iin:v
+glGetMaterialiv iin:v
+glGetMaterialxOES iin:v
+glGetMaterialxv iin:v
+glGetMaterialxvOES iin:v
+glGetMemoryObjectParameterivEXT iin:v
+glGetMinmax ibiin:v
+glGetMinmaxEXT ibiin:v
+glGetMinmaxParameterfv iin:v
+glGetMinmaxParameterfvEXT iin:v
+glGetMinmaxParameteriv iin:v
+glGetMinmaxParameterivEXT iin:v
+glGetMultiTexEnvfvEXT iiin:v
+glGetMultiTexEnvivEXT iiin:v
+glGetMultiTexGendvEXT iiin:v
+glGetMultiTexGenfvEXT iiin:v
+glGetMultiTexGenivEXT iiin:v
+glGetMultiTexImageEXT iiiiin:v
+glGetMultiTexLevelParameterfvEXT iiiin:v
+glGetMultiTexLevelParameterivEXT iiiin:v
+glGetMultiTexParameterIivEXT iiin:v
+glGetMultiTexParameterIuivEXT iiin:v
+glGetMultiTexParameterfvEXT iiin:v
+glGetMultiTexParameterivEXT iiin:v
+glGetMultisamplefv iin:v
+glGetMultisamplefvNV iin:v
+glGetNamedBufferParameteri64v iin:v
+glGetNamedBufferParameteriv iin:v
+glGetNamedBufferParameterivEXT iin:v
+glGetNamedBufferPointerv iil:v nb_glGetNamedBufferPointerv
+glGetNamedBufferPointervEXT iil:v nb_glGetNamedBufferPointervEXT
+glGetNamedBufferSubData illn:v
+glGetNamedBufferSubDataEXT illn:v
+glGetNamedFramebufferAttachmentParameteriv iiin:v
+glGetNamedFramebufferAttachmentParameterivEXT iiin:v
+glGetNamedFramebufferParameterfvAMD iiiiin:v
+glGetNamedFramebufferParameteriv iin:v
+glGetNamedFramebufferParameterivEXT iin:v
+glGetNamedProgramLocalParameterIivEXT iiin:v
+glGetNamedProgramLocalParameterIuivEXT iiin:v
+glGetNamedProgramLocalParameterdvEXT iiin:v
+glGetNamedProgramLocalParameterfvEXT iiin:v
+glGetNamedProgramStringEXT iiin:v
+glGetNamedProgramivEXT iiin:v
+glGetNamedRenderbufferParameteriv iin:v
+glGetNamedRenderbufferParameterivEXT iin:v
+glGetNamedStringARB ininn:v
+glGetNamedStringivARB inin:v
+glGetObjectBufferfvATI iin:v
+glGetObjectBufferivATI iin:v
+glGetObjectLabel iiinn:v
+glGetObjectLabelEXT iiinn:v
+glGetObjectLabelKHR iiinn:v
+glGetObjectParameterfvARB iin:v
+glGetObjectParameterivAPPLE iiin:v
+glGetObjectParameterivARB iin:v
+glGetObjectPtrLabel ninn:v
+glGetObjectPtrLabelKHR ninn:v
+glGetOcclusionQueryivNV iin:v
+glGetOcclusionQueryuivNV iin:v
+glGetPerfMonitorCounterDataAMD iiinn:v
+glGetPerfMonitorCounterInfoAMD iiin:v
+glGetPerfMonitorCounterStringAMD iiinn:v
+glGetPerfMonitorCountersAMD innin:v
+glGetPerfMonitorGroupStringAMD iinn:v
+glGetPerfMonitorGroupsAMD nin:v
+glGetPixelMapfv in:v
+glGetPixelMapuiv in:v
+glGetPixelMapusv in:v
+glGetPixelMapxv iin:v
+glGetPixelTransformParameterfvEXT iin:v
+glGetPixelTransformParameterivEXT iin:v
+glGetPointerIndexedvEXT iil:v nb_glGetPointerIndexedvEXT
+glGetPointeri_vEXT iil:v nb_glGetPointeri_vEXT
+glGetPointerv il:v nb_glGetPointerv
+glGetPointervEXT il:v nb_glGetPointervEXT
+glGetPointervKHR il:v nb_glGetPointervKHR
+glGetPolygonStipple l:v nb_glGetPolygonStipple
+glGetProgramBinary iinnn:v
+glGetProgramBinaryOES iinnn:v
+glGetProgramEnvParameterIivNV iin:v
+glGetProgramEnvParameterIuivNV iin:v
+glGetProgramEnvParameterdvARB iin:v
+glGetProgramEnvParameterfvARB iin:v
+glGetProgramInfoLog iinn:v
+glGetProgramInterfaceiv iiin:v
+glGetProgramLocalParameterIivNV iin:v
+glGetProgramLocalParameterIuivNV iin:v
+glGetProgramLocalParameterdvARB iin:v
+glGetProgramLocalParameterfvARB iin:v
+glGetProgramPipelineInfoLog iinn:v
+glGetProgramPipelineInfoLogEXT iinn:v
+glGetProgramPipelineiv iin:v
+glGetProgramPipelineivEXT iin:v
+glGetProgramResourceIndex iin:i
+glGetProgramResourceLocation iin:i
+glGetProgramResourceLocationIndex iin:i
+glGetProgramResourceLocationIndexEXT iin:i
+glGetProgramResourceName iiiinn:v
+glGetProgramResourceiv iiiininn:v
+glGetProgramStageiv iiin:v
+glGetProgramStringARB iin:v
+glGetProgramiv iin:v
+glGetProgramivARB iin:v
+glGetQueryBufferObjecti64v iiil:v
+glGetQueryBufferObjectiv iiil:v
+glGetQueryBufferObjectui64v iiil:v
+glGetQueryBufferObjectuiv iiil:v
+glGetQueryIndexediv iiin:v
+glGetQueryObjecti64v iin:v
+glGetQueryObjecti64vEXT iin:v
+glGetQueryObjectiv iin:v
+glGetQueryObjectivARB iin:v
+glGetQueryObjectivEXT iin:v
+glGetQueryObjectui64v iin:v
+glGetQueryObjectui64vEXT iin:v
+glGetQueryObjectuiv iin:v
+glGetQueryObjectuivARB iin:v
+glGetQueryObjectuivEXT iin:v
+glGetQueryiv iin:v
+glGetQueryivARB iin:v
+glGetQueryivEXT iin:v
+glGetRenderbufferParameteriv iin:v
+glGetRenderbufferParameterivEXT iin:v
+glGetRenderbufferParameterivOES iin:v
+glGetSamplerParameterIiv iin:v
+glGetSamplerParameterIivEXT iin:v
+glGetSamplerParameterIivOES iin:v
+glGetSamplerParameterIuiv iin:v
+glGetSamplerParameterIuivEXT iin:v
+glGetSamplerParameterIuivOES iin:v
+glGetSamplerParameterfv iin:v
+glGetSamplerParameteriv iin:v
+glGetSemaphoreParameterui64vEXT iin:v
+glGetSeparableFilter iiinnn:v
+glGetSeparableFilterEXT iiinnn:v
+glGetShaderInfoLog iinn:v
+glGetShaderPrecisionFormat iinn:v
+glGetShaderSource iinn:v
+glGetShaderSourceARB iinn:v
+glGetShaderiv iin:v
+glGetString i:P
+glGetStringi ii:P
+glGetSubroutineIndex iin:i
+glGetSubroutineUniformLocation iin:i
+glGetSynciv liinn:v
+glGetSyncivAPPLE liinn:v
+glGetTexBumpParameterfvATI in:v
+glGetTexBumpParameterivATI in:v
+glGetTexEnvfv iin:v
+glGetTexEnviv iin:v
+glGetTexEnvxv iin:v
+glGetTexEnvxvOES iin:v
+glGetTexGendv iin:v
+glGetTexGenfv iin:v
+glGetTexGenfvOES iin:v
+glGetTexGeniv iin:v
+glGetTexGenivOES iin:v
+glGetTexGenxvOES iin:v
+glGetTexImage iiiil:v nb_glGetTexImage
+glGetTexLevelParameterfv iiin:v
+glGetTexLevelParameteriv iiin:v
+glGetTexLevelParameterxvOES iiin:v
+glGetTexParameterIiv iin:v
+glGetTexParameterIivEXT iin:v
+glGetTexParameterIivOES iin:v
+glGetTexParameterIuiv iin:v
+glGetTexParameterIuivEXT iin:v
+glGetTexParameterIuivOES iin:v
+glGetTexParameterPointervAPPLE iin:v
+glGetTexParameterfv iin:v
+glGetTexParameteriv iin:v
+glGetTexParameterxv iin:v
+glGetTexParameterxvOES iin:v
+glGetTextureHandleARB i:j
+glGetTextureHandleIMG i:j
+glGetTextureHandleNV i:j
+glGetTextureImage iiiiil:v nb_glGetTextureImage
+glGetTextureImageEXT iiiiin:v
+glGetTextureLevelParameterfv iiin:v
+glGetTextureLevelParameterfvEXT iiiin:v
+glGetTextureLevelParameteriv iiin:v
+glGetTextureLevelParameterivEXT iiiin:v
+glGetTextureParameterIiv iin:v
+glGetTextureParameterIivEXT iiin:v
+glGetTextureParameterIuiv iin:v
+glGetTextureParameterIuivEXT iiin:v
+glGetTextureParameterfv iin:v
+glGetTextureParameterfvEXT iiin:v
+glGetTextureParameteriv iin:v
+glGetTextureParameterivEXT iiin:v
+glGetTextureSamplerHandleARB ii:j
+glGetTextureSamplerHandleIMG ii:j
+glGetTextureSamplerHandleNV ii:j
+glGetTextureSubImage iiiiiiiiiiil:v nb_glGetTextureSubImage
+glGetTransformFeedbackVarying iiinnnn:v
+glGetTransformFeedbackVaryingEXT iiinnnn:v
+glGetTransformFeedbackVaryingNV iin:v
+glGetTransformFeedbacki64_v iiin:v
+glGetTransformFeedbacki_v iiin:v
+glGetTransformFeedbackiv iin:v
+glGetTranslatedShaderSourceANGLE iinn:v
+glGetUniformBlockIndex in:i
+glGetUniformIndices iill:v nb_glGetUniformIndices
+glGetUniformLocation in:i
+glGetUniformLocationARB in:i
+glGetUniformSubroutineuiv iin:v
+glGetUniformdv iin:v
+glGetUniformfv iin:v
+glGetUniformfvARB iin:v
+glGetUniformi64vARB iin:v
+glGetUniformi64vNV iin:v
+glGetUniformiv iin:v
+glGetUniformivARB iin:v
+glGetUniformui64vARB iin:v
+glGetUniformui64vNV iin:v
+glGetUniformuiv iin:v
+glGetUniformuivEXT iin:v
+glGetUnsignedBytei_vEXT iin:v
+glGetUnsignedBytevEXT in:v
+glGetVaryingLocationNV in:i
+glGetVertexArrayIndexed64iv iiin:v
+glGetVertexArrayIndexediv iiin:v
+glGetVertexArrayIntegeri_vEXT iiin:v
+glGetVertexArrayIntegervEXT iin:v
+glGetVertexArrayPointeri_vEXT iiil:v nb_glGetVertexArrayPointeri_vEXT
+glGetVertexArrayPointervEXT iil:v nb_glGetVertexArrayPointervEXT
+glGetVertexArrayiv iin:v
+glGetVertexAttribArrayObjectfvATI iin:v
+glGetVertexAttribArrayObjectivATI iin:v
+glGetVertexAttribIiv iin:v
+glGetVertexAttribIivEXT iin:v
+glGetVertexAttribIuiv iin:v
+glGetVertexAttribIuivEXT iin:v
+glGetVertexAttribLdv iin:v
+glGetVertexAttribLdvEXT iin:v
+glGetVertexAttribLi64vNV iin:v
+glGetVertexAttribLui64vARB iin:v
+glGetVertexAttribLui64vNV iin:v
+glGetVertexAttribPointerv iil:v nb_glGetVertexAttribPointerv
+glGetVertexAttribPointervARB iil:v nb_glGetVertexAttribPointervARB
+glGetVertexAttribPointervNV iil:v nb_glGetVertexAttribPointervNV
+glGetVertexAttribdv iin:v
+glGetVertexAttribdvARB iin:v
+glGetVertexAttribdvNV iin:v
+glGetVertexAttribfv iin:v
+glGetVertexAttribfvARB iin:v
+glGetVertexAttribfvNV iin:v
+glGetVertexAttribiv iin:v
+glGetVertexAttribivARB iin:v
+glGetVertexAttribivNV iin:v
+glGetnColorTable iiiin:v
+glGetnColorTableARB iiiin:v
+glGetnCompressedTexImage iiil:v nb_glGetnCompressedTexImage
+glGetnCompressedTexImageARB iiil:v nb_glGetnCompressedTexImageARB
+glGetnConvolutionFilter iiiin:v
+glGetnConvolutionFilterARB iiiin:v
+glGetnHistogram ibiiin:v
+glGetnHistogramARB ibiiin:v
+glGetnMapdv iiin:v
+glGetnMapdvARB iiin:v
+glGetnMapfv iiin:v
+glGetnMapfvARB iiin:v
+glGetnMapiv iiin:v
+glGetnMapivARB iiin:v
+glGetnMinmax ibiiin:v
+glGetnMinmaxARB ibiiin:v
+glGetnPixelMapfv iin:v
+glGetnPixelMapfvARB iin:v
+glGetnPixelMapuiv iin:v
+glGetnPixelMapuivARB iin:v
+glGetnPixelMapusv iin:v
+glGetnPixelMapusvARB iin:v
+glGetnPolygonStipple il:v nb_glGetnPolygonStipple
+glGetnPolygonStippleARB in:v
+glGetnSeparableFilter iiiininn:v
+glGetnSeparableFilterARB iiiininn:v
+glGetnTexImage iiiiil:v nb_glGetnTexImage
+glGetnTexImageARB iiiiil:v nb_glGetnTexImageARB
+glGetnUniformdv iiin:v
+glGetnUniformdvARB iiin:v
+glGetnUniformfv iiin:v
+glGetnUniformfvARB iiin:v
+glGetnUniformfvEXT iiin:v
+glGetnUniformfvKHR iiin:v
+glGetnUniformi64vARB iiin:v
+glGetnUniformiv iiin:v
+glGetnUniformivARB iiin:v
+glGetnUniformivEXT iiin:v
+glGetnUniformivKHR iiin:v
+glGetnUniformui64vARB iiin:v
+glGetnUniformuiv iiin:v
+glGetnUniformuivARB iiin:v
+glGetnUniformuivKHR iiin:v
+glHint ii:v
+glHintPGI ii:v
+glHistogram iiib:v
+glHistogramEXT iiib:v
+glImageTransformParameterfHP iif:v
+glImageTransformParameterfvHP iin:v
+glImageTransformParameteriHP iii:v
+glImageTransformParameterivHP iin:v
+glImportMemoryFdEXT ijii:v
+glImportSemaphoreFdEXT iii:v
+glIndexMask i:v
+glIndexPointer iil:v nb_glIndexPointer
+glIndexPointerEXT iiil:v nb_glIndexPointerEXT
+glIndexd d:v
+glIndexdv n:v
+glIndexf f:v
+glIndexfv n:v
+glIndexi i:v
+glIndexiv n:v
+glIndexs s:v
+glIndexsv n:v
+glIndexub b:v
+glIndexubv n:v
+glIndexxOES i:v
+glIndexxvOES n:v
+glInitNames v:v
+glInsertEventMarkerEXT in:v
+glInstrumentsBufferSGIX in:v
+glInterleavedArrays iin:v
+glInvalidateBufferData i:v
+glInvalidateBufferSubData ill:v
+glInvalidateFramebuffer iin:v
+glInvalidateNamedFramebufferData iin:v
+glInvalidateNamedFramebufferSubData iiniiii:v
+glInvalidateSubFramebuffer iiniiii:v
+glInvalidateTexImage ii:v
+glInvalidateTexSubImage iiiiiiii:v
+glIsAsyncMarkerSGIX i:i
+glIsBuffer i:i
+glIsBufferARB i:i
+glIsEnabled i:i
+glIsEnabledIndexedEXT ii:i
+glIsEnabledi ii:i
+glIsEnablediEXT ii:i
+glIsEnablediNV ii:i
+glIsEnablediOES ii:i
+glIsFenceAPPLE i:i
+glIsFenceNV i:i
+glIsFramebuffer i:i
+glIsFramebufferEXT i:i
+glIsFramebufferOES i:i
+glIsImageHandleResidentARB j:i
+glIsImageHandleResidentNV j:i
+glIsList i:i
+glIsMemoryObjectEXT i:i
+glIsNameAMD ii:i
+glIsNamedStringARB in:i
+glIsObjectBufferATI i:i
+glIsOcclusionQueryNV i:i
+glIsProgram i:i
+glIsProgramARB i:i
+glIsProgramNV i:i
+glIsProgramPipeline i:i
+glIsProgramPipelineEXT i:i
+glIsQuery i:i
+glIsQueryARB i:i
+glIsQueryEXT i:i
+glIsRenderbuffer i:i
+glIsRenderbufferEXT i:i
+glIsRenderbufferOES i:i
+glIsSampler i:i
+glIsSemaphoreEXT i:i
+glIsShader i:i
+glIsSync l:i
+glIsSyncAPPLE l:i
+glIsTexture i:i
+glIsTextureEXT i:i
+glIsTextureHandleResidentARB j:i
+glIsTextureHandleResidentNV j:i
+glIsTransformFeedback i:i
+glIsTransformFeedbackNV i:i
+glIsVertexArray i:i
+glIsVertexArrayAPPLE i:i
+glIsVertexArrayOES i:i
+glLabelObjectEXT iiin:v
+glLightModelf if:v
+glLightModelfv in:v
+glLightModeli ii:v
+glLightModeliv in:v
+glLightModelx ii:v
+glLightModelxOES ii:v
+glLightModelxv in:v
+glLightModelxvOES in:v
+glLightf iif:v
+glLightfv iin:v
+glLighti iii:v
+glLightiv iin:v
+glLightx iii:v
+glLightxOES iii:v
+glLightxv iin:v
+glLightxvOES iin:v
+glLineStipple ih:v
+glLineWidth f:v
+glLineWidthx i:v
+glLineWidthxOES i:v
+glLinkProgram i:v
+glLinkProgramARB i:v
+glListBase i:v
+glListParameterfSGIX iif:v
+glListParameterfvSGIX iin:v
+glListParameteriSGIX iii:v
+glListParameterivSGIX iin:v
+glLoadIdentity v:v
+glLoadIdentityDeformationMapSGIX i:v
+glLoadMatrixd n:v
+glLoadMatrixf n:v
+glLoadMatrixx n:v
+glLoadMatrixxOES n:v
+glLoadName i:v
+glLoadTransposeMatrixd n:v
+glLoadTransposeMatrixdARB n:v
+glLoadTransposeMatrixf n:v
+glLoadTransposeMatrixfARB n:v
+glLoadTransposeMatrixxOES n:v
+glLockArraysEXT ii:v
+glLogicOp i:v
+glMakeImageHandleNonResidentARB j:v
+glMakeImageHandleNonResidentNV j:v
+glMakeImageHandleResidentARB ji:v
+glMakeImageHandleResidentNV ji:v
+glMakeTextureHandleNonResidentARB j:v
+glMakeTextureHandleNonResidentNV j:v
+glMakeTextureHandleResidentARB j:v
+glMakeTextureHandleResidentNV j:v
+glMap1d iddiin:v
+glMap1f iffiin:v
+glMap1xOES iiiiin:v
+glMap2d iddiiddiin:v
+glMap2f iffiiffiin:v
+glMap2xOES iiiiiiiiin:v
+glMapBuffer ii:P
+glMapBufferARB ii:P
+glMapBufferOES ii:P
+glMapBufferRange illi:P
+glMapBufferRangeEXT illi:P
+glMapGrid1d idd:v
+glMapGrid1f iff:v
+glMapGrid1xOES iii:v
+glMapGrid2d iddidd:v
+glMapGrid2f iffiff:v
+glMapGrid2xOES iiiii:v
+glMapNamedBuffer ii:P
+glMapNamedBufferEXT ii:P
+glMapNamedBufferRange illi:P
+glMapNamedBufferRangeEXT illi:P
+glMapObjectBufferATI i:P
+glMaterialf iif:v
+glMaterialfv iin:v
+glMateriali iii:v
+glMaterialiv iin:v
+glMaterialx iii:v
+glMaterialxOES iii:v
+glMaterialxv iin:v
+glMaterialxvOES iin:v
+glMatrixFrustumEXT idddddd:v
+glMatrixIndexPointerARB iiin:v
+glMatrixIndexubvARB in:v
+glMatrixIndexuivARB in:v
+glMatrixIndexusvARB in:v
+glMatrixLoadIdentityEXT i:v
+glMatrixLoadTransposedEXT in:v
+glMatrixLoadTransposefEXT in:v
+glMatrixLoaddEXT in:v
+glMatrixLoadfEXT in:v
+glMatrixMode i:v
+glMatrixMultTransposedEXT in:v
+glMatrixMultTransposefEXT in:v
+glMatrixMultdEXT in:v
+glMatrixMultfEXT in:v
+glMatrixOrthoEXT idddddd:v
+glMatrixPopEXT i:v
+glMatrixPushEXT i:v
+glMatrixRotatedEXT idddd:v
+glMatrixRotatefEXT iffff:v
+glMatrixScaledEXT iddd:v
+glMatrixScalefEXT ifff:v
+glMatrixTranslatedEXT iddd:v
+glMatrixTranslatefEXT ifff:v
+glMaxActiveShaderCoresARM i:v
+glMaxShaderCompilerThreadsARB i:v
+glMaxShaderCompilerThreadsKHR i:v
+glMemoryBarrier i:v
+glMemoryBarrierByRegion i:v
+glMemoryBarrierEXT i:v
+glMemoryObjectParameterivEXT iin:v
+glMinSampleShading f:v
+glMinSampleShadingARB f:v
+glMinSampleShadingOES f:v
+glMinmax iib:v
+glMinmaxEXT iib:v
+glMultMatrixd n:v
+glMultMatrixf n:v
+glMultMatrixx n:v
+glMultMatrixxOES n:v
+glMultTransposeMatrixd n:v
+glMultTransposeMatrixdARB n:v
+glMultTransposeMatrixf n:v
+glMultTransposeMatrixfARB n:v
+glMultTransposeMatrixxOES n:v
+glMultiDrawArrays inni:v
+glMultiDrawArraysEXT inni:v
+glMultiDrawArraysIndirect ilii:v nb_glMultiDrawArraysIndirect
+glMultiDrawArraysIndirectAMD inii:v
+glMultiDrawArraysIndirectCount inlii:v
+glMultiDrawArraysIndirectCountARB inlii:v
+glMultiDrawArraysIndirectEXT ilii:v nb_glMultiDrawArraysIndirectEXT
+glMultiDrawElementArrayAPPLE inni:v
+glMultiDrawElements ilili:v nb_glMultiDrawElements
+glMultiDrawElementsBaseVertex ililil:v nb_glMultiDrawElementsBaseVertex
+glMultiDrawElementsBaseVertexEXT ililil:v nb_glMultiDrawElementsBaseVertexEXT
+glMultiDrawElementsEXT ilili:v nb_glMultiDrawElementsEXT
+glMultiDrawElementsIndirect iilii:v nb_glMultiDrawElementsIndirect
+glMultiDrawElementsIndirectAMD iinii:v
+glMultiDrawElementsIndirectCount iinlii:v
+glMultiDrawElementsIndirectCountARB iinlii:v
+glMultiDrawElementsIndirectEXT iilii:v nb_glMultiDrawElementsIndirectEXT
+glMultiDrawMeshTasksIndirectCountEXT llii:v
+glMultiDrawMeshTasksIndirectEXT lii:v
+glMultiDrawRangeElementArrayAPPLE iiinni:v
+glMultiTexBufferEXT iiii:v
+glMultiTexCoord1bOES ic:v
+glMultiTexCoord1bvOES in:v
+glMultiTexCoord1d id:v
+glMultiTexCoord1dARB id:v
+glMultiTexCoord1dv in:v
+glMultiTexCoord1dvARB in:v
+glMultiTexCoord1f if:v
+glMultiTexCoord1fARB if:v
+glMultiTexCoord1fv in:v
+glMultiTexCoord1fvARB in:v
+glMultiTexCoord1hNV ih:v
+glMultiTexCoord1hvNV in:v
+glMultiTexCoord1i ii:v
+glMultiTexCoord1iARB ii:v
+glMultiTexCoord1iv in:v
+glMultiTexCoord1ivARB in:v
+glMultiTexCoord1s is:v
+glMultiTexCoord1sARB is:v
+glMultiTexCoord1sv in:v
+glMultiTexCoord1svARB in:v
+glMultiTexCoord1xOES ii:v
+glMultiTexCoord1xvOES in:v
+glMultiTexCoord2bOES icc:v
+glMultiTexCoord2bvOES in:v
+glMultiTexCoord2d idd:v
+glMultiTexCoord2dARB idd:v
+glMultiTexCoord2dv in:v
+glMultiTexCoord2dvARB in:v
+glMultiTexCoord2f iff:v
+glMultiTexCoord2fARB iff:v
+glMultiTexCoord2fv in:v
+glMultiTexCoord2fvARB in:v
+glMultiTexCoord2hNV ihh:v
+glMultiTexCoord2hvNV in:v
+glMultiTexCoord2i iii:v
+glMultiTexCoord2iARB iii:v
+glMultiTexCoord2iv in:v
+glMultiTexCoord2ivARB in:v
+glMultiTexCoord2s iss:v
+glMultiTexCoord2sARB iss:v
+glMultiTexCoord2sv in:v
+glMultiTexCoord2svARB in:v
+glMultiTexCoord2xOES iii:v
+glMultiTexCoord2xvOES in:v
+glMultiTexCoord3bOES iccc:v
+glMultiTexCoord3bvOES in:v
+glMultiTexCoord3d iddd:v
+glMultiTexCoord3dARB iddd:v
+glMultiTexCoord3dv in:v
+glMultiTexCoord3dvARB in:v
+glMultiTexCoord3f ifff:v
+glMultiTexCoord3fARB ifff:v
+glMultiTexCoord3fv in:v
+glMultiTexCoord3fvARB in:v
+glMultiTexCoord3hNV ihhh:v
+glMultiTexCoord3hvNV in:v
+glMultiTexCoord3i iiii:v
+glMultiTexCoord3iARB iiii:v
+glMultiTexCoord3iv in:v
+glMultiTexCoord3ivARB in:v
+glMultiTexCoord3s isss:v
+glMultiTexCoord3sARB isss:v
+glMultiTexCoord3sv in:v
+glMultiTexCoord3svARB in:v
+glMultiTexCoord3xOES iiii:v
+glMultiTexCoord3xvOES in:v
+glMultiTexCoord4bOES icccc:v
+glMultiTexCoord4bvOES in:v
+glMultiTexCoord4d idddd:v
+glMultiTexCoord4dARB idddd:v
+glMultiTexCoord4dv in:v
+glMultiTexCoord4dvARB in:v
+glMultiTexCoord4f iffff:v
+glMultiTexCoord4fARB iffff:v
+glMultiTexCoord4fv in:v
+glMultiTexCoord4fvARB in:v
+glMultiTexCoord4hNV ihhhh:v
+glMultiTexCoord4hvNV in:v
+glMultiTexCoord4i iiiii:v
+glMultiTexCoord4iARB iiiii:v
+glMultiTexCoord4iv in:v
+glMultiTexCoord4ivARB in:v
+glMultiTexCoord4s issss:v
+glMultiTexCoord4sARB issss:v
+glMultiTexCoord4sv in:v
+glMultiTexCoord4svARB in:v
+glMultiTexCoord4x iiiii:v
+glMultiTexCoord4xOES iiiii:v
+glMultiTexCoord4xvOES in:v
+glMultiTexCoordP1ui iii:v
+glMultiTexCoordP1uiv iin:v
+glMultiTexCoordP2ui iii:v
+glMultiTexCoordP2uiv iin:v
+glMultiTexCoordP3ui iii:v
+glMultiTexCoordP3uiv iin:v
+glMultiTexCoordP4ui iii:v
+glMultiTexCoordP4uiv iin:v
+glMultiTexCoordPointerEXT iiiin:v
+glMultiTexEnvfEXT iiif:v
+glMultiTexEnvfvEXT iiin:v
+glMultiTexEnviEXT iiii:v
+glMultiTexEnvivEXT iiin:v
+glMultiTexGendEXT iiid:v
+glMultiTexGendvEXT iiin:v
+glMultiTexGenfEXT iiif:v
+glMultiTexGenfvEXT iiin:v
+glMultiTexGeniEXT iiii:v
+glMultiTexGenivEXT iiin:v
+glMultiTexImage1DEXT iiiiiiiin:v
+glMultiTexImage2DEXT iiiiiiiiin:v
+glMultiTexImage3DEXT iiiiiiiiiin:v
+glMultiTexParameterIivEXT iiin:v
+glMultiTexParameterIuivEXT iiin:v
+glMultiTexParameterfEXT iiif:v
+glMultiTexParameterfvEXT iiin:v
+glMultiTexParameteriEXT iiii:v
+glMultiTexParameterivEXT iiin:v
+glMultiTexSubImage1DEXT iiiiiiin:v
+glMultiTexSubImage2DEXT iiiiiiiiin:v
+glMultiTexSubImage3DEXT iiiiiiiiiiin:v
+glNamedBufferData ilni:v
+glNamedBufferDataEXT ilni:v
+glNamedBufferPageCommitmentARB illb:v
+glNamedBufferPageCommitmentEXT illb:v
+glNamedBufferStorage ilni:v
+glNamedBufferStorageEXT ilni:v
+glNamedBufferStorageMemEXT ilij:v
+glNamedBufferSubData illn:v
+glNamedBufferSubDataEXT illn:v
+glNamedCopyBufferSubDataEXT iilll:v
+glNamedFramebufferDrawBuffer ii:v
+glNamedFramebufferDrawBuffers iin:v
+glNamedFramebufferParameteri iii:v
+glNamedFramebufferParameteriEXT iii:v
+glNamedFramebufferReadBuffer ii:v
+glNamedFramebufferRenderbuffer iiii:v
+glNamedFramebufferRenderbufferEXT iiii:v
+glNamedFramebufferSampleLocationsfvARB iiin:v
+glNamedFramebufferSampleLocationsfvNV iiin:v
+glNamedFramebufferSamplePositionsfvAMD iiin:v
+glNamedFramebufferTexture iiii:v
+glNamedFramebufferTexture1DEXT iiiii:v
+glNamedFramebufferTexture2DEXT iiiii:v
+glNamedFramebufferTexture3DEXT iiiiii:v
+glNamedFramebufferTextureEXT iiii:v
+glNamedFramebufferTextureFaceEXT iiiii:v
+glNamedFramebufferTextureLayer iiiii:v
+glNamedFramebufferTextureLayerEXT iiiii:v
+glNamedFramebufferTextureMultiviewOVR iiiiii:v
+glNamedProgramLocalParameter4dEXT iiidddd:v
+glNamedProgramLocalParameter4dvEXT iiin:v
+glNamedProgramLocalParameter4fEXT iiiffff:v
+glNamedProgramLocalParameter4fvEXT iiin:v
+glNamedProgramLocalParameterI4iEXT iiiiiii:v
+glNamedProgramLocalParameterI4ivEXT iiin:v
+glNamedProgramLocalParameterI4uiEXT iiiiiii:v
+glNamedProgramLocalParameterI4uivEXT iiin:v
+glNamedProgramLocalParameters4fvEXT iiiin:v
+glNamedProgramLocalParametersI4ivEXT iiiin:v
+glNamedProgramLocalParametersI4uivEXT iiiin:v
+glNamedProgramStringEXT iiiin:v
+glNamedRenderbufferStorage iiii:v
+glNamedRenderbufferStorageEXT iiii:v
+glNamedRenderbufferStorageMultisample iiiii:v
+glNamedRenderbufferStorageMultisampleAdvancedAMD iiiiii:v
+glNamedRenderbufferStorageMultisampleCoverageEXT iiiiii:v
+glNamedRenderbufferStorageMultisampleEXT iiiii:v
+glNamedStringARB iinin:v
+glNewList ii:v
+glNewObjectBufferATI ini:i
+glNormal3b ccc:v
+glNormal3bv n:v
+glNormal3d ddd:v
+glNormal3dv n:v
+glNormal3f fff:v
+glNormal3fv n:v
+glNormal3hNV hhh:v
+glNormal3hvNV n:v
+glNormal3i iii:v
+glNormal3iv n:v
+glNormal3s sss:v
+glNormal3sv n:v
+glNormal3x iii:v
+glNormal3xOES iii:v
+glNormal3xvOES n:v
+glNormalP3ui ii:v
+glNormalP3uiv in:v
+glNormalPointer iil:v nb_glNormalPointer
+glNormalPointerEXT iiil:v nb_glNormalPointerEXT
+glObjectLabel iiin:v
+glObjectLabelKHR iiin:v
+glObjectPtrLabel nin:v
+glObjectPtrLabelKHR nin:v
+glObjectPurgeableAPPLE iii:i
+glObjectUnpurgeableAPPLE iii:i
+glOrtho dddddd:v
+glOrthof ffffff:v
+glOrthofOES ffffff:v
+glOrthox iiiiii:v
+glOrthoxOES iiiiii:v
+glPassTexCoordATI iii:v
+glPassThrough f:v
+glPassThroughxOES i:v
+glPatchParameterfv in:v
+glPatchParameteri ii:v
+glPatchParameteriEXT ii:v
+glPatchParameteriOES ii:v
+glPauseTransformFeedback v:v
+glPauseTransformFeedbackNV v:v
+glPixelDataRangeNV iin:v
+glPixelMapfv iin:v
+glPixelMapuiv iin:v
+glPixelMapusv iin:v
+glPixelMapx iin:v
+glPixelStoref if:v
+glPixelStorei ii:v
+glPixelStorex ii:v
+glPixelTransferf if:v
+glPixelTransferi ii:v
+glPixelTransferxOES ii:v
+glPixelTransformParameterfEXT iif:v
+glPixelTransformParameterfvEXT iin:v
+glPixelTransformParameteriEXT iii:v
+glPixelTransformParameterivEXT iin:v
+glPixelZoom ff:v
+glPixelZoomxOES ii:v
+glPointParameterf if:v
+glPointParameterfARB if:v
+glPointParameterfEXT if:v
+glPointParameterfSGIS if:v
+glPointParameterfv in:v
+glPointParameterfvARB in:v
+glPointParameterfvEXT in:v
+glPointParameterfvSGIS in:v
+glPointParameteri ii:v
+glPointParameteriNV ii:v
+glPointParameteriv in:v
+glPointParameterivNV in:v
+glPointParameterx ii:v
+glPointParameterxOES ii:v
+glPointParameterxv in:v
+glPointParameterxvOES in:v
+glPointSize f:v
+glPointSizex i:v
+glPointSizexOES i:v
+glPollAsyncSGIX n:i
+glPollInstrumentsSGIX n:i
+glPolygonMode ii:v
+glPolygonModeNV ii:v
+glPolygonOffset ff:v
+glPolygonOffsetClamp fff:v
+glPolygonOffsetClampEXT fff:v
+glPolygonOffsetEXT ff:v
+glPolygonOffsetx ii:v
+glPolygonOffsetxOES ii:v
+glPolygonStipple l:v nb_glPolygonStipple
+glPopAttrib v:v
+glPopClientAttrib v:v
+glPopDebugGroup v:v
+glPopDebugGroupKHR v:v
+glPopGroupMarkerEXT v:v
+glPopMatrix v:v
+glPopName v:v
+glPrimitiveBoundingBox ffffffff:v
+glPrimitiveBoundingBoxARB ffffffff:v
+glPrimitiveBoundingBoxEXT ffffffff:v
+glPrimitiveBoundingBoxOES ffffffff:v
+glPrimitiveRestartIndex i:v
+glPrimitiveRestartIndexNV i:v
+glPrimitiveRestartNV v:v
+glPrioritizeTextures inn:v
+glPrioritizeTexturesEXT inn:v
+glPrioritizeTexturesxOES inn:v
+glProgramBinary iini:v
+glProgramBinaryOES iini:v
+glProgramEnvParameter4dARB iidddd:v
+glProgramEnvParameter4dvARB iin:v
+glProgramEnvParameter4fARB iiffff:v
+glProgramEnvParameter4fvARB iin:v
+glProgramEnvParameterI4iNV iiiiii:v
+glProgramEnvParameterI4ivNV iin:v
+glProgramEnvParameterI4uiNV iiiiii:v
+glProgramEnvParameterI4uivNV iin:v
+glProgramEnvParameters4fvEXT iiin:v
+glProgramEnvParametersI4ivNV iiin:v
+glProgramEnvParametersI4uivNV iiin:v
+glProgramLocalParameter4dARB iidddd:v
+glProgramLocalParameter4dvARB iin:v
+glProgramLocalParameter4fARB iiffff:v
+glProgramLocalParameter4fvARB iin:v
+glProgramLocalParameterI4iNV iiiiii:v
+glProgramLocalParameterI4ivNV iin:v
+glProgramLocalParameterI4uiNV iiiiii:v
+glProgramLocalParameterI4uivNV iin:v
+glProgramLocalParameters4fvEXT iiin:v
+glProgramLocalParametersI4ivNV iiin:v
+glProgramLocalParametersI4uivNV iiin:v
+glProgramParameteri iii:v
+glProgramParameteriARB iii:v
+glProgramParameteriEXT iii:v
+glProgramStringARB iiin:v
+glProgramUniform1d iid:v
+glProgramUniform1dEXT iid:v
+glProgramUniform1dv iiin:v
+glProgramUniform1dvEXT iiin:v
+glProgramUniform1f iif:v
+glProgramUniform1fEXT iif:v
+glProgramUniform1fv iiin:v
+glProgramUniform1fvEXT iiin:v
+glProgramUniform1i iii:v
+glProgramUniform1i64ARB iij:v
+glProgramUniform1i64NV iij:v
+glProgramUniform1i64vARB iiin:v
+glProgramUniform1i64vNV iiin:v
+glProgramUniform1iEXT iii:v
+glProgramUniform1iv iiin:v
+glProgramUniform1ivEXT iiin:v
+glProgramUniform1ui iii:v
+glProgramUniform1ui64ARB iij:v
+glProgramUniform1ui64NV iij:v
+glProgramUniform1ui64vARB iiin:v
+glProgramUniform1ui64vNV iiin:v
+glProgramUniform1uiEXT iii:v
+glProgramUniform1uiv iiin:v
+glProgramUniform1uivEXT iiin:v
+glProgramUniform2d iidd:v
+glProgramUniform2dEXT iidd:v
+glProgramUniform2dv iiin:v
+glProgramUniform2dvEXT iiin:v
+glProgramUniform2f iiff:v
+glProgramUniform2fEXT iiff:v
+glProgramUniform2fv iiin:v
+glProgramUniform2fvEXT iiin:v
+glProgramUniform2i iiii:v
+glProgramUniform2i64ARB iijj:v
+glProgramUniform2i64NV iijj:v
+glProgramUniform2i64vARB iiin:v
+glProgramUniform2i64vNV iiin:v
+glProgramUniform2iEXT iiii:v
+glProgramUniform2iv iiin:v
+glProgramUniform2ivEXT iiin:v
+glProgramUniform2ui iiii:v
+glProgramUniform2ui64ARB iijj:v
+glProgramUniform2ui64NV iijj:v
+glProgramUniform2ui64vARB iiin:v
+glProgramUniform2ui64vNV iiin:v
+glProgramUniform2uiEXT iiii:v
+glProgramUniform2uiv iiin:v
+glProgramUniform2uivEXT iiin:v
+glProgramUniform3d iiddd:v
+glProgramUniform3dEXT iiddd:v
+glProgramUniform3dv iiin:v
+glProgramUniform3dvEXT iiin:v
+glProgramUniform3f iifff:v
+glProgramUniform3fEXT iifff:v
+glProgramUniform3fv iiin:v
+glProgramUniform3fvEXT iiin:v
+glProgramUniform3i iiiii:v
+glProgramUniform3i64ARB iijjj:v
+glProgramUniform3i64NV iijjj:v
+glProgramUniform3i64vARB iiin:v
+glProgramUniform3i64vNV iiin:v
+glProgramUniform3iEXT iiiii:v
+glProgramUniform3iv iiin:v
+glProgramUniform3ivEXT iiin:v
+glProgramUniform3ui iiiii:v
+glProgramUniform3ui64ARB iijjj:v
+glProgramUniform3ui64NV iijjj:v
+glProgramUniform3ui64vARB iiin:v
+glProgramUniform3ui64vNV iiin:v
+glProgramUniform3uiEXT iiiii:v
+glProgramUniform3uiv iiin:v
+glProgramUniform3uivEXT iiin:v
+glProgramUniform4d iidddd:v
+glProgramUniform4dEXT iidddd:v
+glProgramUniform4dv iiin:v
+glProgramUniform4dvEXT iiin:v
+glProgramUniform4f iiffff:v
+glProgramUniform4fEXT iiffff:v
+glProgramUniform4fv iiin:v
+glProgramUniform4fvEXT iiin:v
+glProgramUniform4i iiiiii:v
+glProgramUniform4i64ARB iijjjj:v
+glProgramUniform4i64NV iijjjj:v
+glProgramUniform4i64vARB iiin:v
+glProgramUniform4i64vNV iiin:v
+glProgramUniform4iEXT iiiiii:v
+glProgramUniform4iv iiin:v
+glProgramUniform4ivEXT iiin:v
+glProgramUniform4ui iiiiii:v
+glProgramUniform4ui64ARB iijjjj:v
+glProgramUniform4ui64NV iijjjj:v
+glProgramUniform4ui64vARB iiin:v
+glProgramUniform4ui64vNV iiin:v
+glProgramUniform4uiEXT iiiiii:v
+glProgramUniform4uiv iiin:v
+glProgramUniform4uivEXT iiin:v
+glProgramUniformHandleui64ARB iij:v
+glProgramUniformHandleui64IMG iij:v
+glProgramUniformHandleui64NV iij:v
+glProgramUniformHandleui64vARB iiin:v
+glProgramUniformHandleui64vIMG iiin:v
+glProgramUniformHandleui64vNV iiin:v
+glProgramUniformMatrix2dv iiibn:v
+glProgramUniformMatrix2dvEXT iiibn:v
+glProgramUniformMatrix2fv iiibn:v
+glProgramUniformMatrix2fvEXT iiibn:v
+glProgramUniformMatrix2x3dv iiibn:v
+glProgramUniformMatrix2x3dvEXT iiibn:v
+glProgramUniformMatrix2x3fv iiibn:v
+glProgramUniformMatrix2x3fvEXT iiibn:v
+glProgramUniformMatrix2x4dv iiibn:v
+glProgramUniformMatrix2x4dvEXT iiibn:v
+glProgramUniformMatrix2x4fv iiibn:v
+glProgramUniformMatrix2x4fvEXT iiibn:v
+glProgramUniformMatrix3dv iiibn:v
+glProgramUniformMatrix3dvEXT iiibn:v
+glProgramUniformMatrix3fv iiibn:v
+glProgramUniformMatrix3fvEXT iiibn:v
+glProgramUniformMatrix3x2dv iiibn:v
+glProgramUniformMatrix3x2dvEXT iiibn:v
+glProgramUniformMatrix3x2fv iiibn:v
+glProgramUniformMatrix3x2fvEXT iiibn:v
+glProgramUniformMatrix3x4dv iiibn:v
+glProgramUniformMatrix3x4dvEXT iiibn:v
+glProgramUniformMatrix3x4fv iiibn:v
+glProgramUniformMatrix3x4fvEXT iiibn:v
+glProgramUniformMatrix4dv iiibn:v
+glProgramUniformMatrix4dvEXT iiibn:v
+glProgramUniformMatrix4fv iiibn:v
+glProgramUniformMatrix4fvEXT iiibn:v
+glProgramUniformMatrix4x2dv iiibn:v
+glProgramUniformMatrix4x2dvEXT iiibn:v
+glProgramUniformMatrix4x2fv iiibn:v
+glProgramUniformMatrix4x2fvEXT iiibn:v
+glProgramUniformMatrix4x3dv iiibn:v
+glProgramUniformMatrix4x3dvEXT iiibn:v
+glProgramUniformMatrix4x3fv iiibn:v
+glProgramUniformMatrix4x3fvEXT iiibn:v
+glProvokingVertex i:v
+glProvokingVertexEXT i:v
+glPushAttrib i:v
+glPushClientAttrib i:v
+glPushClientAttribDefaultEXT i:v
+glPushDebugGroup iiin:v
+glPushDebugGroupKHR iiin:v
+glPushGroupMarkerEXT in:v
+glPushMatrix v:v
+glPushName i:v
+glQueryCounter ii:v
+glQueryCounterEXT ii:v
+glQueryMatrixxOES nn:i
+glRasterPos2d dd:v
+glRasterPos2dv n:v
+glRasterPos2f ff:v
+glRasterPos2fv n:v
+glRasterPos2i ii:v
+glRasterPos2iv n:v
+glRasterPos2s ss:v
+glRasterPos2sv n:v
+glRasterPos2xOES ii:v
+glRasterPos2xvOES n:v
+glRasterPos3d ddd:v
+glRasterPos3dv n:v
+glRasterPos3f fff:v
+glRasterPos3fv n:v
+glRasterPos3i iii:v
+glRasterPos3iv n:v
+glRasterPos3s sss:v
+glRasterPos3sv n:v
+glRasterPos3xOES iii:v
+glRasterPos3xvOES n:v
+glRasterPos4d dddd:v
+glRasterPos4dv n:v
+glRasterPos4f ffff:v
+glRasterPos4fv n:v
+glRasterPos4i iiii:v
+glRasterPos4iv n:v
+glRasterPos4s ssss:v
+glRasterPos4sv n:v
+glRasterPos4xOES iiii:v
+glRasterPos4xvOES n:v
+glReadBuffer i:v
+glReadBufferNV i:v
+glReadInstrumentsSGIX i:v
+glReadPixels iiiiiil:v nb_glReadPixels
+glReadnPixels iiiiiiil:v nb_glReadnPixels
+glReadnPixelsARB iiiiiiil:v nb_glReadnPixelsARB
+glReadnPixelsEXT iiiiiiil:v nb_glReadnPixelsEXT
+glReadnPixelsKHR iiiiiiil:v nb_glReadnPixelsKHR
+glRectd dddd:v
+glRectdv nn:v
+glRectf ffff:v
+glRectfv nn:v
+glRecti iiii:v
+glRectiv nn:v
+glRects ssss:v
+glRectsv nn:v
+glRectxOES iiii:v
+glRectxvOES nn:v
+glReleaseShaderCompiler v:v
+glRenderMode i:i
+glRenderbufferStorage iiii:v
+glRenderbufferStorageEXT iiii:v
+glRenderbufferStorageMultisample iiiii:v
+glRenderbufferStorageMultisampleANGLE iiiii:v
+glRenderbufferStorageMultisampleAPPLE iiiii:v
+glRenderbufferStorageMultisampleAdvancedAMD iiiiii:v
+glRenderbufferStorageMultisampleCoverageNV iiiiii:v
+glRenderbufferStorageMultisampleEXT iiiii:v
+glRenderbufferStorageMultisampleIMG iiiii:v
+glRenderbufferStorageMultisampleNV iiiii:v
+glRenderbufferStorageOES iiii:v
+glResetHistogram i:v
+glResetHistogramEXT i:v
+glResetMinmax i:v
+glResetMinmaxEXT i:v
+glResizeBuffersMESA v:v
+glResolveDepthValuesNV v:v
+glResolveMultisampleFramebufferAPPLE v:v
+glResumeTransformFeedback v:v
+glResumeTransformFeedbackNV v:v
+glRotated dddd:v
+glRotatef ffff:v
+glRotatex iiii:v
+glRotatexOES iiii:v
+glSampleCoverage fb:v
+glSampleCoverageARB fb:v
+glSampleCoveragex ib:v
+glSampleCoveragexOES ib:v
+glSampleMapATI iii:v
+glSampleMaskEXT fb:v
+glSampleMaskIndexedNV ii:v
+glSampleMaskSGIS fb:v
+glSampleMaski ii:v
+glSamplePatternEXT i:v
+glSamplePatternSGIS i:v
+glSamplerParameterIiv iin:v
+glSamplerParameterIivEXT iin:v
+glSamplerParameterIivOES iin:v
+glSamplerParameterIuiv iin:v
+glSamplerParameterIuivEXT iin:v
+glSamplerParameterIuivOES iin:v
+glSamplerParameterf iif:v
+glSamplerParameterfv iin:v
+glSamplerParameteri iii:v
+glSamplerParameteriv iin:v
+glScaled ddd:v
+glScalef fff:v
+glScalex iii:v
+glScalexOES iii:v
+glScissor iiii:v
+glScissorArrayv iin:v
+glScissorArrayvNV iin:v
+glScissorArrayvOES iin:v
+glScissorIndexed iiiii:v
+glScissorIndexedNV iiiii:v
+glScissorIndexedOES iiiii:v
+glScissorIndexedv in:v
+glScissorIndexedvNV in:v
+glScissorIndexedvOES in:v
+glSecondaryColor3b ccc:v
+glSecondaryColor3bEXT ccc:v
+glSecondaryColor3bv n:v
+glSecondaryColor3bvEXT n:v
+glSecondaryColor3d ddd:v
+glSecondaryColor3dEXT ddd:v
+glSecondaryColor3dv n:v
+glSecondaryColor3dvEXT n:v
+glSecondaryColor3f fff:v
+glSecondaryColor3fEXT fff:v
+glSecondaryColor3fv n:v
+glSecondaryColor3fvEXT n:v
+glSecondaryColor3hNV hhh:v
+glSecondaryColor3hvNV n:v
+glSecondaryColor3i iii:v
+glSecondaryColor3iEXT iii:v
+glSecondaryColor3iv n:v
+glSecondaryColor3ivEXT n:v
+glSecondaryColor3s sss:v
+glSecondaryColor3sEXT sss:v
+glSecondaryColor3sv n:v
+glSecondaryColor3svEXT n:v
+glSecondaryColor3ub bbb:v
+glSecondaryColor3ubEXT bbb:v
+glSecondaryColor3ubv n:v
+glSecondaryColor3ubvEXT n:v
+glSecondaryColor3ui iii:v
+glSecondaryColor3uiEXT iii:v
+glSecondaryColor3uiv n:v
+glSecondaryColor3uivEXT n:v
+glSecondaryColor3us hhh:v
+glSecondaryColor3usEXT hhh:v
+glSecondaryColor3usv n:v
+glSecondaryColor3usvEXT n:v
+glSecondaryColorP3ui ii:v
+glSecondaryColorP3uiv in:v
+glSecondaryColorPointer iiil:v nb_glSecondaryColorPointer
+glSecondaryColorPointerEXT iiil:v nb_glSecondaryColorPointerEXT
+glSelectBuffer in:v
+glSelectPerfMonitorCountersAMD ibiin:v
+glSemaphoreParameterui64vEXT iin:v
+glSeparableFilter2D iiiiiinl:v nb_glSeparableFilter2D
+glSeparableFilter2DEXT iiiiiinn:v
+glSetFenceAPPLE i:v
+glSetFenceNV ii:v
+glSetFragmentShaderConstantATI in:v
+glSetMultisamplefvAMD iin:v
+glShadeModel i:v
+glShaderBinary inini:v
+glShaderSource iill:v nb_glShaderSource
+glShaderSourceARB iill:v nb_glShaderSourceARB
+glShaderStorageBlockBinding iii:v
+glShadingRateCombinerOpsEXT ii:v
+glShadingRateEXT i:v
+glShadingRateQCOM i:v
+glSignalSemaphoreEXT iininn:v
+glSpecializeShader ininn:v
+glSpecializeShaderARB ininn:v
+glSpriteParameterfSGIX if:v
+glSpriteParameterfvSGIX in:v
+glSpriteParameteriSGIX ii:v
+glSpriteParameterivSGIX in:v
+glStartInstrumentsSGIX v:v
+glStartTilingQCOM iiiii:v
+glStencilFunc iii:v
+glStencilFuncSeparate iiii:v
+glStencilFuncSeparateATI iiii:v
+glStencilMask i:v
+glStencilMaskSeparate ii:v
+glStencilOp iii:v
+glStencilOpSeparate iiii:v
+glStencilOpSeparateATI iiii:v
+glStopInstrumentsSGIX i:v
+glStringMarkerGREMEDY in:v
+glTangent3bEXT ccc:v
+glTangent3bvEXT n:v
+glTangent3dEXT ddd:v
+glTangent3dvEXT n:v
+glTangent3fEXT fff:v
+glTangent3fvEXT n:v
+glTangent3iEXT iii:v
+glTangent3ivEXT n:v
+glTangent3sEXT sss:v
+glTangent3svEXT n:v
+glTangentPointerEXT iin:v
+glTbufferMask3DFX i:v
+glTestFenceAPPLE i:i
+glTestFenceNV i:i
+glTestObjectAPPLE ii:i
+glTexBuffer iii:v
+glTexBufferARB iii:v
+glTexBufferEXT iii:v
+glTexBufferOES iii:v
+glTexBufferRange iiill:v
+glTexBufferRangeEXT iiill:v
+glTexBufferRangeOES iiill:v
+glTexBumpParameterfvATI in:v
+glTexBumpParameterivATI in:v
+glTexCoord1bOES c:v
+glTexCoord1bvOES n:v
+glTexCoord1d d:v
+glTexCoord1dv n:v
+glTexCoord1f f:v
+glTexCoord1fv n:v
+glTexCoord1hNV h:v
+glTexCoord1hvNV n:v
+glTexCoord1i i:v
+glTexCoord1iv n:v
+glTexCoord1s s:v
+glTexCoord1sv n:v
+glTexCoord1xOES i:v
+glTexCoord1xvOES n:v
+glTexCoord2bOES cc:v
+glTexCoord2bvOES n:v
+glTexCoord2d dd:v
+glTexCoord2dv n:v
+glTexCoord2f ff:v
+glTexCoord2fv n:v
+glTexCoord2hNV hh:v
+glTexCoord2hvNV n:v
+glTexCoord2i ii:v
+glTexCoord2iv n:v
+glTexCoord2s ss:v
+glTexCoord2sv n:v
+glTexCoord2xOES ii:v
+glTexCoord2xvOES n:v
+glTexCoord3bOES ccc:v
+glTexCoord3bvOES n:v
+glTexCoord3d ddd:v
+glTexCoord3dv n:v
+glTexCoord3f fff:v
+glTexCoord3fv n:v
+glTexCoord3hNV hhh:v
+glTexCoord3hvNV n:v
+glTexCoord3i iii:v
+glTexCoord3iv n:v
+glTexCoord3s sss:v
+glTexCoord3sv n:v
+glTexCoord3xOES iii:v
+glTexCoord3xvOES n:v
+glTexCoord4bOES cccc:v
+glTexCoord4bvOES n:v
+glTexCoord4d dddd:v
+glTexCoord4dv n:v
+glTexCoord4f ffff:v
+glTexCoord4fv n:v
+glTexCoord4hNV hhhh:v
+glTexCoord4hvNV n:v
+glTexCoord4i iiii:v
+glTexCoord4iv n:v
+glTexCoord4s ssss:v
+glTexCoord4sv n:v
+glTexCoord4xOES iiii:v
+glTexCoord4xvOES n:v
+glTexCoordP1ui ii:v
+glTexCoordP1uiv in:v
+glTexCoordP2ui ii:v
+glTexCoordP2uiv in:v
+glTexCoordP3ui ii:v
+glTexCoordP3uiv in:v
+glTexCoordP4ui ii:v
+glTexCoordP4uiv in:v
+glTexCoordPointer iiil:v nb_glTexCoordPointer
+glTexCoordPointerEXT iiiil:v nb_glTexCoordPointerEXT
+glTexEnvf iif:v
+glTexEnvfv iin:v
+glTexEnvi iii:v
+glTexEnviv iin:v
+glTexEnvx iii:v
+glTexEnvxOES iii:v
+glTexEnvxv iin:v
+glTexEnvxvOES iin:v
+glTexGend iid:v
+glTexGendv iin:v
+glTexGenf iif:v
+glTexGenfOES iif:v
+glTexGenfv iin:v
+glTexGenfvOES iin:v
+glTexGeni iii:v
+glTexGeniOES iii:v
+glTexGeniv iin:v
+glTexGenivOES iin:v
+glTexGenxOES iii:v
+glTexGenxvOES iin:v
+glTexImage1D iiiiiiil:v nb_glTexImage1D
+glTexImage2D iiiiiiiil:v nb_glTexImage2D
+glTexImage2DMultisample iiiiib:v
+glTexImage2DMultisampleCoverageNV iiiiiib:v
+glTexImage3D iiiiiiiiil:v nb_glTexImage3D
+glTexImage3DEXT iiiiiiiiil:v nb_glTexImage3DEXT
+glTexImage3DMultisample iiiiiib:v
+glTexImage3DMultisampleCoverageNV iiiiiiib:v
+glTexImage3DOES iiiiiiiiil:v nb_glTexImage3DOES
+glTexPageCommitmentARB iiiiiiiib:v
+glTexPageCommitmentEXT iiiiiiiib:v
+glTexParameterIiv iin:v
+glTexParameterIivEXT iin:v
+glTexParameterIivOES iin:v
+glTexParameterIuiv iin:v
+glTexParameterIuivEXT iin:v
+glTexParameterIuivOES iin:v
+glTexParameterf iif:v
+glTexParameterfv iin:v
+glTexParameteri iii:v
+glTexParameteriv iin:v
+glTexParameterx iii:v
+glTexParameterxOES iii:v
+glTexParameterxv iin:v
+glTexParameterxvOES iin:v
+glTexStorage1D iiii:v
+glTexStorage1DEXT iiii:v
+glTexStorage2D iiiii:v
+glTexStorage2DEXT iiiii:v
+glTexStorage2DMultisample iiiiib:v
+glTexStorage3D iiiiii:v
+glTexStorage3DEXT iiiiii:v
+glTexStorage3DMultisample iiiiiib:v
+glTexStorage3DMultisampleOES iiiiiib:v
+glTexStorageAttribs2DEXT iiiiin:v
+glTexStorageAttribs3DEXT iiiiiin:v
+glTexStorageMem1DEXT iiiiij:v
+glTexStorageMem2DEXT iiiiiij:v
+glTexStorageMem2DMultisampleEXT iiiiibij:v
+glTexStorageMem3DEXT iiiiiiij:v
+glTexStorageMem3DMultisampleEXT iiiiiibij:v
+glTexStorageSparseAMD iiiiiii:v
+glTexSubImage1D iiiiiil:v nb_glTexSubImage1D
+glTexSubImage1DEXT iiiiiil:v nb_glTexSubImage1DEXT
+glTexSubImage2D iiiiiiiil:v nb_glTexSubImage2D
+glTexSubImage2DEXT iiiiiiiil:v nb_glTexSubImage2DEXT
+glTexSubImage3D iiiiiiiiiil:v nb_glTexSubImage3D
+glTexSubImage3DEXT iiiiiiiiiil:v nb_glTexSubImage3DEXT
+glTexSubImage3DOES iiiiiiiiiil:v nb_glTexSubImage3DOES
+glTextureBarrier v:v
+glTextureBarrierNV v:v
+glTextureBuffer iii:v
+glTextureBufferEXT iiii:v
+glTextureBufferRange iiill:v
+glTextureBufferRangeEXT iiiill:v
+glTextureImage1DEXT iiiiiiiin:v
+glTextureImage2DEXT iiiiiiiiin:v
+glTextureImage2DMultisampleCoverageNV iiiiiiib:v
+glTextureImage2DMultisampleNV iiiiiib:v
+glTextureImage3DEXT iiiiiiiiiin:v
+glTextureImage3DMultisampleCoverageNV iiiiiiiib:v
+glTextureImage3DMultisampleNV iiiiiiib:v
+glTexturePageCommitmentEXT iiiiiiiib:v
+glTextureParameterIiv iin:v
+glTextureParameterIivEXT iiin:v
+glTextureParameterIuiv iin:v
+glTextureParameterIuivEXT iiin:v
+glTextureParameterf iif:v
+glTextureParameterfEXT iiif:v
+glTextureParameterfv iin:v
+glTextureParameterfvEXT iiin:v
+glTextureParameteri iii:v
+glTextureParameteriEXT iiii:v
+glTextureParameteriv iin:v
+glTextureParameterivEXT iiin:v
+glTextureRangeAPPLE iin:v
+glTextureStorage1D iiii:v
+glTextureStorage1DEXT iiiii:v
+glTextureStorage2D iiiii:v
+glTextureStorage2DEXT iiiiii:v
+glTextureStorage2DMultisample iiiiib:v
+glTextureStorage2DMultisampleEXT iiiiiib:v
+glTextureStorage3D iiiiii:v
+glTextureStorage3DEXT iiiiiii:v
+glTextureStorage3DMultisample iiiiiib:v
+glTextureStorage3DMultisampleEXT iiiiiiib:v
+glTextureStorageMem1DEXT iiiiij:v
+glTextureStorageMem2DEXT iiiiiij:v
+glTextureStorageMem2DMultisampleEXT iiiiibij:v
+glTextureStorageMem3DEXT iiiiiiij:v
+glTextureStorageMem3DMultisampleEXT iiiiiibij:v
+glTextureStorageSparseAMD iiiiiiii:v
+glTextureSubImage1D iiiiiil:v nb_glTextureSubImage1D
+glTextureSubImage1DEXT iiiiiiin:v
+glTextureSubImage2D iiiiiiiil:v nb_glTextureSubImage2D
+glTextureSubImage2DEXT iiiiiiiiin:v
+glTextureSubImage3D iiiiiiiiiil:v nb_glTextureSubImage3D
+glTextureSubImage3DEXT iiiiiiiiiiin:v
+glTextureView iiiiiiii:v
+glTextureViewEXT iiiiiiii:v
+glTextureViewOES iiiiiiii:v
+glTransformFeedbackBufferBase iii:v
+glTransformFeedbackBufferRange iiill:v
+glTransformFeedbackVaryings iili:v nb_glTransformFeedbackVaryings
+glTransformFeedbackVaryingsEXT iili:v nb_glTransformFeedbackVaryingsEXT
+glTransformFeedbackVaryingsNV iini:v
+glTranslated ddd:v
+glTranslatef fff:v
+glTranslatex iii:v
+glTranslatexOES iii:v
+glUniform1d id:v
+glUniform1dv iin:v
+glUniform1f if:v
+glUniform1fARB if:v
+glUniform1fv iin:v
+glUniform1fvARB iin:v
+glUniform1i ii:v
+glUniform1i64ARB ij:v
+glUniform1i64NV ij:v
+glUniform1i64vARB iin:v
+glUniform1i64vNV iin:v
+glUniform1iARB ii:v
+glUniform1iv iin:v
+glUniform1ivARB iin:v
+glUniform1ui ii:v
+glUniform1ui64ARB ij:v
+glUniform1ui64NV ij:v
+glUniform1ui64vARB iin:v
+glUniform1ui64vNV iin:v
+glUniform1uiEXT ii:v
+glUniform1uiv iin:v
+glUniform1uivEXT iin:v
+glUniform2d idd:v
+glUniform2dv iin:v
+glUniform2f iff:v
+glUniform2fARB iff:v
+glUniform2fv iin:v
+glUniform2fvARB iin:v
+glUniform2i iii:v
+glUniform2i64ARB ijj:v
+glUniform2i64NV ijj:v
+glUniform2i64vARB iin:v
+glUniform2i64vNV iin:v
+glUniform2iARB iii:v
+glUniform2iv iin:v
+glUniform2ivARB iin:v
+glUniform2ui iii:v
+glUniform2ui64ARB ijj:v
+glUniform2ui64NV ijj:v
+glUniform2ui64vARB iin:v
+glUniform2ui64vNV iin:v
+glUniform2uiEXT iii:v
+glUniform2uiv iin:v
+glUniform2uivEXT iin:v
+glUniform3d iddd:v
+glUniform3dv iin:v
+glUniform3f ifff:v
+glUniform3fARB ifff:v
+glUniform3fv iin:v
+glUniform3fvARB iin:v
+glUniform3i iiii:v
+glUniform3i64ARB ijjj:v
+glUniform3i64NV ijjj:v
+glUniform3i64vARB iin:v
+glUniform3i64vNV iin:v
+glUniform3iARB iiii:v
+glUniform3iv iin:v
+glUniform3ivARB iin:v
+glUniform3ui iiii:v
+glUniform3ui64ARB ijjj:v
+glUniform3ui64NV ijjj:v
+glUniform3ui64vARB iin:v
+glUniform3ui64vNV iin:v
+glUniform3uiEXT iiii:v
+glUniform3uiv iin:v
+glUniform3uivEXT iin:v
+glUniform4d idddd:v
+glUniform4dv iin:v
+glUniform4f iffff:v
+glUniform4fARB iffff:v
+glUniform4fv iin:v
+glUniform4fvARB iin:v
+glUniform4i iiiii:v
+glUniform4i64ARB ijjjj:v
+glUniform4i64NV ijjjj:v
+glUniform4i64vARB iin:v
+glUniform4i64vNV iin:v
+glUniform4iARB iiiii:v
+glUniform4iv iin:v
+glUniform4ivARB iin:v
+glUniform4ui iiiii:v
+glUniform4ui64ARB ijjjj:v
+glUniform4ui64NV ijjjj:v
+glUniform4ui64vARB iin:v
+glUniform4ui64vNV iin:v
+glUniform4uiEXT iiiii:v
+glUniform4uiv iin:v
+glUniform4uivEXT iin:v
+glUniformBlockBinding iii:v
+glUniformHandleui64ARB ij:v
+glUniformHandleui64IMG ij:v
+glUniformHandleui64NV ij:v
+glUniformHandleui64vARB iin:v
+glUniformHandleui64vIMG iin:v
+glUniformHandleui64vNV iin:v
+glUniformMatrix2dv iibn:v
+glUniformMatrix2fv iibn:v
+glUniformMatrix2fvARB iibn:v
+glUniformMatrix2x3dv iibn:v
+glUniformMatrix2x3fv iibn:v
+glUniformMatrix2x3fvNV iibn:v
+glUniformMatrix2x4dv iibn:v
+glUniformMatrix2x4fv iibn:v
+glUniformMatrix2x4fvNV iibn:v
+glUniformMatrix3dv iibn:v
+glUniformMatrix3fv iibn:v
+glUniformMatrix3fvARB iibn:v
+glUniformMatrix3x2dv iibn:v
+glUniformMatrix3x2fv iibn:v
+glUniformMatrix3x2fvNV iibn:v
+glUniformMatrix3x4dv iibn:v
+glUniformMatrix3x4fv iibn:v
+glUniformMatrix3x4fvNV iibn:v
+glUniformMatrix4dv iibn:v
+glUniformMatrix4fv iibn:v
+glUniformMatrix4fvARB iibn:v
+glUniformMatrix4x2dv iibn:v
+glUniformMatrix4x2fv iibn:v
+glUniformMatrix4x2fvNV iibn:v
+glUniformMatrix4x3dv iibn:v
+glUniformMatrix4x3fv iibn:v
+glUniformMatrix4x3fvNV iibn:v
+glUniformSubroutinesuiv iin:v
+glUnlockArraysEXT v:v
+glUnmapBuffer i:i
+glUnmapBufferARB i:i
+glUnmapBufferOES i:i
+glUnmapNamedBuffer i:i
+glUnmapNamedBufferEXT i:i
+glUnmapObjectBufferATI i:v
+glUpdateObjectBufferATI iiini:v
+glUseProgram i:v
+glUseProgramObjectARB i:v
+glUseProgramStages iii:v
+glUseProgramStagesEXT iii:v
+glUseShaderProgramEXT ii:v
+glValidateProgram i:v
+glValidateProgramARB i:v
+glValidateProgramPipeline i:v
+glValidateProgramPipelineEXT i:v
+glVertex2bOES cc:v
+glVertex2bvOES n:v
+glVertex2d dd:v
+glVertex2dv n:v
+glVertex2f ff:v
+glVertex2fv n:v
+glVertex2hNV hh:v
+glVertex2hvNV n:v
+glVertex2i ii:v
+glVertex2iv n:v
+glVertex2s ss:v
+glVertex2sv n:v
+glVertex2xOES i:v
+glVertex2xvOES n:v
+glVertex3bOES ccc:v
+glVertex3bvOES n:v
+glVertex3d ddd:v
+glVertex3dv n:v
+glVertex3f fff:v
+glVertex3fv n:v
+glVertex3hNV hhh:v
+glVertex3hvNV n:v
+glVertex3i iii:v
+glVertex3iv n:v
+glVertex3s sss:v
+glVertex3sv n:v
+glVertex3xOES ii:v
+glVertex3xvOES n:v
+glVertex4bOES cccc:v
+glVertex4bvOES n:v
+glVertex4d dddd:v
+glVertex4dv n:v
+glVertex4f ffff:v
+glVertex4fv n:v
+glVertex4hNV hhhh:v
+glVertex4hvNV n:v
+glVertex4i iiii:v
+glVertex4iv n:v
+glVertex4s ssss:v
+glVertex4sv n:v
+glVertex4xOES iii:v
+glVertex4xvOES n:v
+glVertexArrayAttribBinding iii:v
+glVertexArrayAttribFormat iiiibi:v
+glVertexArrayAttribIFormat iiiii:v
+glVertexArrayAttribLFormat iiiii:v
+glVertexArrayBindVertexBufferEXT iiili:v
+glVertexArrayBindingDivisor iii:v
+glVertexArrayColorOffsetEXT iiiiil:v
+glVertexArrayEdgeFlagOffsetEXT iiil:v
+glVertexArrayElementBuffer ii:v
+glVertexArrayFogCoordOffsetEXT iiiil:v
+glVertexArrayIndexOffsetEXT iiiil:v
+glVertexArrayMultiTexCoordOffsetEXT iiiiiil:v
+glVertexArrayNormalOffsetEXT iiiil:v
+glVertexArrayParameteriAPPLE ii:v
+glVertexArrayRangeAPPLE in:v
+glVertexArrayRangeNV in:v
+glVertexArraySecondaryColorOffsetEXT iiiiil:v
+glVertexArrayTexCoordOffsetEXT iiiiil:v
+glVertexArrayVertexAttribBindingEXT iii:v
+glVertexArrayVertexAttribDivisorEXT iii:v
+glVertexArrayVertexAttribFormatEXT iiiibi:v
+glVertexArrayVertexAttribIFormatEXT iiiii:v
+glVertexArrayVertexAttribIOffsetEXT iiiiiil:v
+glVertexArrayVertexAttribLFormatEXT iiiii:v
+glVertexArrayVertexAttribLOffsetEXT iiiiiil:v
+glVertexArrayVertexAttribOffsetEXT iiiiibil:v
+glVertexArrayVertexBindingDivisorEXT iii:v
+glVertexArrayVertexBuffer iiili:v
+glVertexArrayVertexBuffers iiilll:v nb_glVertexArrayVertexBuffers
+glVertexArrayVertexOffsetEXT iiiiil:v
+glVertexAttrib1d id:v
+glVertexAttrib1dARB id:v
+glVertexAttrib1dNV id:v
+glVertexAttrib1dv in:v
+glVertexAttrib1dvARB in:v
+glVertexAttrib1dvNV in:v
+glVertexAttrib1f if:v
+glVertexAttrib1fARB if:v
+glVertexAttrib1fNV if:v
+glVertexAttrib1fv in:v
+glVertexAttrib1fvARB in:v
+glVertexAttrib1fvNV in:v
+glVertexAttrib1hNV ih:v
+glVertexAttrib1hvNV in:v
+glVertexAttrib1s is:v
+glVertexAttrib1sARB is:v
+glVertexAttrib1sNV is:v
+glVertexAttrib1sv in:v
+glVertexAttrib1svARB in:v
+glVertexAttrib1svNV in:v
+glVertexAttrib2d idd:v
+glVertexAttrib2dARB idd:v
+glVertexAttrib2dNV idd:v
+glVertexAttrib2dv in:v
+glVertexAttrib2dvARB in:v
+glVertexAttrib2dvNV in:v
+glVertexAttrib2f iff:v
+glVertexAttrib2fARB iff:v
+glVertexAttrib2fNV iff:v
+glVertexAttrib2fv in:v
+glVertexAttrib2fvARB in:v
+glVertexAttrib2fvNV in:v
+glVertexAttrib2hNV ihh:v
+glVertexAttrib2hvNV in:v
+glVertexAttrib2s iss:v
+glVertexAttrib2sARB iss:v
+glVertexAttrib2sNV iss:v
+glVertexAttrib2sv in:v
+glVertexAttrib2svARB in:v
+glVertexAttrib2svNV in:v
+glVertexAttrib3d iddd:v
+glVertexAttrib3dARB iddd:v
+glVertexAttrib3dNV iddd:v
+glVertexAttrib3dv in:v
+glVertexAttrib3dvARB in:v
+glVertexAttrib3dvNV in:v
+glVertexAttrib3f ifff:v
+glVertexAttrib3fARB ifff:v
+glVertexAttrib3fNV ifff:v
+glVertexAttrib3fv in:v
+glVertexAttrib3fvARB in:v
+glVertexAttrib3fvNV in:v
+glVertexAttrib3hNV ihhh:v
+glVertexAttrib3hvNV in:v
+glVertexAttrib3s isss:v
+glVertexAttrib3sARB isss:v
+glVertexAttrib3sNV isss:v
+glVertexAttrib3sv in:v
+glVertexAttrib3svARB in:v
+glVertexAttrib3svNV in:v
+glVertexAttrib4Nbv in:v
+glVertexAttrib4NbvARB in:v
+glVertexAttrib4Niv in:v
+glVertexAttrib4NivARB in:v
+glVertexAttrib4Nsv in:v
+glVertexAttrib4NsvARB in:v
+glVertexAttrib4Nub ibbbb:v
+glVertexAttrib4NubARB ibbbb:v
+glVertexAttrib4Nubv in:v
+glVertexAttrib4NubvARB in:v
+glVertexAttrib4Nuiv in:v
+glVertexAttrib4NuivARB in:v
+glVertexAttrib4Nusv in:v
+glVertexAttrib4NusvARB in:v
+glVertexAttrib4bv in:v
+glVertexAttrib4bvARB in:v
+glVertexAttrib4d idddd:v
+glVertexAttrib4dARB idddd:v
+glVertexAttrib4dNV idddd:v
+glVertexAttrib4dv in:v
+glVertexAttrib4dvARB in:v
+glVertexAttrib4dvNV in:v
+glVertexAttrib4f iffff:v
+glVertexAttrib4fARB iffff:v
+glVertexAttrib4fNV iffff:v
+glVertexAttrib4fv in:v
+glVertexAttrib4fvARB in:v
+glVertexAttrib4fvNV in:v
+glVertexAttrib4hNV ihhhh:v
+glVertexAttrib4hvNV in:v
+glVertexAttrib4iv in:v
+glVertexAttrib4ivARB in:v
+glVertexAttrib4s issss:v
+glVertexAttrib4sARB issss:v
+glVertexAttrib4sNV issss:v
+glVertexAttrib4sv in:v
+glVertexAttrib4svARB in:v
+glVertexAttrib4svNV in:v
+glVertexAttrib4ubNV ibbbb:v
+glVertexAttrib4ubv in:v
+glVertexAttrib4ubvARB in:v
+glVertexAttrib4ubvNV in:v
+glVertexAttrib4uiv in:v
+glVertexAttrib4uivARB in:v
+glVertexAttrib4usv in:v
+glVertexAttrib4usvARB in:v
+glVertexAttribArrayObjectATI iiibiii:v
+glVertexAttribBinding ii:v
+glVertexAttribDivisor ii:v
+glVertexAttribDivisorANGLE ii:v
+glVertexAttribDivisorARB ii:v
+glVertexAttribDivisorEXT ii:v
+glVertexAttribDivisorNV ii:v
+glVertexAttribFormat iiibi:v
+glVertexAttribI1i ii:v
+glVertexAttribI1iEXT ii:v
+glVertexAttribI1iv in:v
+glVertexAttribI1ivEXT in:v
+glVertexAttribI1ui ii:v
+glVertexAttribI1uiEXT ii:v
+glVertexAttribI1uiv in:v
+glVertexAttribI1uivEXT in:v
+glVertexAttribI2i iii:v
+glVertexAttribI2iEXT iii:v
+glVertexAttribI2iv in:v
+glVertexAttribI2ivEXT in:v
+glVertexAttribI2ui iii:v
+glVertexAttribI2uiEXT iii:v
+glVertexAttribI2uiv in:v
+glVertexAttribI2uivEXT in:v
+glVertexAttribI3i iiii:v
+glVertexAttribI3iEXT iiii:v
+glVertexAttribI3iv in:v
+glVertexAttribI3ivEXT in:v
+glVertexAttribI3ui iiii:v
+glVertexAttribI3uiEXT iiii:v
+glVertexAttribI3uiv in:v
+glVertexAttribI3uivEXT in:v
+glVertexAttribI4bv in:v
+glVertexAttribI4bvEXT in:v
+glVertexAttribI4i iiiii:v
+glVertexAttribI4iEXT iiiii:v
+glVertexAttribI4iv in:v
+glVertexAttribI4ivEXT in:v
+glVertexAttribI4sv in:v
+glVertexAttribI4svEXT in:v
+glVertexAttribI4ubv in:v
+glVertexAttribI4ubvEXT in:v
+glVertexAttribI4ui iiiii:v
+glVertexAttribI4uiEXT iiiii:v
+glVertexAttribI4uiv in:v
+glVertexAttribI4uivEXT in:v
+glVertexAttribI4usv in:v
+glVertexAttribI4usvEXT in:v
+glVertexAttribIFormat iiii:v
+glVertexAttribIPointer iiiil:v nb_glVertexAttribIPointer
+glVertexAttribIPointerEXT iiiil:v nb_glVertexAttribIPointerEXT
+glVertexAttribL1d id:v
+glVertexAttribL1dEXT id:v
+glVertexAttribL1dv in:v
+glVertexAttribL1dvEXT in:v
+glVertexAttribL1i64NV ij:v
+glVertexAttribL1i64vNV in:v
+glVertexAttribL1ui64ARB ij:v
+glVertexAttribL1ui64NV ij:v
+glVertexAttribL1ui64vARB in:v
+glVertexAttribL1ui64vNV in:v
+glVertexAttribL2d idd:v
+glVertexAttribL2dEXT idd:v
+glVertexAttribL2dv in:v
+glVertexAttribL2dvEXT in:v
+glVertexAttribL2i64NV ijj:v
+glVertexAttribL2i64vNV in:v
+glVertexAttribL2ui64NV ijj:v
+glVertexAttribL2ui64vNV in:v
+glVertexAttribL3d iddd:v
+glVertexAttribL3dEXT iddd:v
+glVertexAttribL3dv in:v
+glVertexAttribL3dvEXT in:v
+glVertexAttribL3i64NV ijjj:v
+glVertexAttribL3i64vNV in:v
+glVertexAttribL3ui64NV ijjj:v
+glVertexAttribL3ui64vNV in:v
+glVertexAttribL4d idddd:v
+glVertexAttribL4dEXT idddd:v
+glVertexAttribL4dv in:v
+glVertexAttribL4dvEXT in:v
+glVertexAttribL4i64NV ijjjj:v
+glVertexAttribL4i64vNV in:v
+glVertexAttribL4ui64NV ijjjj:v
+glVertexAttribL4ui64vNV in:v
+glVertexAttribLFormat iiii:v
+glVertexAttribLPointer iiiil:v nb_glVertexAttribLPointer
+glVertexAttribLPointerEXT iiiil:v nb_glVertexAttribLPointerEXT
+glVertexAttribP1ui iibi:v
+glVertexAttribP1uiv iibn:v
+glVertexAttribP2ui iibi:v
+glVertexAttribP2uiv iibn:v
+glVertexAttribP3ui iibi:v
+glVertexAttribP3uiv iibn:v
+glVertexAttribP4ui iibi:v
+glVertexAttribP4uiv iibn:v
+glVertexAttribPointer iiibil:v nb_glVertexAttribPointer
+glVertexAttribPointerARB iiibil:v nb_glVertexAttribPointerARB
+glVertexAttribs1hvNV iin:v
+glVertexAttribs2hvNV iin:v
+glVertexAttribs3hvNV iin:v
+glVertexAttribs4hvNV iin:v
+glVertexBindingDivisor ii:v
+glVertexBlendARB i:v
+glVertexP2ui ii:v
+glVertexP2uiv in:v
+glVertexP3ui ii:v
+glVertexP3uiv in:v
+glVertexP4ui ii:v
+glVertexP4uiv in:v
+glVertexPointer iiil:v nb_glVertexPointer
+glVertexPointerEXT iiiil:v nb_glVertexPointerEXT
+glVertexWeightPointerEXT iiin:v
+glVertexWeightfEXT f:v
+glVertexWeightfvEXT n:v
+glVertexWeighthNV h:v
+glVertexWeighthvNV n:v
+glViewport iiii:v
+glViewportArrayv iin:v
+glViewportArrayvNV iin:v
+glViewportArrayvOES iin:v
+glViewportIndexedf iffff:v
+glViewportIndexedfNV iffff:v
+glViewportIndexedfOES iffff:v
+glViewportIndexedfv in:v
+glViewportIndexedfvNV in:v
+glViewportIndexedfvOES in:v
+glViewportSwizzleNV iiiii:v
+glWaitSemaphoreEXT iininn:v
+glWaitSync lij:v
+glWaitSyncAPPLE lij:v
+glWeightPointerARB iiin:v
+glWeightbvARB in:v
+glWeightdvARB in:v
+glWeightfvARB in:v
+glWeightivARB in:v
+glWeightsvARB in:v
+glWeightubvARB in:v
+glWeightuivARB in:v
+glWeightusvARB in:v
+glWindowPos2d dd:v
+glWindowPos2dARB dd:v
+glWindowPos2dMESA dd:v
+glWindowPos2dv n:v
+glWindowPos2dvARB n:v
+glWindowPos2dvMESA n:v
+glWindowPos2f ff:v
+glWindowPos2fARB ff:v
+glWindowPos2fMESA ff:v
+glWindowPos2fv n:v
+glWindowPos2fvARB n:v
+glWindowPos2fvMESA n:v
+glWindowPos2i ii:v
+glWindowPos2iARB ii:v
+glWindowPos2iMESA ii:v
+glWindowPos2iv n:v
+glWindowPos2ivARB n:v
+glWindowPos2ivMESA n:v
+glWindowPos2s ss:v
+glWindowPos2sARB ss:v
+glWindowPos2sMESA ss:v
+glWindowPos2sv n:v
+glWindowPos2svARB n:v
+glWindowPos2svMESA n:v
+glWindowPos3d ddd:v
+glWindowPos3dARB ddd:v
+glWindowPos3dMESA ddd:v
+glWindowPos3dv n:v
+glWindowPos3dvARB n:v
+glWindowPos3dvMESA n:v
+glWindowPos3f fff:v
+glWindowPos3fARB fff:v
+glWindowPos3fMESA fff:v
+glWindowPos3fv n:v
+glWindowPos3fvARB n:v
+glWindowPos3fvMESA n:v
+glWindowPos3i iii:v
+glWindowPos3iARB iii:v
+glWindowPos3iMESA iii:v
+glWindowPos3iv n:v
+glWindowPos3ivARB n:v
+glWindowPos3ivMESA n:v
+glWindowPos3s sss:v
+glWindowPos3sARB sss:v
+glWindowPos3sMESA sss:v
+glWindowPos3sv n:v
+glWindowPos3svARB n:v
+glWindowPos3svMESA n:v
+glWindowPos4dMESA dddd:v
+glWindowPos4dvMESA n:v
+glWindowPos4fMESA ffff:v
+glWindowPos4fvMESA n:v
+glWindowPos4iMESA iiii:v
+glWindowPos4ivMESA n:v
+glWindowPos4sMESA ssss:v
+glWindowPos4svMESA n:v
+glWindowRectanglesEXT iin:v
+eglGetError v:i
+eglGetDisplay l:l
+eglGetPlatformDisplay ill:l
+eglGetPlatformDisplayEXT iln:l
+eglInitialize lnn:i
+eglTerminate l:i
+eglQueryString li:P
+eglGetConfigs llin:i
+eglChooseConfig lnlin:i
+eglGetConfigAttrib llin:i
+eglCreateWindowSurface llln:l
+eglCreatePlatformWindowSurface llll:l
+eglCreatePlatformWindowSurfaceEXT llln:l
+eglCreatePbufferSurface lln:l
+eglCreatePixmapSurface llll:l
+eglCreatePlatformPixmapSurface llll:l
+eglCreatePbufferFromClientBuffer lilll:l
+eglDestroySurface ll:i
+eglQuerySurface llin:i
+eglSurfaceAttrib llii:i
+eglBindTexImage lli:i
+eglReleaseTexImage lli:i
+eglBindAPI i:i
+eglQueryAPI v:i
+eglCreateContext llln:l
+eglDestroyContext ll:i
+eglMakeCurrent llll:i
+eglGetCurrentContext v:l
+eglGetCurrentSurface i:l
+eglGetCurrentDisplay v:l
+eglQueryContext llin:i
+eglWaitClient v:i
+eglWaitGL v:i
+eglWaitNative i:i
+eglSwapBuffers ll:i
+eglCopyBuffers lll:i
+eglSwapInterval li:i
+eglReleaseThread v:i
+eglCreateSync lil:l
+eglCreateSyncKHR lil:l
+eglDestroySync ll:i
+eglDestroySyncKHR ll:i
+eglClientWaitSync llij:i
+eglClientWaitSyncKHR llij:i
+eglWaitSync lli:i
+eglWaitSyncKHR lli:i
+eglGetSyncAttrib llil:i
+eglGetSyncAttribKHR llin:i
+eglCreateImage lllll:l
+eglCreateImageKHR lllll:l
+eglDestroyImage ll:i
+eglDestroyImageKHR ll:i
+eglGetProcAddress n:l
+eglQueryDevicesEXT iln:i
+eglQueryDeviceStringEXT li:P
+eglQueryDisplayAttribEXT lil:i
+eglQueryDeviceAttribEXT lil:i
+__nb_glXChooseVisual lin:l nb_glXChooseVisual
+__nb_glXChooseFBConfig lin:i nb_glXChooseFBConfig
+__nb_glXGetFBConfigs li:i nb_glXGetFBConfigs
+__nb_glx_fetch li:v nb_glx_fetch
+__nb_glXGetVisualFromFBConfig ll:l nb_glXGetVisualFromFBConfig
+__nb_glXMakeCurrent lll:i nb_glXMakeCurrent
+__nb_glXMakeContextCurrent llll:i nb_glXMakeContextCurrent
+__nb_glXSwapBuffers ll:v nb_glXSwapBuffers
+__nb_glXCreateWindow llll:l nb_glXCreateWindow
+__nb_glXGetProcAddress n:l nb_glXGetProcAddress
+__nb_eglGetDisplay l:l eglGetDisplay
+__nb_eglGetPlatformDisplay ill:l eglGetPlatformDisplay
+__nb_eglGetPlatformDisplayEXT iln:l eglGetPlatformDisplayEXT
+__nb_eglCreateWindowSurface llln:l eglCreateWindowSurface
+__nb_eglCreatePlatformWindowSurface llll:l eglCreatePlatformWindowSurface
+__nb_eglCreatePlatformWindowSurfaceEXT llln:l eglCreatePlatformWindowSurfaceEXT
+__nb_eglMakeCurrent llll:i eglMakeCurrent
+__nb_eglSwapBuffers ll:i eglSwapBuffers
+__nb_eglGetProcAddress n:l eglGetProcAddress
+glXGetFBConfigAttrib llin:i
+glXGetConfig llin:i
+glXCreateContext llli:l
+glXCreateNewContext llili:l
+glXCreateContextAttribsARB lllin:l
+glXDestroyContext ll:v
+glXDestroyWindow ll:v
+glXCreatePbuffer lln:l
+glXDestroyPbuffer ll:v
+glXQueryDrawable llin:v
+glXQueryContext llin:i
+glXIsDirect ll:i
+glXGetCurrentContext v:l
+glXGetCurrentDrawable v:l
+glXGetCurrentReadDrawable v:l
+glXQueryExtension lnn:i
+glXQueryVersion lnn:i
+glXQueryExtensionsString li:P
+glXGetClientString li:P
+glXQueryServerString lii:P
+glXWaitGL v:v
+glXWaitX v:v
+glXSwapIntervalEXT lli:v
+glXSwapIntervalMESA i:i
+glXGetSwapIntervalMESA v:i
+glXSwapIntervalSGI i:i
+glXSelectEvent lll:v
+glXGetSelectedEvent lll:v
+glXCopyContext llll:v
+glXCreateGLXPixmap lll:l
+glXCreatePixmap llll:l
+glXDestroyGLXPixmap ll:v
+glXDestroyPixmap ll:v
+glXUseXFont liii:v
+vkGetInstanceProcAddr ll:l nb_vkGetInstanceProcAddr
+vkGetDeviceProcAddr ll:l nb_vkGetDeviceProcAddr
+vkAcquireDrmDisplayEXT lij:i nb_vkAcquireDrmDisplayEXT
+vkAcquireNextImage2KHR lll:i nb_vkAcquireNextImage2KHR
+vkAcquireNextImageKHR ljjjjl:i nb_vkAcquireNextImageKHR
+vkAcquirePerformanceConfigurationINTEL lll:i nb_vkAcquirePerformanceConfigurationINTEL
+vkAcquireProfilingLockKHR ll:i nb_vkAcquireProfilingLockKHR
+vkAllocateCommandBuffers lll:i nb_vkAllocateCommandBuffers
+vkAllocateDescriptorSets lll:i nb_vkAllocateDescriptorSets
+vkAllocateMemory llll:i nb_vkAllocateMemory
+vkAntiLagUpdateAMD ll:v nb_vkAntiLagUpdateAMD
+vkBeginCommandBuffer ll:i nb_vkBeginCommandBuffer
+vkBindAccelerationStructureMemoryNV lil:i nb_vkBindAccelerationStructureMemoryNV
+vkBindBufferMemory ljjj:i nb_vkBindBufferMemory
+vkBindBufferMemory2 lil:i nb_vkBindBufferMemory2
+vkBindBufferMemory2KHR lil:i nb_vkBindBufferMemory2KHR
+vkBindDataGraphPipelineSessionMemoryARM lil:i nb_vkBindDataGraphPipelineSessionMemoryARM
+vkBindImageMemory ljjj:i nb_vkBindImageMemory
+vkBindImageMemory2 lil:i nb_vkBindImageMemory2
+vkBindImageMemory2KHR lil:i nb_vkBindImageMemory2KHR
+vkBindOpticalFlowSessionImageNV ljiji:i nb_vkBindOpticalFlowSessionImageNV
+vkBindTensorMemoryARM lil:i nb_vkBindTensorMemoryARM
+vkBindVideoSessionMemoryKHR ljil:i nb_vkBindVideoSessionMemoryKHR
+vkBuildMicromapsEXT ljil:i nb_vkBuildMicromapsEXT
+vkClearShaderInstrumentationMetricsARM lj:v nb_vkClearShaderInstrumentationMetricsARM
+vkCmdBeginConditionalRendering2EXT ll:v nb_vkCmdBeginConditionalRendering2EXT
+vkCmdBeginConditionalRenderingEXT ll:v nb_vkCmdBeginConditionalRenderingEXT
+vkCmdBeginCustomResolveEXT ll:v nb_vkCmdBeginCustomResolveEXT
+vkCmdBeginDebugUtilsLabelEXT ll:v nb_vkCmdBeginDebugUtilsLabelEXT
+vkCmdBeginGpaSampleAMD ljll:i nb_vkCmdBeginGpaSampleAMD
+vkCmdBeginGpaSessionAMD lj:i nb_vkCmdBeginGpaSessionAMD
+vkCmdBeginPerTileExecutionQCOM ll:v nb_vkCmdBeginPerTileExecutionQCOM
+vkCmdBeginQuery ljii:v nb_vkCmdBeginQuery
+vkCmdBeginQueryIndexedEXT ljiii:v nb_vkCmdBeginQueryIndexedEXT
+vkCmdBeginRenderPass lli:v nb_vkCmdBeginRenderPass
+vkCmdBeginRenderPass2 lll:v nb_vkCmdBeginRenderPass2
+vkCmdBeginRenderPass2KHR lll:v nb_vkCmdBeginRenderPass2KHR
+vkCmdBeginRendering ll:v nb_vkCmdBeginRendering
+vkCmdBeginRenderingKHR ll:v nb_vkCmdBeginRenderingKHR
+vkCmdBeginShaderInstrumentationARM lj:v nb_vkCmdBeginShaderInstrumentationARM
+vkCmdBeginTransformFeedback2EXT liil:v nb_vkCmdBeginTransformFeedback2EXT
+vkCmdBeginTransformFeedbackEXT liill:v nb_vkCmdBeginTransformFeedbackEXT
+vkCmdBeginVideoCodingKHR ll:v nb_vkCmdBeginVideoCodingKHR
+vkCmdBindDescriptorBufferEmbeddedSamplers2EXT ll:v nb_vkCmdBindDescriptorBufferEmbeddedSamplers2EXT
+vkCmdBindDescriptorBufferEmbeddedSamplersEXT liji:v nb_vkCmdBindDescriptorBufferEmbeddedSamplersEXT
+vkCmdBindDescriptorBuffersEXT lil:v nb_vkCmdBindDescriptorBuffersEXT
+vkCmdBindDescriptorSets lijiilil:v nb_vkCmdBindDescriptorSets
+vkCmdBindDescriptorSets2 ll:v nb_vkCmdBindDescriptorSets2
+vkCmdBindDescriptorSets2KHR ll:v nb_vkCmdBindDescriptorSets2KHR
+vkCmdBindIndexBuffer ljji:v nb_vkCmdBindIndexBuffer
+vkCmdBindIndexBuffer2 ljjji:v nb_vkCmdBindIndexBuffer2
+vkCmdBindIndexBuffer2KHR ljjji:v nb_vkCmdBindIndexBuffer2KHR
+vkCmdBindIndexBuffer3KHR ll:v nb_vkCmdBindIndexBuffer3KHR
+vkCmdBindInvocationMaskHUAWEI lji:v nb_vkCmdBindInvocationMaskHUAWEI
+vkCmdBindPipeline lij:v nb_vkCmdBindPipeline
+vkCmdBindPipelineShaderGroupNV liji:v nb_vkCmdBindPipelineShaderGroupNV
+vkCmdBindResourceHeapEXT ll:v nb_vkCmdBindResourceHeapEXT
+vkCmdBindSamplerHeapEXT ll:v nb_vkCmdBindSamplerHeapEXT
+vkCmdBindShadersEXT lill:v nb_vkCmdBindShadersEXT
+vkCmdBindShadingRateImageNV lji:v nb_vkCmdBindShadingRateImageNV
+vkCmdBindTileMemoryQCOM ll:v nb_vkCmdBindTileMemoryQCOM
+vkCmdBindTransformFeedbackBuffers2EXT liil:v nb_vkCmdBindTransformFeedbackBuffers2EXT
+vkCmdBindTransformFeedbackBuffersEXT liilll:v nb_vkCmdBindTransformFeedbackBuffersEXT
+vkCmdBindVertexBuffers liill:v nb_vkCmdBindVertexBuffers
+vkCmdBindVertexBuffers2 liillll:v nb_vkCmdBindVertexBuffers2
+vkCmdBindVertexBuffers2EXT liillll:v nb_vkCmdBindVertexBuffers2EXT
+vkCmdBindVertexBuffers3KHR liil:v nb_vkCmdBindVertexBuffers3KHR
+vkCmdBlitImage ljijiili:v nb_vkCmdBlitImage
+vkCmdBlitImage2 ll:v nb_vkCmdBlitImage2
+vkCmdBlitImage2KHR ll:v nb_vkCmdBlitImage2KHR
+vkCmdBuildAccelerationStructureNV lljjijjjj:v nb_vkCmdBuildAccelerationStructureNV
+vkCmdBuildClusterAccelerationStructureIndirectNV ll:v nb_vkCmdBuildClusterAccelerationStructureIndirectNV
+vkCmdBuildMicromapsEXT lil:v nb_vkCmdBuildMicromapsEXT
+vkCmdBuildPartitionedAccelerationStructuresNV ll:v nb_vkCmdBuildPartitionedAccelerationStructuresNV
+vkCmdClearAttachments lilil:v nb_vkCmdClearAttachments
+vkCmdClearColorImage ljilil:v nb_vkCmdClearColorImage
+vkCmdClearDepthStencilImage ljilil:v nb_vkCmdClearDepthStencilImage
+vkCmdControlVideoCodingKHR ll:v nb_vkCmdControlVideoCodingKHR
+vkCmdConvertCooperativeVectorMatrixNV lil:v nb_vkCmdConvertCooperativeVectorMatrixNV
+vkCmdCopyAccelerationStructureKHR ll:v nb_vkCmdCopyAccelerationStructureKHR
+vkCmdCopyAccelerationStructureNV ljji:v nb_vkCmdCopyAccelerationStructureNV
+vkCmdCopyAccelerationStructureToMemoryKHR ll:v nb_vkCmdCopyAccelerationStructureToMemoryKHR
+vkCmdCopyBuffer ljjil:v nb_vkCmdCopyBuffer
+vkCmdCopyBuffer2 ll:v nb_vkCmdCopyBuffer2
+vkCmdCopyBuffer2KHR ll:v nb_vkCmdCopyBuffer2KHR
+vkCmdCopyBufferToImage ljjiil:v nb_vkCmdCopyBufferToImage
+vkCmdCopyBufferToImage2 ll:v nb_vkCmdCopyBufferToImage2
+vkCmdCopyBufferToImage2KHR ll:v nb_vkCmdCopyBufferToImage2KHR
+vkCmdCopyGpaSessionResultsAMD lj:v nb_vkCmdCopyGpaSessionResultsAMD
+vkCmdCopyImage ljijiil:v nb_vkCmdCopyImage
+vkCmdCopyImage2 ll:v nb_vkCmdCopyImage2
+vkCmdCopyImage2KHR ll:v nb_vkCmdCopyImage2KHR
+vkCmdCopyImageToBuffer ljijil:v nb_vkCmdCopyImageToBuffer
+vkCmdCopyImageToBuffer2 ll:v nb_vkCmdCopyImageToBuffer2
+vkCmdCopyImageToBuffer2KHR ll:v nb_vkCmdCopyImageToBuffer2KHR
+vkCmdCopyImageToMemoryKHR ll:v nb_vkCmdCopyImageToMemoryKHR
+vkCmdCopyMemoryIndirectKHR ll:v nb_vkCmdCopyMemoryIndirectKHR
+vkCmdCopyMemoryIndirectNV ljii:v nb_vkCmdCopyMemoryIndirectNV
+vkCmdCopyMemoryKHR ll:v nb_vkCmdCopyMemoryKHR
+vkCmdCopyMemoryToAccelerationStructureKHR ll:v nb_vkCmdCopyMemoryToAccelerationStructureKHR
+vkCmdCopyMemoryToImageIndirectKHR ll:v nb_vkCmdCopyMemoryToImageIndirectKHR
+vkCmdCopyMemoryToImageIndirectNV ljiijil:v nb_vkCmdCopyMemoryToImageIndirectNV
+vkCmdCopyMemoryToImageKHR ll:v nb_vkCmdCopyMemoryToImageKHR
+vkCmdCopyMemoryToMicromapEXT ll:v nb_vkCmdCopyMemoryToMicromapEXT
+vkCmdCopyMicromapEXT ll:v nb_vkCmdCopyMicromapEXT
+vkCmdCopyMicromapToMemoryEXT ll:v nb_vkCmdCopyMicromapToMemoryEXT
+vkCmdCopyQueryPoolResults ljiijjji:v nb_vkCmdCopyQueryPoolResults
+vkCmdCopyQueryPoolResultsToMemoryKHR ljiilii:v nb_vkCmdCopyQueryPoolResultsToMemoryKHR
+vkCmdCopyTensorARM ll:v nb_vkCmdCopyTensorARM
+vkCmdCuLaunchKernelNVX ll:v nb_vkCmdCuLaunchKernelNVX
+vkCmdDebugMarkerBeginEXT ll:v nb_vkCmdDebugMarkerBeginEXT
+vkCmdDebugMarkerEndEXT l:v nb_vkCmdDebugMarkerEndEXT
+vkCmdDebugMarkerInsertEXT ll:v nb_vkCmdDebugMarkerInsertEXT
+vkCmdDecodeVideoKHR ll:v nb_vkCmdDecodeVideoKHR
+vkCmdDecompressMemoryEXT ll:v nb_vkCmdDecompressMemoryEXT
+vkCmdDecompressMemoryIndirectCountEXT ljjjii:v nb_vkCmdDecompressMemoryIndirectCountEXT
+vkCmdDecompressMemoryIndirectCountNV ljji:v nb_vkCmdDecompressMemoryIndirectCountNV
+vkCmdDecompressMemoryNV lil:v nb_vkCmdDecompressMemoryNV
+vkCmdDispatch liii:v nb_vkCmdDispatch
+vkCmdDispatchBase liiiiii:v nb_vkCmdDispatchBase
+vkCmdDispatchBaseKHR liiiiii:v nb_vkCmdDispatchBaseKHR
+vkCmdDispatchDataGraphARM ljl:v nb_vkCmdDispatchDataGraphARM
+vkCmdDispatchIndirect ljj:v nb_vkCmdDispatchIndirect
+vkCmdDispatchIndirect2KHR ll:v nb_vkCmdDispatchIndirect2KHR
+vkCmdDispatchTileQCOM ll:v nb_vkCmdDispatchTileQCOM
+vkCmdDraw liiii:v nb_vkCmdDraw
+vkCmdDrawClusterHUAWEI liii:v nb_vkCmdDrawClusterHUAWEI
+vkCmdDrawClusterIndirectHUAWEI ljj:v nb_vkCmdDrawClusterIndirectHUAWEI
+vkCmdDrawIndexed liiiii:v nb_vkCmdDrawIndexed
+vkCmdDrawIndexedIndirect ljjii:v nb_vkCmdDrawIndexedIndirect
+vkCmdDrawIndexedIndirect2KHR ll:v nb_vkCmdDrawIndexedIndirect2KHR
+vkCmdDrawIndexedIndirectCount ljjjjii:v nb_vkCmdDrawIndexedIndirectCount
+vkCmdDrawIndexedIndirectCount2KHR ll:v nb_vkCmdDrawIndexedIndirectCount2KHR
+vkCmdDrawIndexedIndirectCountAMD ljjjjii:v nb_vkCmdDrawIndexedIndirectCountAMD
+vkCmdDrawIndexedIndirectCountKHR ljjjjii:v nb_vkCmdDrawIndexedIndirectCountKHR
+vkCmdDrawIndirect ljjii:v nb_vkCmdDrawIndirect
+vkCmdDrawIndirect2KHR ll:v nb_vkCmdDrawIndirect2KHR
+vkCmdDrawIndirectByteCount2EXT liilii:v nb_vkCmdDrawIndirectByteCount2EXT
+vkCmdDrawIndirectByteCountEXT liijjii:v nb_vkCmdDrawIndirectByteCountEXT
+vkCmdDrawIndirectCount ljjjjii:v nb_vkCmdDrawIndirectCount
+vkCmdDrawIndirectCount2KHR ll:v nb_vkCmdDrawIndirectCount2KHR
+vkCmdDrawIndirectCountAMD ljjjjii:v nb_vkCmdDrawIndirectCountAMD
+vkCmdDrawIndirectCountKHR ljjjjii:v nb_vkCmdDrawIndirectCountKHR
+vkCmdDrawMeshTasksEXT liii:v nb_vkCmdDrawMeshTasksEXT
+vkCmdDrawMeshTasksIndirect2EXT ll:v nb_vkCmdDrawMeshTasksIndirect2EXT
+vkCmdDrawMeshTasksIndirectCount2EXT ll:v nb_vkCmdDrawMeshTasksIndirectCount2EXT
+vkCmdDrawMeshTasksIndirectCountEXT ljjjjii:v nb_vkCmdDrawMeshTasksIndirectCountEXT
+vkCmdDrawMeshTasksIndirectCountNV ljjjjii:v nb_vkCmdDrawMeshTasksIndirectCountNV
+vkCmdDrawMeshTasksIndirectEXT ljjii:v nb_vkCmdDrawMeshTasksIndirectEXT
+vkCmdDrawMeshTasksIndirectNV ljjii:v nb_vkCmdDrawMeshTasksIndirectNV
+vkCmdDrawMeshTasksNV lii:v nb_vkCmdDrawMeshTasksNV
+vkCmdDrawMultiEXT liliii:v nb_vkCmdDrawMultiEXT
+vkCmdDrawMultiIndexedEXT liliiil:v nb_vkCmdDrawMultiIndexedEXT
+vkCmdEncodeVideoKHR ll:v nb_vkCmdEncodeVideoKHR
+vkCmdEndConditionalRenderingEXT l:v nb_vkCmdEndConditionalRenderingEXT
+vkCmdEndDebugUtilsLabelEXT l:v nb_vkCmdEndDebugUtilsLabelEXT
+vkCmdEndGpaSampleAMD lji:v nb_vkCmdEndGpaSampleAMD
+vkCmdEndGpaSessionAMD lj:i nb_vkCmdEndGpaSessionAMD
+vkCmdEndPerTileExecutionQCOM ll:v nb_vkCmdEndPerTileExecutionQCOM
+vkCmdEndQuery lji:v nb_vkCmdEndQuery
+vkCmdEndQueryIndexedEXT ljii:v nb_vkCmdEndQueryIndexedEXT
+vkCmdEndRenderPass l:v nb_vkCmdEndRenderPass
+vkCmdEndRenderPass2 ll:v nb_vkCmdEndRenderPass2
+vkCmdEndRenderPass2KHR ll:v nb_vkCmdEndRenderPass2KHR
+vkCmdEndRendering l:v nb_vkCmdEndRendering
+vkCmdEndRendering2EXT ll:v nb_vkCmdEndRendering2EXT
+vkCmdEndRendering2KHR ll:v nb_vkCmdEndRendering2KHR
+vkCmdEndRenderingKHR l:v nb_vkCmdEndRenderingKHR
+vkCmdEndShaderInstrumentationARM l:v nb_vkCmdEndShaderInstrumentationARM
+vkCmdEndTransformFeedback2EXT liil:v nb_vkCmdEndTransformFeedback2EXT
+vkCmdEndTransformFeedbackEXT liill:v nb_vkCmdEndTransformFeedbackEXT
+vkCmdEndVideoCodingKHR ll:v nb_vkCmdEndVideoCodingKHR
+vkCmdExecuteCommands lil:v nb_vkCmdExecuteCommands
+vkCmdExecuteGeneratedCommandsEXT lil:v nb_vkCmdExecuteGeneratedCommandsEXT
+vkCmdExecuteGeneratedCommandsNV lil:v nb_vkCmdExecuteGeneratedCommandsNV
+vkCmdFillBuffer ljjji:v nb_vkCmdFillBuffer
+vkCmdFillMemoryKHR llii:v nb_vkCmdFillMemoryKHR
+vkCmdInsertDebugUtilsLabelEXT ll:v nb_vkCmdInsertDebugUtilsLabelEXT
+vkCmdNextSubpass li:v nb_vkCmdNextSubpass
+vkCmdNextSubpass2 lll:v nb_vkCmdNextSubpass2
+vkCmdNextSubpass2KHR lll:v nb_vkCmdNextSubpass2KHR
+vkCmdOpticalFlowExecuteNV ljl:v nb_vkCmdOpticalFlowExecuteNV
+vkCmdPipelineBarrier liiiililil:v nb_vkCmdPipelineBarrier
+vkCmdPipelineBarrier2 ll:v nb_vkCmdPipelineBarrier2
+vkCmdPipelineBarrier2KHR ll:v nb_vkCmdPipelineBarrier2KHR
+vkCmdPreprocessGeneratedCommandsEXT lll:v nb_vkCmdPreprocessGeneratedCommandsEXT
+vkCmdPreprocessGeneratedCommandsNV ll:v nb_vkCmdPreprocessGeneratedCommandsNV
+vkCmdPushConstants ljiiil:v nb_vkCmdPushConstants
+vkCmdPushConstants2 ll:v nb_vkCmdPushConstants2
+vkCmdPushConstants2KHR ll:v nb_vkCmdPushConstants2KHR
+vkCmdPushDataEXT ll:v nb_vkCmdPushDataEXT
+vkCmdPushDescriptorSet lijiil:v nb_vkCmdPushDescriptorSet
+vkCmdPushDescriptorSet2 ll:v nb_vkCmdPushDescriptorSet2
+vkCmdPushDescriptorSet2KHR ll:v nb_vkCmdPushDescriptorSet2KHR
+vkCmdPushDescriptorSetKHR lijiil:v nb_vkCmdPushDescriptorSetKHR
+vkCmdPushDescriptorSetWithTemplate ljjil:v nb_vkCmdPushDescriptorSetWithTemplate
+vkCmdPushDescriptorSetWithTemplate2 ll:v nb_vkCmdPushDescriptorSetWithTemplate2
+vkCmdPushDescriptorSetWithTemplate2KHR ll:v nb_vkCmdPushDescriptorSetWithTemplate2KHR
+vkCmdPushDescriptorSetWithTemplateKHR ljjil:v nb_vkCmdPushDescriptorSetWithTemplateKHR
+vkCmdResetEvent lji:v nb_vkCmdResetEvent
+vkCmdResetEvent2 ljj:v nb_vkCmdResetEvent2
+vkCmdResetEvent2KHR ljj:v nb_vkCmdResetEvent2KHR
+vkCmdResetQueryPool ljii:v nb_vkCmdResetQueryPool
+vkCmdResolveImage ljijiil:v nb_vkCmdResolveImage
+vkCmdResolveImage2 ll:v nb_vkCmdResolveImage2
+vkCmdResolveImage2KHR ll:v nb_vkCmdResolveImage2KHR
+vkCmdSetAlphaToCoverageEnableEXT li:v nb_vkCmdSetAlphaToCoverageEnableEXT
+vkCmdSetAlphaToOneEnableEXT li:v nb_vkCmdSetAlphaToOneEnableEXT
+vkCmdSetAttachmentFeedbackLoopEnableEXT li:v nb_vkCmdSetAttachmentFeedbackLoopEnableEXT
+vkCmdSetBlendConstants ll:v nb_vkCmdSetBlendConstants
+vkCmdSetCheckpointNV ll:v nb_vkCmdSetCheckpointNV
+vkCmdSetCoarseSampleOrderNV liil:v nb_vkCmdSetCoarseSampleOrderNV
+vkCmdSetColorBlendAdvancedEXT liil:v nb_vkCmdSetColorBlendAdvancedEXT
+vkCmdSetColorBlendEnableEXT liil:v nb_vkCmdSetColorBlendEnableEXT
+vkCmdSetColorBlendEquationEXT liil:v nb_vkCmdSetColorBlendEquationEXT
+vkCmdSetColorWriteEnableEXT lil:v nb_vkCmdSetColorWriteEnableEXT
+vkCmdSetColorWriteMaskEXT liil:v nb_vkCmdSetColorWriteMaskEXT
+vkCmdSetComputeOccupancyPriorityNV ll:v nb_vkCmdSetComputeOccupancyPriorityNV
+vkCmdSetConservativeRasterizationModeEXT li:v nb_vkCmdSetConservativeRasterizationModeEXT
+vkCmdSetCoverageModulationModeNV li:v nb_vkCmdSetCoverageModulationModeNV
+vkCmdSetCoverageModulationTableEnableNV li:v nb_vkCmdSetCoverageModulationTableEnableNV
+vkCmdSetCoverageModulationTableNV lil:v nb_vkCmdSetCoverageModulationTableNV
+vkCmdSetCoverageReductionModeNV li:v nb_vkCmdSetCoverageReductionModeNV
+vkCmdSetCoverageToColorEnableNV li:v nb_vkCmdSetCoverageToColorEnableNV
+vkCmdSetCoverageToColorLocationNV li:v nb_vkCmdSetCoverageToColorLocationNV
+vkCmdSetCullMode li:v nb_vkCmdSetCullMode
+vkCmdSetCullModeEXT li:v nb_vkCmdSetCullModeEXT
+vkCmdSetDepthBias lfff:v nb_vkCmdSetDepthBias
+vkCmdSetDepthBias2EXT ll:v nb_vkCmdSetDepthBias2EXT
+vkCmdSetDepthBiasEnable li:v nb_vkCmdSetDepthBiasEnable
+vkCmdSetDepthBiasEnableEXT li:v nb_vkCmdSetDepthBiasEnableEXT
+vkCmdSetDepthBounds lff:v nb_vkCmdSetDepthBounds
+vkCmdSetDepthBoundsTestEnable li:v nb_vkCmdSetDepthBoundsTestEnable
+vkCmdSetDepthBoundsTestEnableEXT li:v nb_vkCmdSetDepthBoundsTestEnableEXT
+vkCmdSetDepthClampEnableEXT li:v nb_vkCmdSetDepthClampEnableEXT
+vkCmdSetDepthClampRangeEXT lil:v nb_vkCmdSetDepthClampRangeEXT
+vkCmdSetDepthClipEnableEXT li:v nb_vkCmdSetDepthClipEnableEXT
+vkCmdSetDepthClipNegativeOneToOneEXT li:v nb_vkCmdSetDepthClipNegativeOneToOneEXT
+vkCmdSetDepthCompareOp li:v nb_vkCmdSetDepthCompareOp
+vkCmdSetDepthCompareOpEXT li:v nb_vkCmdSetDepthCompareOpEXT
+vkCmdSetDepthTestEnable li:v nb_vkCmdSetDepthTestEnable
+vkCmdSetDepthTestEnableEXT li:v nb_vkCmdSetDepthTestEnableEXT
+vkCmdSetDepthWriteEnable li:v nb_vkCmdSetDepthWriteEnable
+vkCmdSetDepthWriteEnableEXT li:v nb_vkCmdSetDepthWriteEnableEXT
+vkCmdSetDescriptorBufferOffsets2EXT ll:v nb_vkCmdSetDescriptorBufferOffsets2EXT
+vkCmdSetDescriptorBufferOffsetsEXT lijiill:v nb_vkCmdSetDescriptorBufferOffsetsEXT
+vkCmdSetDeviceMask li:v nb_vkCmdSetDeviceMask
+vkCmdSetDeviceMaskKHR li:v nb_vkCmdSetDeviceMaskKHR
+vkCmdSetDiscardRectangleEXT liil:v nb_vkCmdSetDiscardRectangleEXT
+vkCmdSetDiscardRectangleEnableEXT li:v nb_vkCmdSetDiscardRectangleEnableEXT
+vkCmdSetDiscardRectangleModeEXT li:v nb_vkCmdSetDiscardRectangleModeEXT
+vkCmdSetDispatchParametersARM ll:v nb_vkCmdSetDispatchParametersARM
+vkCmdSetEvent lji:v nb_vkCmdSetEvent
+vkCmdSetEvent2 ljl:v nb_vkCmdSetEvent2
+vkCmdSetEvent2KHR ljl:v nb_vkCmdSetEvent2KHR
+vkCmdSetExclusiveScissorEnableNV liil:v nb_vkCmdSetExclusiveScissorEnableNV
+vkCmdSetExclusiveScissorNV liil:v nb_vkCmdSetExclusiveScissorNV
+vkCmdSetExtraPrimitiveOverestimationSizeEXT lf:v nb_vkCmdSetExtraPrimitiveOverestimationSizeEXT
+vkCmdSetFragmentShadingRateEnumNV lil:v nb_vkCmdSetFragmentShadingRateEnumNV
+vkCmdSetFragmentShadingRateKHR lll:v nb_vkCmdSetFragmentShadingRateKHR
+vkCmdSetFrontFace li:v nb_vkCmdSetFrontFace
+vkCmdSetFrontFaceEXT li:v nb_vkCmdSetFrontFaceEXT
+vkCmdSetLineRasterizationModeEXT li:v nb_vkCmdSetLineRasterizationModeEXT
+vkCmdSetLineStipple lii:v nb_vkCmdSetLineStipple
+vkCmdSetLineStippleEXT lii:v nb_vkCmdSetLineStippleEXT
+vkCmdSetLineStippleEnableEXT li:v nb_vkCmdSetLineStippleEnableEXT
+vkCmdSetLineStippleKHR lii:v nb_vkCmdSetLineStippleKHR
+vkCmdSetLineWidth lf:v nb_vkCmdSetLineWidth
+vkCmdSetLogicOpEXT li:v nb_vkCmdSetLogicOpEXT
+vkCmdSetLogicOpEnableEXT li:v nb_vkCmdSetLogicOpEnableEXT
+vkCmdSetPatchControlPointsEXT li:v nb_vkCmdSetPatchControlPointsEXT
+vkCmdSetPerformanceMarkerINTEL ll:i nb_vkCmdSetPerformanceMarkerINTEL
+vkCmdSetPerformanceOverrideINTEL ll:i nb_vkCmdSetPerformanceOverrideINTEL
+vkCmdSetPerformanceStreamMarkerINTEL ll:i nb_vkCmdSetPerformanceStreamMarkerINTEL
+vkCmdSetPolygonModeEXT li:v nb_vkCmdSetPolygonModeEXT
+vkCmdSetPrimitiveRestartEnable li:v nb_vkCmdSetPrimitiveRestartEnable
+vkCmdSetPrimitiveRestartEnableEXT li:v nb_vkCmdSetPrimitiveRestartEnableEXT
+vkCmdSetPrimitiveRestartIndexEXT li:v nb_vkCmdSetPrimitiveRestartIndexEXT
+vkCmdSetPrimitiveTopology li:v nb_vkCmdSetPrimitiveTopology
+vkCmdSetPrimitiveTopologyEXT li:v nb_vkCmdSetPrimitiveTopologyEXT
+vkCmdSetProvokingVertexModeEXT li:v nb_vkCmdSetProvokingVertexModeEXT
+vkCmdSetRasterizationSamplesEXT li:v nb_vkCmdSetRasterizationSamplesEXT
+vkCmdSetRasterizationStreamEXT li:v nb_vkCmdSetRasterizationStreamEXT
+vkCmdSetRasterizerDiscardEnable li:v nb_vkCmdSetRasterizerDiscardEnable
+vkCmdSetRasterizerDiscardEnableEXT li:v nb_vkCmdSetRasterizerDiscardEnableEXT
+vkCmdSetRayTracingPipelineStackSizeKHR li:v nb_vkCmdSetRayTracingPipelineStackSizeKHR
+vkCmdSetRenderingAttachmentLocations ll:v nb_vkCmdSetRenderingAttachmentLocations
+vkCmdSetRenderingAttachmentLocationsKHR ll:v nb_vkCmdSetRenderingAttachmentLocationsKHR
+vkCmdSetRenderingInputAttachmentIndices ll:v nb_vkCmdSetRenderingInputAttachmentIndices
+vkCmdSetRenderingInputAttachmentIndicesKHR ll:v nb_vkCmdSetRenderingInputAttachmentIndicesKHR
+vkCmdSetRepresentativeFragmentTestEnableNV li:v nb_vkCmdSetRepresentativeFragmentTestEnableNV
+vkCmdSetSampleLocationsEXT ll:v nb_vkCmdSetSampleLocationsEXT
+vkCmdSetSampleLocationsEnableEXT li:v nb_vkCmdSetSampleLocationsEnableEXT
+vkCmdSetSampleMaskEXT lil:v nb_vkCmdSetSampleMaskEXT
+vkCmdSetScissor liil:v nb_vkCmdSetScissor
+vkCmdSetScissorWithCount lil:v nb_vkCmdSetScissorWithCount
+vkCmdSetScissorWithCountEXT lil:v nb_vkCmdSetScissorWithCountEXT
+vkCmdSetShadingRateImageEnableNV li:v nb_vkCmdSetShadingRateImageEnableNV
+vkCmdSetStencilCompareMask lii:v nb_vkCmdSetStencilCompareMask
+vkCmdSetStencilOp liiiii:v nb_vkCmdSetStencilOp
+vkCmdSetStencilOpEXT liiiii:v nb_vkCmdSetStencilOpEXT
+vkCmdSetStencilReference lii:v nb_vkCmdSetStencilReference
+vkCmdSetStencilTestEnable li:v nb_vkCmdSetStencilTestEnable
+vkCmdSetStencilTestEnableEXT li:v nb_vkCmdSetStencilTestEnableEXT
+vkCmdSetStencilWriteMask lii:v nb_vkCmdSetStencilWriteMask
+vkCmdSetTessellationDomainOriginEXT li:v nb_vkCmdSetTessellationDomainOriginEXT
+vkCmdSetVertexInputEXT lilil:v nb_vkCmdSetVertexInputEXT
+vkCmdSetViewport liil:v nb_vkCmdSetViewport
+vkCmdSetViewportShadingRatePaletteNV liil:v nb_vkCmdSetViewportShadingRatePaletteNV
+vkCmdSetViewportSwizzleNV liil:v nb_vkCmdSetViewportSwizzleNV
+vkCmdSetViewportWScalingEnableNV li:v nb_vkCmdSetViewportWScalingEnableNV
+vkCmdSetViewportWScalingNV liil:v nb_vkCmdSetViewportWScalingNV
+vkCmdSetViewportWithCount lil:v nb_vkCmdSetViewportWithCount
+vkCmdSetViewportWithCountEXT lil:v nb_vkCmdSetViewportWithCountEXT
+vkCmdSubpassShadingHUAWEI l:v nb_vkCmdSubpassShadingHUAWEI
+vkCmdTraceRaysIndirect2KHR lj:v nb_vkCmdTraceRaysIndirect2KHR
+vkCmdTraceRaysIndirectKHR lllllj:v nb_vkCmdTraceRaysIndirectKHR
+vkCmdTraceRaysKHR llllliii:v nb_vkCmdTraceRaysKHR
+vkCmdTraceRaysNV ljjjjjjjjjjjiii:v nb_vkCmdTraceRaysNV
+vkCmdUpdateBuffer ljjjl:v nb_vkCmdUpdateBuffer
+vkCmdUpdateMemoryKHR llijl:v nb_vkCmdUpdateMemoryKHR
+vkCmdUpdatePipelineIndirectBufferNV lij:v nb_vkCmdUpdatePipelineIndirectBufferNV
+vkCmdWaitEvents liliiililil:v nb_vkCmdWaitEvents
+vkCmdWaitEvents2 lill:v nb_vkCmdWaitEvents2
+vkCmdWaitEvents2KHR lill:v nb_vkCmdWaitEvents2KHR
+vkCmdWriteAccelerationStructuresPropertiesKHR liliji:v nb_vkCmdWriteAccelerationStructuresPropertiesKHR
+vkCmdWriteAccelerationStructuresPropertiesNV liliji:v nb_vkCmdWriteAccelerationStructuresPropertiesNV
+vkCmdWriteBufferMarker2AMD ljjji:v nb_vkCmdWriteBufferMarker2AMD
+vkCmdWriteBufferMarkerAMD lijji:v nb_vkCmdWriteBufferMarkerAMD
+vkCmdWriteMarkerToMemoryAMD ll:v nb_vkCmdWriteMarkerToMemoryAMD
+vkCmdWriteMicromapsPropertiesEXT liliji:v nb_vkCmdWriteMicromapsPropertiesEXT
+vkCmdWriteTimestamp liji:v nb_vkCmdWriteTimestamp
+vkCmdWriteTimestamp2 ljji:v nb_vkCmdWriteTimestamp2
+vkCmdWriteTimestamp2KHR ljji:v nb_vkCmdWriteTimestamp2KHR
+vkCompileDeferredNV lji:i nb_vkCompileDeferredNV
+vkConvertCooperativeVectorMatrixNV ll:i nb_vkConvertCooperativeVectorMatrixNV
+vkCopyAccelerationStructureKHR ljl:i nb_vkCopyAccelerationStructureKHR
+vkCopyAccelerationStructureToMemoryKHR ljl:i nb_vkCopyAccelerationStructureToMemoryKHR
+vkCopyImageToImage ll:i nb_vkCopyImageToImage
+vkCopyImageToImageEXT ll:i nb_vkCopyImageToImageEXT
+vkCopyImageToMemory ll:i nb_vkCopyImageToMemory
+vkCopyImageToMemoryEXT ll:i nb_vkCopyImageToMemoryEXT
+vkCopyMemoryToAccelerationStructureKHR ljl:i nb_vkCopyMemoryToAccelerationStructureKHR
+vkCopyMemoryToImage ll:i nb_vkCopyMemoryToImage
+vkCopyMemoryToImageEXT ll:i nb_vkCopyMemoryToImageEXT
+vkCopyMemoryToMicromapEXT ljl:i nb_vkCopyMemoryToMicromapEXT
+vkCopyMicromapEXT ljl:i nb_vkCopyMicromapEXT
+vkCopyMicromapToMemoryEXT ljl:i nb_vkCopyMicromapToMemoryEXT
+vkCreateAccelerationStructure2KHR llll:i nb_vkCreateAccelerationStructure2KHR
+vkCreateAccelerationStructureKHR llll:i nb_vkCreateAccelerationStructureKHR
+vkCreateAccelerationStructureNV llll:i nb_vkCreateAccelerationStructureNV
+vkCreateBuffer llll:i nb_vkCreateBuffer
+vkCreateBufferView llll:i nb_vkCreateBufferView
+vkCreateCommandPool llll:i nb_vkCreateCommandPool
+vkCreateComputePipelines ljilll:i nb_vkCreateComputePipelines
+vkCreateCuFunctionNVX llll:i nb_vkCreateCuFunctionNVX
+vkCreateCuModuleNVX llll:i nb_vkCreateCuModuleNVX
+vkCreateDataGraphPipelineSessionARM llll:i nb_vkCreateDataGraphPipelineSessionARM
+vkCreateDataGraphPipelinesARM ljjilll:i nb_vkCreateDataGraphPipelinesARM
+vkCreateDebugReportCallbackEXT llll:i nb_vkCreateDebugReportCallbackEXT
+vkCreateDebugUtilsMessengerEXT llll:i nb_vkCreateDebugUtilsMessengerEXT
+vkCreateDeferredOperationKHR lll:i nb_vkCreateDeferredOperationKHR
+vkCreateDescriptorPool llll:i nb_vkCreateDescriptorPool
+vkCreateDescriptorSetLayout llll:i nb_vkCreateDescriptorSetLayout
+vkCreateDescriptorUpdateTemplate llll:i nb_vkCreateDescriptorUpdateTemplate
+vkCreateDescriptorUpdateTemplateKHR llll:i nb_vkCreateDescriptorUpdateTemplateKHR
+vkCreateDevice llll:i nb_vkCreateDevice
+vkCreateDisplayModeKHR ljlll:i nb_vkCreateDisplayModeKHR
+vkCreateDisplayPlaneSurfaceKHR llll:i nb_vkCreateDisplayPlaneSurfaceKHR
+vkCreateEvent llll:i nb_vkCreateEvent
+vkCreateExternalComputeQueueNV llll:i nb_vkCreateExternalComputeQueueNV
+vkCreateFence llll:i nb_vkCreateFence
+vkCreateFramebuffer llll:i nb_vkCreateFramebuffer
+vkCreateGpaSessionAMD llll:i nb_vkCreateGpaSessionAMD
+vkCreateGraphicsPipelines ljilll:i nb_vkCreateGraphicsPipelines
+vkCreateHeadlessSurfaceEXT llll:i nb_vkCreateHeadlessSurfaceEXT
+vkCreateImage llll:i nb_vkCreateImage
+vkCreateImageView llll:i nb_vkCreateImageView
+vkCreateIndirectCommandsLayoutEXT llll:i nb_vkCreateIndirectCommandsLayoutEXT
+vkCreateIndirectCommandsLayoutNV llll:i nb_vkCreateIndirectCommandsLayoutNV
+vkCreateIndirectExecutionSetEXT llll:i nb_vkCreateIndirectExecutionSetEXT
+vkCreateInstance lll:i nb_vkCreateInstance
+vkCreateMicromapEXT llll:i nb_vkCreateMicromapEXT
+vkCreateOpticalFlowSessionNV llll:i nb_vkCreateOpticalFlowSessionNV
+vkCreatePipelineBinariesKHR llll:i nb_vkCreatePipelineBinariesKHR
+vkCreatePipelineCache llll:i nb_vkCreatePipelineCache
+vkCreatePipelineLayout llll:i nb_vkCreatePipelineLayout
+vkCreatePrivateDataSlot llll:i nb_vkCreatePrivateDataSlot
+vkCreatePrivateDataSlotEXT llll:i nb_vkCreatePrivateDataSlotEXT
+vkCreateQueryPool llll:i nb_vkCreateQueryPool
+vkCreateRayTracingPipelinesKHR ljjilll:i nb_vkCreateRayTracingPipelinesKHR
+vkCreateRayTracingPipelinesNV ljilll:i nb_vkCreateRayTracingPipelinesNV
+vkCreateRenderPass llll:i nb_vkCreateRenderPass
+vkCreateRenderPass2 llll:i nb_vkCreateRenderPass2
+vkCreateRenderPass2KHR llll:i nb_vkCreateRenderPass2KHR
+vkCreateSampler llll:i nb_vkCreateSampler
+vkCreateSamplerYcbcrConversion llll:i nb_vkCreateSamplerYcbcrConversion
+vkCreateSamplerYcbcrConversionKHR llll:i nb_vkCreateSamplerYcbcrConversionKHR
+vkCreateSemaphore llll:i nb_vkCreateSemaphore
+vkCreateShaderInstrumentationARM llll:i nb_vkCreateShaderInstrumentationARM
+vkCreateShaderModule llll:i nb_vkCreateShaderModule
+vkCreateShadersEXT lilll:i nb_vkCreateShadersEXT
+vkCreateSharedSwapchainsKHR lilll:i nb_vkCreateSharedSwapchainsKHR
+vkCreateSwapchainKHR llll:i nb_vkCreateSwapchainKHR
+vkCreateTensorARM llll:i nb_vkCreateTensorARM
+vkCreateTensorViewARM llll:i nb_vkCreateTensorViewARM
+vkCreateValidationCacheEXT llll:i nb_vkCreateValidationCacheEXT
+vkCreateVideoSessionKHR llll:i nb_vkCreateVideoSessionKHR
+vkCreateVideoSessionParametersKHR llll:i nb_vkCreateVideoSessionParametersKHR
+vkCreateWaylandSurfaceKHR llll:i nb_vkCreateWaylandSurfaceKHR
+vkCreateXcbSurfaceKHR llll:i nb_vkCreateXcbSurfaceKHR
+vkCreateXlibSurfaceKHR llll:i nb_vkCreateXlibSurfaceKHR
+vkDebugMarkerSetObjectNameEXT ll:i nb_vkDebugMarkerSetObjectNameEXT
+vkDebugMarkerSetObjectTagEXT ll:i nb_vkDebugMarkerSetObjectTagEXT
+vkDebugReportMessageEXT liijlill:v nb_vkDebugReportMessageEXT
+vkDeferredOperationJoinKHR lj:i nb_vkDeferredOperationJoinKHR
+vkDestroyAccelerationStructureKHR ljl:v nb_vkDestroyAccelerationStructureKHR
+vkDestroyAccelerationStructureNV ljl:v nb_vkDestroyAccelerationStructureNV
+vkDestroyBuffer ljl:v nb_vkDestroyBuffer
+vkDestroyBufferView ljl:v nb_vkDestroyBufferView
+vkDestroyCommandPool ljl:v nb_vkDestroyCommandPool
+vkDestroyCuFunctionNVX ljl:v nb_vkDestroyCuFunctionNVX
+vkDestroyCuModuleNVX ljl:v nb_vkDestroyCuModuleNVX
+vkDestroyDataGraphPipelineSessionARM ljl:v nb_vkDestroyDataGraphPipelineSessionARM
+vkDestroyDebugReportCallbackEXT ljl:v nb_vkDestroyDebugReportCallbackEXT
+vkDestroyDebugUtilsMessengerEXT ljl:v nb_vkDestroyDebugUtilsMessengerEXT
+vkDestroyDeferredOperationKHR ljl:v nb_vkDestroyDeferredOperationKHR
+vkDestroyDescriptorPool ljl:v nb_vkDestroyDescriptorPool
+vkDestroyDescriptorSetLayout ljl:v nb_vkDestroyDescriptorSetLayout
+vkDestroyDescriptorUpdateTemplate ljl:v nb_vkDestroyDescriptorUpdateTemplate
+vkDestroyDescriptorUpdateTemplateKHR ljl:v nb_vkDestroyDescriptorUpdateTemplateKHR
+vkDestroyDevice ll:v nb_vkDestroyDevice
+vkDestroyEvent ljl:v nb_vkDestroyEvent
+vkDestroyExternalComputeQueueNV lll:v nb_vkDestroyExternalComputeQueueNV
+vkDestroyFence ljl:v nb_vkDestroyFence
+vkDestroyFramebuffer ljl:v nb_vkDestroyFramebuffer
+vkDestroyGpaSessionAMD ljl:v nb_vkDestroyGpaSessionAMD
+vkDestroyImage ljl:v nb_vkDestroyImage
+vkDestroyImageView ljl:v nb_vkDestroyImageView
+vkDestroyIndirectCommandsLayoutEXT ljl:v nb_vkDestroyIndirectCommandsLayoutEXT
+vkDestroyIndirectCommandsLayoutNV ljl:v nb_vkDestroyIndirectCommandsLayoutNV
+vkDestroyIndirectExecutionSetEXT ljl:v nb_vkDestroyIndirectExecutionSetEXT
+vkDestroyInstance ll:v nb_vkDestroyInstance
+vkDestroyMicromapEXT ljl:v nb_vkDestroyMicromapEXT
+vkDestroyOpticalFlowSessionNV ljl:v nb_vkDestroyOpticalFlowSessionNV
+vkDestroyPipeline ljl:v nb_vkDestroyPipeline
+vkDestroyPipelineBinaryKHR ljl:v nb_vkDestroyPipelineBinaryKHR
+vkDestroyPipelineCache ljl:v nb_vkDestroyPipelineCache
+vkDestroyPipelineLayout ljl:v nb_vkDestroyPipelineLayout
+vkDestroyPrivateDataSlot ljl:v nb_vkDestroyPrivateDataSlot
+vkDestroyPrivateDataSlotEXT ljl:v nb_vkDestroyPrivateDataSlotEXT
+vkDestroyQueryPool ljl:v nb_vkDestroyQueryPool
+vkDestroyRenderPass ljl:v nb_vkDestroyRenderPass
+vkDestroySampler ljl:v nb_vkDestroySampler
+vkDestroySamplerYcbcrConversion ljl:v nb_vkDestroySamplerYcbcrConversion
+vkDestroySamplerYcbcrConversionKHR ljl:v nb_vkDestroySamplerYcbcrConversionKHR
+vkDestroySemaphore ljl:v nb_vkDestroySemaphore
+vkDestroyShaderEXT ljl:v nb_vkDestroyShaderEXT
+vkDestroyShaderInstrumentationARM ljl:v nb_vkDestroyShaderInstrumentationARM
+vkDestroyShaderModule ljl:v nb_vkDestroyShaderModule
+vkDestroySurfaceKHR ljl:v nb_vkDestroySurfaceKHR
+vkDestroySwapchainKHR ljl:v nb_vkDestroySwapchainKHR
+vkDestroyTensorARM ljl:v nb_vkDestroyTensorARM
+vkDestroyTensorViewARM ljl:v nb_vkDestroyTensorViewARM
+vkDestroyValidationCacheEXT ljl:v nb_vkDestroyValidationCacheEXT
+vkDestroyVideoSessionKHR ljl:v nb_vkDestroyVideoSessionKHR
+vkDestroyVideoSessionParametersKHR ljl:v nb_vkDestroyVideoSessionParametersKHR
+vkDeviceWaitIdle l:i nb_vkDeviceWaitIdle
+vkDisplayPowerControlEXT ljl:i nb_vkDisplayPowerControlEXT
+vkEndCommandBuffer l:i nb_vkEndCommandBuffer
+vkEnumerateDeviceExtensionProperties llll:i nb_vkEnumerateDeviceExtensionProperties
+vkEnumerateDeviceLayerProperties lll:i nb_vkEnumerateDeviceLayerProperties
+vkEnumerateInstanceExtensionProperties lll:i nb_vkEnumerateInstanceExtensionProperties
+vkEnumerateInstanceLayerProperties ll:i nb_vkEnumerateInstanceLayerProperties
+vkEnumerateInstanceVersion l:i nb_vkEnumerateInstanceVersion
+vkEnumeratePhysicalDeviceGroups lll:i nb_vkEnumeratePhysicalDeviceGroups
+vkEnumeratePhysicalDeviceGroupsKHR lll:i nb_vkEnumeratePhysicalDeviceGroupsKHR
+vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM lilll:i nb_vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM
+vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR lilll:i nb_vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR
+vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM lll:i nb_vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM
+vkEnumeratePhysicalDevices lll:i nb_vkEnumeratePhysicalDevices
+vkFlushMappedMemoryRanges lil:i nb_vkFlushMappedMemoryRanges
+vkFreeCommandBuffers ljil:v nb_vkFreeCommandBuffers
+vkFreeDescriptorSets ljil:i nb_vkFreeDescriptorSets
+vkFreeMemory ljl:v nb_vkFreeMemory
+vkGetAccelerationStructureBuildSizesKHR lilll:v nb_vkGetAccelerationStructureBuildSizesKHR
+vkGetAccelerationStructureDeviceAddressKHR ll:j nb_vkGetAccelerationStructureDeviceAddressKHR
+vkGetAccelerationStructureHandleNV ljll:i nb_vkGetAccelerationStructureHandleNV
+vkGetAccelerationStructureMemoryRequirementsNV lll:v nb_vkGetAccelerationStructureMemoryRequirementsNV
+vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT lll:i nb_vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT
+vkGetBufferDeviceAddress ll:j nb_vkGetBufferDeviceAddress
+vkGetBufferDeviceAddressEXT ll:j nb_vkGetBufferDeviceAddressEXT
+vkGetBufferDeviceAddressKHR ll:j nb_vkGetBufferDeviceAddressKHR
+vkGetBufferMemoryRequirements ljl:v nb_vkGetBufferMemoryRequirements
+vkGetBufferMemoryRequirements2 lll:v nb_vkGetBufferMemoryRequirements2
+vkGetBufferMemoryRequirements2KHR lll:v nb_vkGetBufferMemoryRequirements2KHR
+vkGetBufferOpaqueCaptureAddress ll:j nb_vkGetBufferOpaqueCaptureAddress
+vkGetBufferOpaqueCaptureAddressKHR ll:j nb_vkGetBufferOpaqueCaptureAddressKHR
+vkGetBufferOpaqueCaptureDescriptorDataEXT lll:i nb_vkGetBufferOpaqueCaptureDescriptorDataEXT
+vkGetCalibratedTimestampsEXT lilll:i nb_vkGetCalibratedTimestampsEXT
+vkGetCalibratedTimestampsKHR lilll:i nb_vkGetCalibratedTimestampsKHR
+vkGetClusterAccelerationStructureBuildSizesNV lll:v nb_vkGetClusterAccelerationStructureBuildSizesNV
+vkGetDataGraphPipelineAvailablePropertiesARM llll:i nb_vkGetDataGraphPipelineAvailablePropertiesARM
+vkGetDataGraphPipelinePropertiesARM llil:i nb_vkGetDataGraphPipelinePropertiesARM
+vkGetDataGraphPipelineSessionBindPointRequirementsARM llll:i nb_vkGetDataGraphPipelineSessionBindPointRequirementsARM
+vkGetDataGraphPipelineSessionMemoryRequirementsARM lll:v nb_vkGetDataGraphPipelineSessionMemoryRequirementsARM
+vkGetDeferredOperationMaxConcurrencyKHR lj:i nb_vkGetDeferredOperationMaxConcurrencyKHR
+vkGetDeferredOperationResultKHR lj:i nb_vkGetDeferredOperationResultKHR
+vkGetDescriptorEXT llll:v nb_vkGetDescriptorEXT
+vkGetDescriptorSetHostMappingVALVE ljl:v nb_vkGetDescriptorSetHostMappingVALVE
+vkGetDescriptorSetLayoutBindingOffsetEXT ljil:v nb_vkGetDescriptorSetLayoutBindingOffsetEXT
+vkGetDescriptorSetLayoutHostMappingInfoVALVE lll:v nb_vkGetDescriptorSetLayoutHostMappingInfoVALVE
+vkGetDescriptorSetLayoutSizeEXT ljl:v nb_vkGetDescriptorSetLayoutSizeEXT
+vkGetDescriptorSetLayoutSupport lll:v nb_vkGetDescriptorSetLayoutSupport
+vkGetDescriptorSetLayoutSupportKHR lll:v nb_vkGetDescriptorSetLayoutSupportKHR
+vkGetDeviceAccelerationStructureCompatibilityKHR lll:v nb_vkGetDeviceAccelerationStructureCompatibilityKHR
+vkGetDeviceBufferMemoryRequirements lll:v nb_vkGetDeviceBufferMemoryRequirements
+vkGetDeviceBufferMemoryRequirementsKHR lll:v nb_vkGetDeviceBufferMemoryRequirementsKHR
+vkGetDeviceCombinedImageSamplerIndexNVX ljj:j nb_vkGetDeviceCombinedImageSamplerIndexNVX
+vkGetDeviceFaultDebugInfoKHR ll:i nb_vkGetDeviceFaultDebugInfoKHR
+vkGetDeviceFaultInfoEXT lll:i nb_vkGetDeviceFaultInfoEXT
+vkGetDeviceFaultReportsKHR ljll:i nb_vkGetDeviceFaultReportsKHR
+vkGetDeviceGroupPeerMemoryFeatures liiil:v nb_vkGetDeviceGroupPeerMemoryFeatures
+vkGetDeviceGroupPeerMemoryFeaturesKHR liiil:v nb_vkGetDeviceGroupPeerMemoryFeaturesKHR
+vkGetDeviceGroupPresentCapabilitiesKHR ll:i nb_vkGetDeviceGroupPresentCapabilitiesKHR
+vkGetDeviceGroupSurfacePresentModesKHR ljl:i nb_vkGetDeviceGroupSurfacePresentModesKHR
+vkGetDeviceImageMemoryRequirements lll:v nb_vkGetDeviceImageMemoryRequirements
+vkGetDeviceImageMemoryRequirementsKHR lll:v nb_vkGetDeviceImageMemoryRequirementsKHR
+vkGetDeviceImageSparseMemoryRequirements llll:v nb_vkGetDeviceImageSparseMemoryRequirements
+vkGetDeviceImageSparseMemoryRequirementsKHR llll:v nb_vkGetDeviceImageSparseMemoryRequirementsKHR
+vkGetDeviceImageSubresourceLayout lll:v nb_vkGetDeviceImageSubresourceLayout
+vkGetDeviceImageSubresourceLayoutKHR lll:v nb_vkGetDeviceImageSubresourceLayoutKHR
+vkGetDeviceMemoryCommitment ljl:v nb_vkGetDeviceMemoryCommitment
+vkGetDeviceMemoryOpaqueCaptureAddress ll:j nb_vkGetDeviceMemoryOpaqueCaptureAddress
+vkGetDeviceMemoryOpaqueCaptureAddressKHR ll:j nb_vkGetDeviceMemoryOpaqueCaptureAddressKHR
+vkGetDeviceMicromapCompatibilityEXT lll:v nb_vkGetDeviceMicromapCompatibilityEXT
+vkGetDeviceQueue liil:v nb_vkGetDeviceQueue
+vkGetDeviceQueue2 lll:v nb_vkGetDeviceQueue2
+vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI ljl:i nb_vkGetDeviceSubpassShadingMaxWorkgroupSizeHUAWEI
+vkGetDeviceTensorMemoryRequirementsARM lll:v nb_vkGetDeviceTensorMemoryRequirementsARM
+vkGetDisplayModeProperties2KHR ljll:i nb_vkGetDisplayModeProperties2KHR
+vkGetDisplayModePropertiesKHR ljll:i nb_vkGetDisplayModePropertiesKHR
+vkGetDisplayPlaneCapabilities2KHR lll:i nb_vkGetDisplayPlaneCapabilities2KHR
+vkGetDisplayPlaneCapabilitiesKHR ljil:i nb_vkGetDisplayPlaneCapabilitiesKHR
+vkGetDisplayPlaneSupportedDisplaysKHR lill:i nb_vkGetDisplayPlaneSupportedDisplaysKHR
+vkGetDrmDisplayEXT liil:i nb_vkGetDrmDisplayEXT
+vkGetDynamicRenderingTilePropertiesQCOM lll:i nb_vkGetDynamicRenderingTilePropertiesQCOM
+vkGetEncodedVideoSessionParametersKHR lllll:i nb_vkGetEncodedVideoSessionParametersKHR
+vkGetEventStatus lj:i nb_vkGetEventStatus
+vkGetExternalComputeQueueDataNV lll:v nb_vkGetExternalComputeQueueDataNV
+vkGetFenceFdKHR lll:i nb_vkGetFenceFdKHR
+vkGetFenceStatus lj:i nb_vkGetFenceStatus
+vkGetFramebufferTilePropertiesQCOM ljll:i nb_vkGetFramebufferTilePropertiesQCOM
+vkGetGeneratedCommandsMemoryRequirementsEXT lll:v nb_vkGetGeneratedCommandsMemoryRequirementsEXT
+vkGetGeneratedCommandsMemoryRequirementsNV lll:v nb_vkGetGeneratedCommandsMemoryRequirementsNV
+vkGetGpaDeviceClockInfoAMD ll:i nb_vkGetGpaDeviceClockInfoAMD
+vkGetGpaSessionResultsAMD ljill:i nb_vkGetGpaSessionResultsAMD
+vkGetGpaSessionStatusAMD lj:i nb_vkGetGpaSessionStatusAMD
+vkGetImageDrmFormatModifierPropertiesEXT ljl:i nb_vkGetImageDrmFormatModifierPropertiesEXT
+vkGetImageMemoryRequirements ljl:v nb_vkGetImageMemoryRequirements
+vkGetImageMemoryRequirements2 lll:v nb_vkGetImageMemoryRequirements2
+vkGetImageMemoryRequirements2KHR lll:v nb_vkGetImageMemoryRequirements2KHR
+vkGetImageOpaqueCaptureDataEXT lill:i nb_vkGetImageOpaqueCaptureDataEXT
+vkGetImageOpaqueCaptureDescriptorDataEXT lll:i nb_vkGetImageOpaqueCaptureDescriptorDataEXT
+vkGetImageSparseMemoryRequirements ljll:v nb_vkGetImageSparseMemoryRequirements
+vkGetImageSparseMemoryRequirements2 llll:v nb_vkGetImageSparseMemoryRequirements2
+vkGetImageSparseMemoryRequirements2KHR llll:v nb_vkGetImageSparseMemoryRequirements2KHR
+vkGetImageSubresourceLayout ljll:v nb_vkGetImageSubresourceLayout
+vkGetImageSubresourceLayout2 ljll:v nb_vkGetImageSubresourceLayout2
+vkGetImageSubresourceLayout2EXT ljll:v nb_vkGetImageSubresourceLayout2EXT
+vkGetImageSubresourceLayout2KHR ljll:v nb_vkGetImageSubresourceLayout2KHR
+vkGetImageViewAddressNVX ljl:i nb_vkGetImageViewAddressNVX
+vkGetImageViewHandle64NVX ll:j nb_vkGetImageViewHandle64NVX
+vkGetImageViewHandleNVX ll:i nb_vkGetImageViewHandleNVX
+vkGetImageViewOpaqueCaptureDescriptorDataEXT lll:i nb_vkGetImageViewOpaqueCaptureDescriptorDataEXT
+vkGetLatencyTimingsLegacyNV ll:v nb_vkGetLatencyTimingsLegacyNV
+vkGetLatencyTimingsNV ljl:v nb_vkGetLatencyTimingsNV
+vkGetMemoryFdKHR lll:i nb_vkGetMemoryFdKHR
+vkGetMemoryFdPropertiesKHR liil:i nb_vkGetMemoryFdPropertiesKHR
+vkGetMemoryHostPointerPropertiesEXT lill:i nb_vkGetMemoryHostPointerPropertiesEXT
+vkGetMicromapBuildSizesEXT lill:v nb_vkGetMicromapBuildSizesEXT
+vkGetPartitionedAccelerationStructuresBuildSizesNV lll:v nb_vkGetPartitionedAccelerationStructuresBuildSizesNV
+vkGetPastPresentationTimingEXT lll:i nb_vkGetPastPresentationTimingEXT
+vkGetPastPresentationTimingGOOGLE ljll:i nb_vkGetPastPresentationTimingGOOGLE
+vkGetPerformanceParameterINTEL lil:i nb_vkGetPerformanceParameterINTEL
+vkGetPhysicalDeviceCalibrateableTimeDomainsEXT lll:i nb_vkGetPhysicalDeviceCalibrateableTimeDomainsEXT
+vkGetPhysicalDeviceCalibrateableTimeDomainsKHR lll:i nb_vkGetPhysicalDeviceCalibrateableTimeDomainsKHR
+vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV lll:i nb_vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV
+vkGetPhysicalDeviceCooperativeMatrixProperties2EXT llll:i nb_vkGetPhysicalDeviceCooperativeMatrixProperties2EXT
+vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR lll:i nb_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR
+vkGetPhysicalDeviceCooperativeMatrixPropertiesNV lll:i nb_vkGetPhysicalDeviceCooperativeMatrixPropertiesNV
+vkGetPhysicalDeviceCooperativeVectorPropertiesNV lll:i nb_vkGetPhysicalDeviceCooperativeVectorPropertiesNV
+vkGetPhysicalDeviceDescriptorSizeEXT li:j nb_vkGetPhysicalDeviceDescriptorSizeEXT
+vkGetPhysicalDeviceDisplayPlaneProperties2KHR lll:i nb_vkGetPhysicalDeviceDisplayPlaneProperties2KHR
+vkGetPhysicalDeviceDisplayPlanePropertiesKHR lll:i nb_vkGetPhysicalDeviceDisplayPlanePropertiesKHR
+vkGetPhysicalDeviceDisplayProperties2KHR lll:i nb_vkGetPhysicalDeviceDisplayProperties2KHR
+vkGetPhysicalDeviceDisplayPropertiesKHR lll:i nb_vkGetPhysicalDeviceDisplayPropertiesKHR
+vkGetPhysicalDeviceExternalBufferProperties lll:v nb_vkGetPhysicalDeviceExternalBufferProperties
+vkGetPhysicalDeviceExternalBufferPropertiesKHR lll:v nb_vkGetPhysicalDeviceExternalBufferPropertiesKHR
+vkGetPhysicalDeviceExternalFenceProperties lll:v nb_vkGetPhysicalDeviceExternalFenceProperties
+vkGetPhysicalDeviceExternalFencePropertiesKHR lll:v nb_vkGetPhysicalDeviceExternalFencePropertiesKHR
+vkGetPhysicalDeviceExternalImageFormatPropertiesNV liiiiiil:i nb_vkGetPhysicalDeviceExternalImageFormatPropertiesNV
+vkGetPhysicalDeviceExternalSemaphoreProperties lll:v nb_vkGetPhysicalDeviceExternalSemaphoreProperties
+vkGetPhysicalDeviceExternalSemaphorePropertiesKHR lll:v nb_vkGetPhysicalDeviceExternalSemaphorePropertiesKHR
+vkGetPhysicalDeviceExternalTensorPropertiesARM lll:v nb_vkGetPhysicalDeviceExternalTensorPropertiesARM
+vkGetPhysicalDeviceFeatures ll:v nb_vkGetPhysicalDeviceFeatures
+vkGetPhysicalDeviceFeatures2 ll:v nb_vkGetPhysicalDeviceFeatures2
+vkGetPhysicalDeviceFeatures2KHR ll:v nb_vkGetPhysicalDeviceFeatures2KHR
+vkGetPhysicalDeviceFormatProperties lil:v nb_vkGetPhysicalDeviceFormatProperties
+vkGetPhysicalDeviceFormatProperties2 lil:v nb_vkGetPhysicalDeviceFormatProperties2
+vkGetPhysicalDeviceFormatProperties2KHR lil:v nb_vkGetPhysicalDeviceFormatProperties2KHR
+vkGetPhysicalDeviceFragmentShadingRatesKHR lll:i nb_vkGetPhysicalDeviceFragmentShadingRatesKHR
+vkGetPhysicalDeviceImageFormatProperties liiiiil:i nb_vkGetPhysicalDeviceImageFormatProperties
+vkGetPhysicalDeviceImageFormatProperties2 lll:i nb_vkGetPhysicalDeviceImageFormatProperties2
+vkGetPhysicalDeviceImageFormatProperties2KHR lll:i nb_vkGetPhysicalDeviceImageFormatProperties2KHR
+vkGetPhysicalDeviceMemoryProperties ll:v nb_vkGetPhysicalDeviceMemoryProperties
+vkGetPhysicalDeviceMemoryProperties2 ll:v nb_vkGetPhysicalDeviceMemoryProperties2
+vkGetPhysicalDeviceMemoryProperties2KHR ll:v nb_vkGetPhysicalDeviceMemoryProperties2KHR
+vkGetPhysicalDeviceMultisamplePropertiesEXT lil:v nb_vkGetPhysicalDeviceMultisamplePropertiesEXT
+vkGetPhysicalDeviceOpticalFlowImageFormatsNV llll:i nb_vkGetPhysicalDeviceOpticalFlowImageFormatsNV
+vkGetPhysicalDevicePresentRectanglesKHR ljll:i nb_vkGetPhysicalDevicePresentRectanglesKHR
+vkGetPhysicalDeviceProperties ll:v nb_vkGetPhysicalDeviceProperties
+vkGetPhysicalDeviceProperties2 ll:v nb_vkGetPhysicalDeviceProperties2
+vkGetPhysicalDeviceProperties2KHR ll:v nb_vkGetPhysicalDeviceProperties2KHR
+vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM lill:i nb_vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM
+vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM lillll:i nb_vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM
+vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM lll:v nb_vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM
+vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM lill:i nb_vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM
+vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR lll:v nb_vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR
+vkGetPhysicalDeviceQueueFamilyProperties lll:v nb_vkGetPhysicalDeviceQueueFamilyProperties
+vkGetPhysicalDeviceQueueFamilyProperties2 lll:v nb_vkGetPhysicalDeviceQueueFamilyProperties2
+vkGetPhysicalDeviceQueueFamilyProperties2KHR lll:v nb_vkGetPhysicalDeviceQueueFamilyProperties2KHR
+vkGetPhysicalDeviceSparseImageFormatProperties liiiiill:v nb_vkGetPhysicalDeviceSparseImageFormatProperties
+vkGetPhysicalDeviceSparseImageFormatProperties2 llll:v nb_vkGetPhysicalDeviceSparseImageFormatProperties2
+vkGetPhysicalDeviceSparseImageFormatProperties2KHR llll:v nb_vkGetPhysicalDeviceSparseImageFormatProperties2KHR
+vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV lll:i nb_vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV
+vkGetPhysicalDeviceSurfaceCapabilities2EXT ljl:i nb_vkGetPhysicalDeviceSurfaceCapabilities2EXT
+vkGetPhysicalDeviceSurfaceCapabilities2KHR lll:i nb_vkGetPhysicalDeviceSurfaceCapabilities2KHR
+vkGetPhysicalDeviceSurfaceCapabilitiesKHR ljl:i nb_vkGetPhysicalDeviceSurfaceCapabilitiesKHR
+vkGetPhysicalDeviceSurfaceFormats2KHR llll:i nb_vkGetPhysicalDeviceSurfaceFormats2KHR
+vkGetPhysicalDeviceSurfaceFormatsKHR ljll:i nb_vkGetPhysicalDeviceSurfaceFormatsKHR
+vkGetPhysicalDeviceSurfacePresentModesKHR ljll:i nb_vkGetPhysicalDeviceSurfacePresentModesKHR
+vkGetPhysicalDeviceSurfaceSupportKHR lijl:i nb_vkGetPhysicalDeviceSurfaceSupportKHR
+vkGetPhysicalDeviceToolProperties lll:i nb_vkGetPhysicalDeviceToolProperties
+vkGetPhysicalDeviceToolPropertiesEXT lll:i nb_vkGetPhysicalDeviceToolPropertiesEXT
+vkGetPhysicalDeviceVideoCapabilitiesKHR lll:i nb_vkGetPhysicalDeviceVideoCapabilitiesKHR
+vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR lll:i nb_vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR
+vkGetPhysicalDeviceVideoFormatPropertiesKHR llll:i nb_vkGetPhysicalDeviceVideoFormatPropertiesKHR
+vkGetPhysicalDeviceWaylandPresentationSupportKHR lil:i nb_vkGetPhysicalDeviceWaylandPresentationSupportKHR
+vkGetPhysicalDeviceXcbPresentationSupportKHR lili:i nb_vkGetPhysicalDeviceXcbPresentationSupportKHR
+vkGetPhysicalDeviceXlibPresentationSupportKHR lill:i nb_vkGetPhysicalDeviceXlibPresentationSupportKHR
+vkGetPipelineBinaryDataKHR lllll:i nb_vkGetPipelineBinaryDataKHR
+vkGetPipelineCacheData ljll:i nb_vkGetPipelineCacheData
+vkGetPipelineExecutableInternalRepresentationsKHR llll:i nb_vkGetPipelineExecutableInternalRepresentationsKHR
+vkGetPipelineExecutablePropertiesKHR llll:i nb_vkGetPipelineExecutablePropertiesKHR
+vkGetPipelineExecutableStatisticsKHR llll:i nb_vkGetPipelineExecutableStatisticsKHR
+vkGetPipelineIndirectDeviceAddressNV ll:j nb_vkGetPipelineIndirectDeviceAddressNV
+vkGetPipelineIndirectMemoryRequirementsNV lll:v nb_vkGetPipelineIndirectMemoryRequirementsNV
+vkGetPipelineKeyKHR lll:i nb_vkGetPipelineKeyKHR
+vkGetPipelinePropertiesEXT lll:i nb_vkGetPipelinePropertiesEXT
+vkGetPrivateData lijjl:v nb_vkGetPrivateData
+vkGetPrivateDataEXT lijjl:v nb_vkGetPrivateDataEXT
+vkGetQueryPoolResults ljiillji:i nb_vkGetQueryPoolResults
+vkGetQueueCheckpointData2NV lll:v nb_vkGetQueueCheckpointData2NV
+vkGetQueueCheckpointDataNV lll:v nb_vkGetQueueCheckpointDataNV
+vkGetRayTracingCaptureReplayShaderGroupHandlesKHR ljiill:i nb_vkGetRayTracingCaptureReplayShaderGroupHandlesKHR
+vkGetRayTracingShaderGroupHandlesKHR ljiill:i nb_vkGetRayTracingShaderGroupHandlesKHR
+vkGetRayTracingShaderGroupHandlesNV ljiill:i nb_vkGetRayTracingShaderGroupHandlesNV
+vkGetRayTracingShaderGroupStackSizeKHR ljii:j nb_vkGetRayTracingShaderGroupStackSizeKHR
+vkGetRefreshCycleDurationGOOGLE ljl:i nb_vkGetRefreshCycleDurationGOOGLE
+vkGetRenderAreaGranularity ljl:v nb_vkGetRenderAreaGranularity
+vkGetRenderingAreaGranularity lll:v nb_vkGetRenderingAreaGranularity
+vkGetRenderingAreaGranularityKHR lll:v nb_vkGetRenderingAreaGranularityKHR
+vkGetSamplerOpaqueCaptureDescriptorDataEXT lll:i nb_vkGetSamplerOpaqueCaptureDescriptorDataEXT
+vkGetSemaphoreCounterValue ljl:i nb_vkGetSemaphoreCounterValue
+vkGetSemaphoreCounterValueKHR ljl:i nb_vkGetSemaphoreCounterValueKHR
+vkGetSemaphoreFdKHR lll:i nb_vkGetSemaphoreFdKHR
+vkGetShaderBinaryDataEXT ljll:i nb_vkGetShaderBinaryDataEXT
+vkGetShaderInfoAMD ljiill:i nb_vkGetShaderInfoAMD
+vkGetShaderInstrumentationValuesARM ljlli:i nb_vkGetShaderInstrumentationValuesARM
+vkGetShaderModuleCreateInfoIdentifierEXT lll:v nb_vkGetShaderModuleCreateInfoIdentifierEXT
+vkGetShaderModuleIdentifierEXT ljl:v nb_vkGetShaderModuleIdentifierEXT
+vkGetSleepStatusLegacyNV ll:v nb_vkGetSleepStatusLegacyNV
+vkGetSwapchainCounterEXT ljil:i nb_vkGetSwapchainCounterEXT
+vkGetSwapchainImagesKHR ljll:i nb_vkGetSwapchainImagesKHR
+vkGetSwapchainStatusKHR lj:i nb_vkGetSwapchainStatusKHR
+vkGetSwapchainTimeDomainPropertiesEXT ljll:i nb_vkGetSwapchainTimeDomainPropertiesEXT
+vkGetSwapchainTimingPropertiesEXT ljll:i nb_vkGetSwapchainTimingPropertiesEXT
+vkGetTensorMemoryRequirementsARM lll:v nb_vkGetTensorMemoryRequirementsARM
+vkGetTensorOpaqueCaptureDataARM lill:i nb_vkGetTensorOpaqueCaptureDataARM
+vkGetTensorOpaqueCaptureDescriptorDataARM lll:i nb_vkGetTensorOpaqueCaptureDescriptorDataARM
+vkGetTensorViewOpaqueCaptureDescriptorDataARM lll:i nb_vkGetTensorViewOpaqueCaptureDescriptorDataARM
+vkGetValidationCacheDataEXT ljll:i nb_vkGetValidationCacheDataEXT
+vkGetVideoSessionMemoryRequirementsKHR ljll:i nb_vkGetVideoSessionMemoryRequirementsKHR
+vkImportFenceFdKHR ll:i nb_vkImportFenceFdKHR
+vkImportSemaphoreFdKHR ll:i nb_vkImportSemaphoreFdKHR
+vkInitializePerformanceApiINTEL ll:i nb_vkInitializePerformanceApiINTEL
+vkInvalidateMappedMemoryRanges lil:i nb_vkInvalidateMappedMemoryRanges
+vkLatencySleepLegacyNV ljj:v nb_vkLatencySleepLegacyNV
+vkLatencySleepNV ljl:i nb_vkLatencySleepNV
+vkMapMemory ljjjil:i nb_vkMapMemory
+vkMapMemory2 lll:i nb_vkMapMemory2
+vkMapMemory2KHR lll:i nb_vkMapMemory2KHR
+vkMergePipelineCaches ljil:i nb_vkMergePipelineCaches
+vkMergeValidationCachesEXT ljil:i nb_vkMergeValidationCachesEXT
+vkQueueBeginDebugUtilsLabelEXT ll:v nb_vkQueueBeginDebugUtilsLabelEXT
+vkQueueBindSparse lilj:i nb_vkQueueBindSparse
+vkQueueEndDebugUtilsLabelEXT l:v nb_vkQueueEndDebugUtilsLabelEXT
+vkQueueInsertDebugUtilsLabelEXT ll:v nb_vkQueueInsertDebugUtilsLabelEXT
+vkQueueNotifyOutOfBandLegacyNV li:v nb_vkQueueNotifyOutOfBandLegacyNV
+vkQueueNotifyOutOfBandNV ll:v nb_vkQueueNotifyOutOfBandNV
+vkQueuePresentKHR ll:i nb_vkQueuePresentKHR
+vkQueueSetPerfHintQCOM ll:i nb_vkQueueSetPerfHintQCOM
+vkQueueSetPerformanceConfigurationINTEL lj:i nb_vkQueueSetPerformanceConfigurationINTEL
+vkQueueSubmit lilj:i nb_vkQueueSubmit
+vkQueueSubmit2 lilj:i nb_vkQueueSubmit2
+vkQueueSubmit2KHR lilj:i nb_vkQueueSubmit2KHR
+vkQueueWaitIdle l:i nb_vkQueueWaitIdle
+vkRegisterCustomBorderColorEXT llil:i nb_vkRegisterCustomBorderColorEXT
+vkRegisterDeviceEventEXT llll:i nb_vkRegisterDeviceEventEXT
+vkRegisterDisplayEventEXT ljlll:i nb_vkRegisterDisplayEventEXT
+vkReleaseCapturedPipelineDataKHR lll:i nb_vkReleaseCapturedPipelineDataKHR
+vkReleaseDisplayEXT lj:i nb_vkReleaseDisplayEXT
+vkReleasePerformanceConfigurationINTEL lj:i nb_vkReleasePerformanceConfigurationINTEL
+vkReleaseProfilingLockKHR l:v nb_vkReleaseProfilingLockKHR
+vkReleaseSwapchainImagesEXT ll:i nb_vkReleaseSwapchainImagesEXT
+vkReleaseSwapchainImagesKHR ll:i nb_vkReleaseSwapchainImagesKHR
+vkResetCommandBuffer li:i nb_vkResetCommandBuffer
+vkResetCommandPool lji:i nb_vkResetCommandPool
+vkResetDescriptorPool lji:i nb_vkResetDescriptorPool
+vkResetEvent lj:i nb_vkResetEvent
+vkResetFences lil:i nb_vkResetFences
+vkResetGpaSessionAMD lj:i nb_vkResetGpaSessionAMD
+vkResetQueryPool ljii:v nb_vkResetQueryPool
+vkResetQueryPoolEXT ljii:v nb_vkResetQueryPoolEXT
+vkSetDebugUtilsObjectNameEXT ll:i nb_vkSetDebugUtilsObjectNameEXT
+vkSetDebugUtilsObjectTagEXT ll:i nb_vkSetDebugUtilsObjectTagEXT
+vkSetDeviceMemoryPriorityEXT ljf:v nb_vkSetDeviceMemoryPriorityEXT
+vkSetEvent lj:i nb_vkSetEvent
+vkSetGpaDeviceClockModeAMD ll:i nb_vkSetGpaDeviceClockModeAMD
+vkSetHdrMetadataEXT lill:v nb_vkSetHdrMetadataEXT
+vkSetLatencyMarkerLegacyNV lji:v nb_vkSetLatencyMarkerLegacyNV
+vkSetLatencyMarkerNV ljl:v nb_vkSetLatencyMarkerNV
+vkSetLatencySleepModeLegacyNV liii:v nb_vkSetLatencySleepModeLegacyNV
+vkSetLatencySleepModeNV ljl:i nb_vkSetLatencySleepModeNV
+vkSetLocalDimmingAMD lji:v nb_vkSetLocalDimmingAMD
+vkSetPrivateData lijjj:i nb_vkSetPrivateData
+vkSetPrivateDataEXT lijjj:i nb_vkSetPrivateDataEXT
+vkSetSwapchainPresentTimingQueueSizeEXT lji:i nb_vkSetSwapchainPresentTimingQueueSizeEXT
+vkShutdownLatencyDeviceLegacyNV l:v nb_vkShutdownLatencyDeviceLegacyNV
+vkSignalSemaphore ll:i nb_vkSignalSemaphore
+vkSignalSemaphoreKHR ll:i nb_vkSignalSemaphoreKHR
+vkSubmitDebugUtilsMessageEXT liil:v nb_vkSubmitDebugUtilsMessageEXT
+vkTransitionImageLayout lil:i nb_vkTransitionImageLayout
+vkTransitionImageLayoutEXT lil:i nb_vkTransitionImageLayoutEXT
+vkTrimCommandPool lji:v nb_vkTrimCommandPool
+vkTrimCommandPoolKHR lji:v nb_vkTrimCommandPoolKHR
+vkUninitializePerformanceApiINTEL l:v nb_vkUninitializePerformanceApiINTEL
+vkUnmapMemory lj:v nb_vkUnmapMemory
+vkUnmapMemory2 ll:i nb_vkUnmapMemory2
+vkUnmapMemory2KHR ll:i nb_vkUnmapMemory2KHR
+vkUnregisterCustomBorderColorEXT li:v nb_vkUnregisterCustomBorderColorEXT
+vkUpdateDescriptorSetWithTemplate ljjl:v nb_vkUpdateDescriptorSetWithTemplate
+vkUpdateDescriptorSetWithTemplateKHR ljjl:v nb_vkUpdateDescriptorSetWithTemplateKHR
+vkUpdateDescriptorSets lilil:v nb_vkUpdateDescriptorSets
+vkUpdateIndirectExecutionSetPipelineEXT ljil:v nb_vkUpdateIndirectExecutionSetPipelineEXT
+vkUpdateIndirectExecutionSetShaderEXT ljil:v nb_vkUpdateIndirectExecutionSetShaderEXT
+vkUpdateVideoSessionParametersKHR ljl:i nb_vkUpdateVideoSessionParametersKHR
+vkWaitForFences lilij:i nb_vkWaitForFences
+vkWaitForPresent2KHR ljl:i nb_vkWaitForPresent2KHR
+vkWaitForPresentKHR ljjj:i nb_vkWaitForPresentKHR
+vkWaitSemaphores llj:i nb_vkWaitSemaphores
+vkWaitSemaphoresKHR llj:i nb_vkWaitSemaphoresKHR
+vkWriteAccelerationStructuresPropertiesKHR lililll:i nb_vkWriteAccelerationStructuresPropertiesKHR
+vkWriteMicromapsPropertiesEXT lililll:i nb_vkWriteMicromapsPropertiesEXT
+vkWriteResourceDescriptorsEXT lill:i nb_vkWriteResourceDescriptorsEXT
+vkWriteSamplerDescriptorsEXT lill:i nb_vkWriteSamplerDescriptorsEXT

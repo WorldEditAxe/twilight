@@ -1,0 +1,38 @@
+; The size of the fragment in pixels and the invocations it may have (VK_EXT_fragment_density_map), written to the color
+               OpCapability Shader
+               OpCapability FragmentDensityEXT
+               OpExtension "SPV_EXT_fragment_invocation_density"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %size %count %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %size BuiltIn FragSizeEXT
+               OpDecorate %size Flat
+               OpDecorate %count BuiltIn FragInvocationCountEXT
+               OpDecorate %count Flat
+               OpDecorate %color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+      %float = OpTypeFloat 32
+       %ivec2 = OpTypeVector %int 2
+      %vec4 = OpTypeVector %float 4
+ %ptr_in_i2 = OpTypePointer Input %ivec2
+  %ptr_in_i = OpTypePointer Input %int
+ %ptr_out_v4 = OpTypePointer Output %vec4
+       %size = OpVariable %ptr_in_i2 Input
+      %count = OpVariable %ptr_in_i Input
+      %color = OpVariable %ptr_out_v4 Output
+    %float_1 = OpConstant %float 1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %sz = OpLoad %ivec2 %size
+          %n = OpLoad %int %count
+          %x = OpCompositeExtract %int %sz 0
+          %y = OpCompositeExtract %int %sz 1
+         %fx = OpConvertSToF %float %x
+         %fy = OpConvertSToF %float %y
+         %fn2 = OpConvertSToF %float %n
+          %c = OpCompositeConstruct %vec4 %fx %fy %fn2 %float_1
+               OpStore %color %c
+               OpReturn
+               OpFunctionEnd

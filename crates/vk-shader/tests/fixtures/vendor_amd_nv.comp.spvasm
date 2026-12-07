@@ -1,0 +1,111 @@
+; Vendor shader extensions: SPV_AMD_shader_trinary_minmax (the smallest, largest and middle of three values, as floats, unsigned
+; and signed) and SPV_NV_shader_sm_builtins (the device is one multiprocessor with one warp, so the identifiers are 0 and the
+; counts 1).
+               OpCapability Shader
+               OpCapability ShaderSMBuiltinsNV
+               OpExtension "SPV_NV_shader_sm_builtins"
+               OpExtension "SPV_AMD_shader_trinary_minmax"
+          %ext = OpExtInstImport "SPV_AMD_shader_trinary_minmax"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gid %smid %smcount %warpid %warps
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %gid BuiltIn GlobalInvocationId
+               OpDecorate %smid BuiltIn SMIDNV
+               OpDecorate %smcount BuiltIn SMCountNV
+               OpDecorate %warpid BuiltIn WarpIDNV
+               OpDecorate %warps BuiltIn WarpsPerSMNV
+               OpDecorate %O Block
+               OpMemberDecorate %O 0 Offset 0
+               OpMemberDecorate %O 1 Offset 4
+               OpMemberDecorate %O 2 Offset 8
+               OpMemberDecorate %O 3 Offset 12
+               OpMemberDecorate %O 4 Offset 16
+               OpMemberDecorate %O 5 Offset 20
+               OpMemberDecorate %O 6 Offset 24
+               OpMemberDecorate %O 7 Offset 28
+               OpMemberDecorate %O 8 Offset 32
+               OpMemberDecorate %O 9 Offset 36
+               OpMemberDecorate %O 10 Offset 40
+               OpMemberDecorate %O 11 Offset 44
+               OpDecorate %o Binding 0
+               OpDecorate %o DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %float = OpTypeFloat 32
+       %fn = OpTypeFunction %void
+      %uv3 = OpTypeVector %uint 3
+%_ptr_in_uv3 = OpTypePointer Input %uv3
+%_ptr_in_uint = OpTypePointer Input %uint
+%_ptr_ssbo_uint = OpTypePointer StorageBuffer %uint
+%_ptr_ssbo_int = OpTypePointer StorageBuffer %int
+%_ptr_ssbo_float = OpTypePointer StorageBuffer %float
+          %O = OpTypeStruct %uint %uint %uint %uint %float %float %float %uint %uint %uint %int %int
+%_ptr_ssbo_O = OpTypePointer StorageBuffer %O
+          %o = OpVariable %_ptr_ssbo_O StorageBuffer
+        %gid = OpVariable %_ptr_in_uv3 Input
+       %smid = OpVariable %_ptr_in_uint Input
+    %smcount = OpVariable %_ptr_in_uint Input
+     %warpid = OpVariable %_ptr_in_uint Input
+      %warps = OpVariable %_ptr_in_uint Input
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_3 = OpConstant %uint 3
+     %uint_4 = OpConstant %uint 4
+     %uint_5 = OpConstant %uint 5
+     %uint_6 = OpConstant %uint 6
+     %uint_7 = OpConstant %uint 7
+     %uint_8 = OpConstant %uint 8
+     %uint_9 = OpConstant %uint 9
+    %uint_10 = OpConstant %uint 10
+    %uint_11 = OpConstant %uint 11
+       %f_1 = OpConstant %float 1.5
+       %f_2 = OpConstant %float -2.0
+       %f_3 = OpConstant %float 0.25
+      %u_7 = OpConstant %uint 7
+      %u_9 = OpConstant %uint 9
+      %u_4 = OpConstant %uint 4
+      %i_m3 = OpConstant %int -3
+      %i_5 = OpConstant %int 5
+      %i_0 = OpConstant %int 0
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %a0 = OpLoad %uint %smid
+         %p0 = OpAccessChain %_ptr_ssbo_uint %o %uint_0
+               OpStore %p0 %a0
+         %a1 = OpLoad %uint %smcount
+         %p1 = OpAccessChain %_ptr_ssbo_uint %o %uint_1
+               OpStore %p1 %a1
+         %a2 = OpLoad %uint %warpid
+         %p2 = OpAccessChain %_ptr_ssbo_uint %o %uint_2
+               OpStore %p2 %a2
+         %a3 = OpLoad %uint %warps
+         %p3 = OpAccessChain %_ptr_ssbo_uint %o %uint_3
+               OpStore %p3 %a3
+         %r4 = OpExtInst %float %ext FMin3AMD %f_1 %f_2 %f_3
+         %p4 = OpAccessChain %_ptr_ssbo_float %o %uint_4
+               OpStore %p4 %r4
+         %r5 = OpExtInst %float %ext FMax3AMD %f_1 %f_2 %f_3
+         %p5 = OpAccessChain %_ptr_ssbo_float %o %uint_5
+               OpStore %p5 %r5
+         %r6 = OpExtInst %float %ext FMid3AMD %f_1 %f_2 %f_3
+         %p6 = OpAccessChain %_ptr_ssbo_float %o %uint_6
+               OpStore %p6 %r6
+         %r7 = OpExtInst %uint %ext UMin3AMD %u_7 %u_9 %u_4
+         %p7 = OpAccessChain %_ptr_ssbo_uint %o %uint_7
+               OpStore %p7 %r7
+         %r8 = OpExtInst %uint %ext UMax3AMD %u_7 %u_9 %u_4
+         %p8 = OpAccessChain %_ptr_ssbo_uint %o %uint_8
+               OpStore %p8 %r8
+         %r9 = OpExtInst %uint %ext UMid3AMD %u_7 %u_9 %u_4
+         %p9 = OpAccessChain %_ptr_ssbo_uint %o %uint_9
+               OpStore %p9 %r9
+        %r10 = OpExtInst %int %ext SMin3AMD %i_m3 %i_5 %i_0
+        %p10 = OpAccessChain %_ptr_ssbo_int %o %uint_10
+               OpStore %p10 %r10
+        %r11 = OpExtInst %int %ext SMid3AMD %i_m3 %i_5 %i_0
+        %p11 = OpAccessChain %_ptr_ssbo_int %o %uint_11
+               OpStore %p11 %r11
+               OpReturn
+               OpFunctionEnd

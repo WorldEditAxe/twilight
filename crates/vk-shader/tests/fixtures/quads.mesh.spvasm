@@ -1,0 +1,93 @@
+; A mesh shader whose 4 by 4 invocations form a quads derivative group: each stores the derivatives of 10 * x + 20 * y (as the
+; CTS's compute_shader_derivatives tests do) in a buffer.
+               OpCapability Shader
+               OpCapability DerivativeControl
+               OpCapability MeshShadingEXT
+               OpCapability ComputeDerivativeGroupQuadsKHR
+               OpExtension "SPV_EXT_mesh_shader"
+               OpExtension "SPV_KHR_compute_shader_derivatives"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint MeshEXT %main "main" %lid %lix %buf %verts %indices
+               OpExecutionMode %main LocalSize 4 4 1
+               OpExecutionMode %main DerivativeGroupQuadsKHR
+               OpExecutionMode %main OutputVertices 3
+               OpExecutionMode %main OutputPrimitivesEXT 1
+               OpExecutionMode %main OutputTrianglesEXT
+               OpDecorate %lid BuiltIn LocalInvocationId
+               OpDecorate %lix BuiltIn LocalInvocationIndex
+               OpDecorate %floats ArrayStride 4
+               OpMemberDecorate %Buf 0 Offset 0
+               OpDecorate %Buf Block
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+               OpMemberDecorate %PerVertex 0 BuiltIn Position
+               OpMemberDecorate %PerVertex 1 BuiltIn PointSize
+               OpMemberDecorate %PerVertex 2 BuiltIn ClipDistance
+               OpMemberDecorate %PerVertex 3 BuiltIn CullDistance
+               OpDecorate %PerVertex Block
+               OpDecorate %indices BuiltIn PrimitiveTriangleIndicesEXT
+       %void = OpTypeVoid
+       %func = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+      %float = OpTypeFloat 32
+      %v3uint = OpTypeVector %uint 3
+      %v4float = OpTypeVector %float 4
+         %c0 = OpConstant %uint 0
+         %c1 = OpConstant %uint 1
+         %c2 = OpConstant %uint 2
+         %c3 = OpConstant %uint 3
+       %f0 = OpConstant %float 0
+      %f05 = OpConstant %float 0.5
+     %fn05 = OpConstant %float -0.5
+      %f10 = OpConstant %float 10
+      %f20 = OpConstant %float 20
+         %p0 = OpConstantComposite %v4float %fn05 %fn05 %f0 %f0
+         %p1 = OpConstantComposite %v4float %f05 %fn05 %f0 %f0
+         %p2 = OpConstantComposite %v4float %f0 %f05 %f0 %f0
+        %tri = OpConstantComposite %v3uint %c0 %c1 %c2
+     %floats = OpTypeRuntimeArray %float
+        %Buf = OpTypeStruct %floats
+    %buf_ptr = OpTypePointer StorageBuffer %Buf
+        %buf = OpVariable %buf_ptr StorageBuffer
+ %float_sb = OpTypePointer StorageBuffer %float
+  %v3_in = OpTypePointer Input %v3uint
+        %lid = OpVariable %v3_in Input
+   %uint_in = OpTypePointer Input %uint
+        %lix = OpVariable %uint_in Input
+    %float1 = OpTypeArray %float %c1
+  %v3uint1 = OpTypeArray %v3uint %c1
+  %PerVertex = OpTypeStruct %v4float %float %float1 %float1
+ %verts_ty = OpTypeArray %PerVertex %c3
+ %verts_ptr = OpTypePointer Output %verts_ty
+      %verts = OpVariable %verts_ptr Output
+%indices_ty = OpTypePointer Output %v3uint1
+    %indices = OpVariable %indices_ty Output
+   %v4_out = OpTypePointer Output %v4float
+   %v3_out = OpTypePointer Output %v3uint
+       %main = OpFunction %void None %func
+      %entry = OpLabel
+               OpSetMeshOutputsEXT %c3 %c1
+        %idv = OpLoad %v3uint %lid
+         %lx = OpCompositeExtract %uint %idv 0
+         %ly = OpCompositeExtract %uint %idv 1
+         %fx = OpConvertUToF %float %lx
+         %fy = OpConvertUToF %float %ly
+         %ax = OpFMul %float %fx %f10
+         %ay = OpFMul %float %fy %f20
+          %v = OpFAdd %float %ax %ay
+         %dx = OpDPdxCoarse %float %v
+         %dy = OpDPdyCoarse %float %v
+          %d = OpFAdd %float %dx %dy
+          %i = OpLoad %uint %lix
+         %at = OpAccessChain %float_sb %buf %c0 %i
+               OpStore %at %d
+       %pos0 = OpAccessChain %v4_out %verts %c0 %c0
+               OpStore %pos0 %p0
+       %pos1 = OpAccessChain %v4_out %verts %c1 %c0
+               OpStore %pos1 %p1
+       %pos2 = OpAccessChain %v4_out %verts %c2 %c0
+               OpStore %pos2 %p2
+       %idx0 = OpAccessChain %v3_out %indices %c0
+               OpStore %idx0 %tri
+               OpReturn
+               OpFunctionEnd

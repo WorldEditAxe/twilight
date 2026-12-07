@@ -1,0 +1,57 @@
+; 0 A.D. user.cfg of the benchmark harness (prepare.sh fills in the @...@ values). Everything not named here is the game's default.
+; window and presentation
+xres = @W@
+yres = @H@
+windowed = true
+borderless.fullscreen = false
+borderless.window = false
+vsync = false
+rendererbackend = "@BACKEND@"
+renderer.backend.vulkan.disabledescriptorindexing = @NODI@
+; no frame cap ([adaptivefps] sleeps to hold 60 fps in a running game and in the menus)
+adaptivefps.session = 1000
+adaptivefps.menu = 1000
+pauseonfocusloss = false
+; the camera stays where the game puts it: no edge scrolling (the pointer of a headless SDL window sits in a corner), no key scrolling
+view.scroll.speed = 0.0
+view.scroll.mouse.detectdistance = 0
+; quality: the "very high" settings of the options screen, so that the GPU is the limit
+shadows = true
+shadowquality = 2
+shadowpcf = true
+shadowscascadecount = 1
+shadowscutoffdistance = 600.0
+watereffects = true
+waterfancyeffects = true
+waterrealdepth = true
+waterrefraction = true
+waterreflection = true
+particles = true
+fog = true
+silhouettes = true
+showsky = true
+postproc = true
+antialiasing = "@AA@"
+sharpening = "disabled"
+renderer.scale = @SCALE@
+textures.quality = 2
+textures.maxanisotropy = 16
+gpuskinning = true
+smoothlos = true
+max_actor_quality = 200
+variant_diversity = "full"
+; first-run dialogs, audio, network, updates
+gui.splashscreen.enable = false
+gui.splashscreen.version = 99
+sound.mastergain = 0.0
+sound.musicgain = 0.0
+sound.ambientgain = 0.0
+sound.actiongain = 0.0
+sound.uigain = 0.0
+network.autostart = false
+overlay.fps = false
+; the camera: zoomed out so that a large part of the base and its surroundings is in view
+view.zoom.max = 400.0
+view.zoom.default = @ZOOM@
+view.rotate.x.default = 40.0
+view.rotate.y.default = 0.0

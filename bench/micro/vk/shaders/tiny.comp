@@ -1,0 +1,5 @@
+#version 450
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) buffer Out { uint data[]; };
+layout(push_constant) uniform P { uint base; uint value; } p;
+void main() { data[p.base + gl_LocalInvocationID.x] = p.value + gl_LocalInvocationID.x; }

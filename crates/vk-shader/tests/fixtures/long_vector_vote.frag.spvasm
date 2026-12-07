@@ -1,0 +1,68 @@
+; SPV_EXT_long_vector: a vote on whole vectors of 8 components (OpGroupNonUniformAllEqual of a constant, of a value loaded from a uniform
+; block, of a construct and of a function-local value), as the CTS `subgroups.vote.*.subgroupallequal_vec8_*` shaders make it. The vote is
+; one of each component put together with AND; every stage that has the vote has it.
+               OpCapability Shader
+               OpCapability GroupNonUniform
+               OpCapability GroupNonUniformVote
+               OpCapability LongVectorEXT
+               OpExtension "SPV_EXT_long_vector"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %lane %out
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %lane BuiltIn SubgroupLocalInvocationId
+               OpDecorate %lane Flat
+               OpDecorate %arr ArrayStride 32
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpDecorate %bvar DescriptorSet 0
+               OpDecorate %bvar Binding 0
+               OpDecorate %out Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+       %bool = OpTypeBool
+     %uint_0 = OpConstant %uint 0
+     %uint_3 = OpConstant %uint 3
+    %uint_16 = OpConstant %uint 16
+    %uint_32 = OpConstant %uint 32
+    %uint_64 = OpConstant %uint 64
+   %uint_128 = OpConstant %uint 128
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+      %v8int = OpTypeVector %int 8
+       %arr = OpTypeArray %v8int %uint_128
+          %B = OpTypeStruct %arr
+%_ptr_Uniform_B = OpTypePointer Uniform %B
+       %bvar = OpVariable %_ptr_Uniform_B Uniform
+%_ptr_Uniform_v8int = OpTypePointer Uniform %v8int
+%_ptr_Input_uint = OpTypePointer Input %uint
+       %lane = OpVariable %_ptr_Input_uint Input
+%_ptr_Output_uint = OpTypePointer Output %uint
+        %out = OpVariable %_ptr_Output_uint Output
+%_ptr_Function_v8int = OpTypePointer Function %v8int
+      %ones = OpConstantComposite %v8int %int_1 %int_1 %int_1 %int_1 %int_1 %int_1 %int_1 %int_1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+      %local = OpVariable %_ptr_Function_v8int Function
+          %i = OpLoad %uint %lane
+        %ptr = OpAccessChain %_ptr_Uniform_v8int %bvar %int_0 %i
+        %val = OpLoad %v8int %ptr
+         %ib = OpBitcast %int %i
+         %cc = OpCompositeConstruct %v8int %ib %ib %ib %ib %ib %ib %ib %ib
+               OpStore %local %val
+        %lv = OpLoad %v8int %local
+       %e1 = OpGroupNonUniformAllEqual %bool %uint_3 %ones
+       %e2 = OpGroupNonUniformAllEqual %bool %uint_3 %cc
+       %e3 = OpGroupNonUniformAllEqual %bool %uint_3 %val
+       %e4 = OpGroupNonUniformAllEqual %bool %uint_3 %lv
+       %s1 = OpSelect %uint %e1 %uint_16 %uint_0
+       %s2 = OpSelect %uint %e2 %uint_32 %uint_0
+       %s3 = OpSelect %uint %e3 %uint_64 %uint_0
+       %s4 = OpSelect %uint %e4 %uint_3 %uint_0
+       %o1 = OpBitwiseOr %uint %s1 %s2
+       %o2 = OpBitwiseOr %uint %s3 %s4
+       %o3 = OpBitwiseOr %uint %o1 %o2
+               OpStore %out %o3
+               OpReturn
+               OpFunctionEnd

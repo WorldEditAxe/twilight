@@ -1,0 +1,106 @@
+; AMD shader extensions: SPV_AMD_gcn_shader (cube face index and coordinates, time), SPV_AMD_shader_ballot (swizzle, masked
+; swizzle, write invocation, mbcnt and the group operations of the invocations that run).
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability Groups
+               OpExtension "SPV_AMD_gcn_shader"
+               OpExtension "SPV_AMD_shader_ballot"
+        %gcn = OpExtInstImport "SPV_AMD_gcn_shader"
+       %ball = OpExtInstImport "SPV_AMD_shader_ballot"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 8 1 1
+               OpDecorate %I Block
+               OpMemberDecorate %I 0 Offset 0
+               OpMemberDecorate %I 1 Offset 12
+               OpDecorate %i Binding 0
+               OpDecorate %i DescriptorSet 0
+               OpDecorate %O Block
+               OpMemberDecorate %O 0 Offset 0
+               OpMemberDecorate %O 1 Offset 8
+               OpMemberDecorate %O 2 Offset 16
+               OpMemberDecorate %O 3 Offset 20
+               OpMemberDecorate %O 4 Offset 24
+               OpMemberDecorate %O 5 Offset 28
+               OpMemberDecorate %O 6 Offset 32
+               OpMemberDecorate %O 7 Offset 36
+               OpMemberDecorate %O 8 Offset 40
+               OpMemberDecorate %O 9 Offset 44
+               OpDecorate %o Binding 1
+               OpDecorate %o DescriptorSet 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %ulong = OpTypeInt 64 0
+      %float = OpTypeFloat 32
+      %v2float = OpTypeVector %float 2
+      %v3float = OpTypeVector %float 3
+      %v3uint = OpTypeVector %uint 3
+      %v4uint = OpTypeVector %uint 4
+          %I = OpTypeStruct %v3float %float
+          %O = OpTypeStruct %float %v2float %uint %float %float %float %uint %float %uint %int
+%_ptr_ssbo_I = OpTypePointer StorageBuffer %I
+%_ptr_ssbo_O = OpTypePointer StorageBuffer %O
+%_ptr_ssbo_v3 = OpTypePointer StorageBuffer %v3float
+%_ptr_ssbo_f = OpTypePointer StorageBuffer %float
+%_ptr_ssbo_v2 = OpTypePointer StorageBuffer %v2float
+%_ptr_ssbo_u = OpTypePointer StorageBuffer %uint
+%_ptr_ssbo_i = OpTypePointer StorageBuffer %int
+          %i = OpVariable %_ptr_ssbo_I StorageBuffer
+          %o = OpVariable %_ptr_ssbo_O StorageBuffer
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_3 = OpConstant %uint 3
+     %uint_4 = OpConstant %uint 4
+     %uint_5 = OpConstant %uint 5
+     %uint_6 = OpConstant %uint 6
+     %uint_7 = OpConstant %uint 7
+     %uint_8 = OpConstant %uint 8
+     %uint_9 = OpConstant %uint 9
+    %uint_31 = OpConstant %uint 31
+      %mask64 = OpConstant %ulong 12884901893
+     %offset = OpConstantComposite %v4uint %uint_1 %uint_0 %uint_3 %uint_2
+      %mmask = OpConstantComposite %v3uint %uint_31 %uint_0 %uint_1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pp = OpAccessChain %_ptr_ssbo_v3 %i %uint_0
+          %p = OpLoad %v3float %pp
+         %pd = OpAccessChain %_ptr_ssbo_f %i %uint_1
+          %d = OpLoad %float %pd
+         %f0 = OpExtInst %float %gcn CubeFaceIndexAMD %p
+        %po0 = OpAccessChain %_ptr_ssbo_f %o %uint_0
+               OpStore %po0 %f0
+         %c1 = OpExtInst %v2float %gcn CubeFaceCoordAMD %p
+        %po1 = OpAccessChain %_ptr_ssbo_v2 %o %uint_1
+               OpStore %po1 %c1
+         %t2 = OpExtInst %ulong %gcn TimeAMD
+         %t2u = OpUConvert %uint %t2
+        %po2 = OpAccessChain %_ptr_ssbo_u %o %uint_2
+               OpStore %po2 %t2u
+         %s3 = OpExtInst %float %ball SwizzleInvocationsAMD %d %offset
+        %po3 = OpAccessChain %_ptr_ssbo_f %o %uint_3
+               OpStore %po3 %s3
+         %s4 = OpExtInst %float %ball SwizzleInvocationsMaskedAMD %d %mmask
+        %po4 = OpAccessChain %_ptr_ssbo_f %o %uint_4
+               OpStore %po4 %s4
+         %w5 = OpExtInst %float %ball WriteInvocationAMD %d %f0 %uint_2
+        %po5 = OpAccessChain %_ptr_ssbo_f %o %uint_5
+               OpStore %po5 %w5
+         %m6 = OpExtInst %uint %ball MbcntAMD %mask64
+        %po6 = OpAccessChain %_ptr_ssbo_u %o %uint_6
+               OpStore %po6 %m6
+         %g7 = OpGroupFAddNonUniformAMD %float %uint_3 Reduce %d
+        %po7 = OpAccessChain %_ptr_ssbo_f %o %uint_7
+               OpStore %po7 %g7
+         %du = OpConvertFToU %uint %d
+         %g8 = OpGroupUMinNonUniformAMD %uint %uint_3 InclusiveScan %du
+        %po8 = OpAccessChain %_ptr_ssbo_u %o %uint_8
+               OpStore %po8 %g8
+         %di = OpConvertFToS %int %d
+         %g9 = OpGroupSMaxNonUniformAMD %int %uint_3 ExclusiveScan %di
+        %po9 = OpAccessChain %_ptr_ssbo_i %o %uint_9
+               OpStore %po9 %g9
+               OpReturn
+               OpFunctionEnd

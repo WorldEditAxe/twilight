@@ -1,0 +1,83 @@
+; 16-bit float atomics (SPV_EXT_shader_atomic_float16_add and _min_max): add, minimum, maximum, exchange, load and store on
+; the halves of a storage buffer (which share words), and an add, a maximum and a load on a shared half.
+               OpCapability Shader
+               OpCapability Float16
+               OpCapability StorageBuffer16BitAccess
+               OpCapability AtomicFloat16AddEXT
+               OpCapability AtomicFloat16MinMaxEXT
+               OpExtension "SPV_KHR_16bit_storage"
+               OpExtension "SPV_EXT_shader_atomic_float16_add"
+               OpExtension "SPV_EXT_shader_atomic_float_min_max"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %lidx
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %lidx BuiltIn LocalInvocationIndex
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 2
+               OpMemberDecorate %B 2 Offset 4
+               OpMemberDecorate %B 3 Offset 6
+               OpDecorate %b Binding 0
+               OpDecorate %b DescriptorSet 0
+               OpDecorate %O Block
+               OpMemberDecorate %O 0 Offset 0
+               OpMemberDecorate %O 1 Offset 2
+               OpMemberDecorate %O 2 Offset 4
+               OpMemberDecorate %O 3 Offset 6
+               OpDecorate %o Binding 1
+               OpDecorate %o DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+       %half = OpTypeFloat 16
+      %float = OpTypeFloat 32
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+   %uint_264 = OpConstant %uint 264
+          %B = OpTypeStruct %half %half %half %half
+          %O = OpTypeStruct %half %half %half %half
+     %ptr_b = OpTypePointer StorageBuffer %B
+     %ptr_o = OpTypePointer StorageBuffer %O
+  %ptr_b_h = OpTypePointer StorageBuffer %half
+  %ptr_wg_h = OpTypePointer Workgroup %half
+  %ptr_in_u = OpTypePointer Input %uint
+          %b = OpVariable %ptr_b StorageBuffer
+          %o = OpVariable %ptr_o StorageBuffer
+         %sh = OpVariable %ptr_wg_h Workgroup
+       %lidx = OpVariable %ptr_in_u Input
+  %void_func = OpTypeFunction %void
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+        %lid = OpLoad %uint %lidx
+         %lf = OpConvertUToF %float %lid
+          %v = OpFConvert %half %lf
+         %p0 = OpAccessChain %ptr_b_h %b %int_0
+         %r0 = OpAtomicFAddEXT %half %p0 %uint_1 %uint_0 %v
+         %p1 = OpAccessChain %ptr_b_h %b %int_1
+         %r1 = OpAtomicFMinEXT %half %p1 %uint_1 %uint_0 %v
+         %p2 = OpAccessChain %ptr_b_h %b %int_2
+         %r2 = OpAtomicFMaxEXT %half %p2 %uint_1 %uint_0 %v
+         %r3 = OpAtomicExchange %half %p0 %uint_1 %uint_0 %v
+         %r4 = OpAtomicLoad %half %p1 %uint_1 %uint_0
+               OpAtomicStore %p2 %uint_1 %uint_0 %r4
+         %p3 = OpAccessChain %ptr_b_h %b %int_3
+         %s0 = OpAtomicFAddEXT %half %sh %uint_2 %uint_0 %r0
+         %s1 = OpAtomicFMaxEXT %half %sh %uint_2 %uint_0 %r2
+               OpControlBarrier %uint_2 %uint_2 %uint_264
+         %s2 = OpAtomicLoad %half %sh %uint_2 %uint_0
+               OpAtomicStore %p3 %uint_1 %uint_0 %s2
+         %q0 = OpAccessChain %ptr_b_h %o %int_0
+               OpStore %q0 %r0
+         %q1 = OpAccessChain %ptr_b_h %o %int_1
+               OpStore %q1 %r1
+         %q2 = OpAccessChain %ptr_b_h %o %int_2
+               OpStore %q2 %r2
+         %q3 = OpAccessChain %ptr_b_h %o %int_3
+               OpStore %q3 %r3
+               OpReturn
+               OpFunctionEnd

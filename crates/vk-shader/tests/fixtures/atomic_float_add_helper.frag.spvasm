@@ -1,0 +1,30 @@
+; A fragment shader that adds to a storage buffer float atomically: the compare-exchange loop that emulates it is left at once by a
+; helper invocation (which does not perform the exchange, and would wait for it for ever).
+               OpCapability Shader
+               OpCapability AtomicFloat32AddEXT
+               OpExtension "SPV_EXT_shader_atomic_float_add"
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %buf
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %_struct_buf Block
+               OpMemberDecorate %_struct_buf 0 Offset 0
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+          %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+       %uint = OpTypeInt 32 0
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+    %float_1 = OpConstant %float 1
+%_struct_buf = OpTypeStruct %float
+%_ptr_SB_struct = OpTypePointer StorageBuffer %_struct_buf
+        %buf = OpVariable %_ptr_SB_struct StorageBuffer
+%_ptr_SB_float = OpTypePointer StorageBuffer %float
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %p = OpAccessChain %_ptr_SB_float %buf %uint_0
+          %r = OpAtomicFAddEXT %float %p %uint_1 %uint_0 %float_1
+               OpReturn
+               OpFunctionEnd

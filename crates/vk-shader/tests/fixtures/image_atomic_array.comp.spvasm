@@ -1,0 +1,49 @@
+               OpCapability Shader
+               OpCapability ShaderNonUniform
+               OpCapability StorageImageArrayNonUniformIndexing
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %4 "main" %11 %19
+               OpExecutionMode %4 LocalSize 1 1 1
+               OpDecorate %11 BuiltIn GlobalInvocationId
+               OpDecorate %19 Binding 0
+               OpDecorate %19 DescriptorSet 0
+               OpDecorate %21 NonUniform
+               OpDecorate %23 NonUniform
+               OpDecorate %30 NonUniform
+          %2 = OpTypeVoid
+          %3 = OpTypeFunction %2
+          %6 = OpTypeInt 32 0
+          %7 = OpTypePointer Function %6
+          %9 = OpTypeVector %6 3
+         %10 = OpTypePointer Input %9
+         %11 = OpVariable %10 Input
+         %12 = OpConstant %6 0
+         %40 = OpConstant %6 20
+         %13 = OpTypePointer Input %6
+         %16 = OpTypeImage %6 2D 0 0 0 2 R32ui
+         %17 = OpTypeArray %16 %40
+         %18 = OpTypePointer UniformConstant %17
+         %19 = OpVariable %18 UniformConstant
+         %22 = OpTypePointer UniformConstant %16
+         %24 = OpTypeInt 32 1
+         %25 = OpTypeVector %24 2
+         %26 = OpConstant %24 0
+         %27 = OpConstantComposite %25 %26 %26
+         %28 = OpConstant %6 2309738207
+         %29 = OpTypePointer Image %6
+         %31 = OpConstant %6 1
+         %33 = OpConstantComposite %9 %31 %31 %31
+          %4 = OpFunction %2 None %3
+          %5 = OpLabel
+          %8 = OpVariable %7 Function
+         %14 = OpAccessChain %13 %11 %12
+         %15 = OpLoad %6 %14
+               OpStore %8 %15
+         %20 = OpLoad %6 %8
+         %21 = OpCopyObject %6 %20
+         %23 = OpAccessChain %22 %19 %21
+         %30 = OpImageTexelPointer %29 %23 %27 %12
+         %32 = OpAtomicOr %6 %30 %31 %12 %28
+               OpReturn
+               OpFunctionEnd

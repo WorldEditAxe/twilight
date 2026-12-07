@@ -1,0 +1,3 @@
+{ "id": "veloren", "title": "Veloren weekly 2026-10-21 (singleplayer world seed 1, character at the spawn point, wgpu on Vulkan)", "apis": ["vk"], "size": [1280, 720],
+  "frames": { "warmup": 7000, "measure": 1500 }, "timeout": 600, "shot": 7500,
+  "bytes": 470739814, "license": "GPL-3.0" }

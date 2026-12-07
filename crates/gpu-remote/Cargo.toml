@@ -1,0 +1,18 @@
+[package]
+name = "gpu-remote"
+description = "The GraphicsAdapter in a separate GPU process: a client adapter over a socket, and the process (twilight-gpu) serving it with gpu-dawn"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[dependencies]
+gpu = { workspace = true }
+gpu-dawn = { workspace = true }
+
+[[bin]]
+name = "twilight-gpu"
+path = "src/main.rs"
+
+[lints]
+workspace = true

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emscripten on Twilight</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --bg: #f5f6f8; --fg: #1b1f27; --muted: #5d6675; --panel: #ffffff; --line: #d6dae1; --error: #b3261e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14171c; --fg: #e6e9ee; --muted: #9aa3b2; --panel: #1c2027; --line: #323843; --error: #ff8a80; }
+  }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); }
+  canvas { display: block; width: 100%; height: auto; background: #000; border: 1px solid var(--line); border-radius: 6px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0; color: var(--muted); font-size: 0.9rem; }
+  pre { margin: 0; padding: 12px; overflow: auto; max-height: 220px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; }
+  pre .error { color: var(--error); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Emscripten on Twilight</h1>
+  <p class="lead">An unmodified Emscripten OpenGL ES 3.0 program, drawing through a WebGL&nbsp;2 context that Twilight provides.</p>
+  <canvas id="canvas" width="640" height="480"></canvas>
+  <div class="bar"><span id="status">Loading…</span><span id="fps"></span></div>
+  <pre id="log" aria-live="polite"></pre>
+</main>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

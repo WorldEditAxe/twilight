@@ -1,0 +1,49 @@
+; An atomic add to a texel of a multisampled storage image, by sample
+               OpCapability Shader
+               OpCapability StorageImageMultisample
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gid
+               OpExecutionMode %main LocalSize 4 4 1
+               OpDecorate %gid BuiltIn GlobalInvocationId
+               OpDecorate %img DescriptorSet 0
+               OpDecorate %img Binding 0
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 1
+               OpDecorate %words ArrayStride 4
+               OpMemberDecorate %block 0 Offset 0
+               OpDecorate %block Block
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %v2int = OpTypeVector %int 2
+     %v3uint = OpTypeVector %uint 3
+     %image2 = OpTypeImage %uint 2D 0 0 1 2 R32ui
+  %ptr_image2 = OpTypePointer UniformConstant %image2
+        %img = OpVariable %ptr_image2 UniformConstant
+  %ptr_texel = OpTypePointer Image %uint
+      %words = OpTypeRuntimeArray %uint
+      %block = OpTypeStruct %words
+  %ptr_block = OpTypePointer StorageBuffer %block
+        %out = OpVariable %ptr_block StorageBuffer
+    %ptr_in3 = OpTypePointer Input %v3uint
+        %gid = OpVariable %ptr_in3 Input
+  %ptr_out_u = OpTypePointer StorageBuffer %uint
+      %int_0 = OpConstant %int 0
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_5 = OpConstant %uint 5
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %g = OpLoad %v3uint %gid
+         %gx = OpCompositeExtract %uint %g 0
+         %gy = OpCompositeExtract %uint %g 1
+        %gxi = OpBitcast %int %gx
+        %gyi = OpBitcast %int %gy
+          %p = OpCompositeConstruct %v2int %gxi %gyi
+          %t = OpImageTexelPointer %ptr_texel %img %p %uint_1
+        %old = OpAtomicIAdd %uint %t %uint_1 %uint_0 %uint_5
+         %o0 = OpAccessChain %ptr_out_u %out %int_0 %uint_0
+               OpStore %o0 %old
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,35 @@
+; Copied from the Vulkan CTS (vktBindingDescriptorHeapTests.cpp, SpirvTestType::SimpleStorageTexelBuffer)
+               OpCapability Shader
+               OpCapability UntypedPointersKHR
+               OpCapability DescriptorHeapEXT
+               OpCapability ImageBuffer
+               OpExtension "SPV_KHR_untyped_pointers"
+               OpExtension "SPV_EXT_descriptor_heap"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %1 "main" %2
+               OpExecutionMode %1 LocalSize 1 1 1
+               OpDecorate %2 BuiltIn ResourceHeapEXT
+               OpDecorate %4 SpecId 0
+               OpMemberDecorate %3 0 Offset 0
+               OpMemberDecorateIdEXT %3 1 OffsetIdEXT %4
+               OpMemberDecorateIdEXT %3 2 OffsetIdEXT %5
+          %6 = OpTypeVoid
+          %7 = OpTypeFunction %6
+          %8 = OpTypeInt 32 0
+          %9 = OpConstant %8 0
+         %10 = OpConstant %8 2
+         %11 = OpConstant %8 51966
+         %12 = OpConstant %8 0
+          %4 = OpSpecConstant %8 0
+          %5 = OpSpecConstantOp %8 IMul %4 %10
+         %13 = OpTypeUntypedPointerKHR UniformConstant
+          %2 = OpUntypedVariableKHR %13 UniformConstant
+         %14 = OpTypeImage %8 Buffer 0 0 0 2 R32ui
+          %3 = OpTypeStruct %14 %14 %14
+          %1 = OpFunction %6 None %7
+         %15 = OpLabel
+         %16 = OpUntypedAccessChainKHR %13 %3 %2 %10
+         %17 = OpLoad %14 %16
+               OpImageWrite %17 %9 %11
+               OpReturn
+               OpFunctionEnd

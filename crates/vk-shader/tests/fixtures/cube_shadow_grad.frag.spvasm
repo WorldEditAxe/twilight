@@ -1,0 +1,42 @@
+; A comparison of a cube map at the level of detail the gradients choose (textureGrad of a samplerCubeShadow).
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %color %pdir %pdx %pdy %pref
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %color Location 0
+               OpDecorate %pdir Location 0
+               OpDecorate %pdx Location 1
+               OpDecorate %pdy Location 2
+               OpDecorate %pref Location 3
+               OpDecorate %cube Binding 0
+               OpDecorate %cube DescriptorSet 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v3float = OpTypeVector %float 3
+    %v4float = OpTypeVector %float 4
+    %imgtype = OpTypeImage %float Cube 1 0 0 1 Unknown
+    %sampled = OpTypeSampledImage %imgtype
+%_ptr_uc_si = OpTypePointer UniformConstant %sampled
+%_ptr_in_v3 = OpTypePointer Input %v3float
+ %_ptr_in_f = OpTypePointer Input %float
+%_ptr_out_v4 = OpTypePointer Output %v4float
+       %zero = OpConstant %float 0
+        %cube = OpVariable %_ptr_uc_si UniformConstant
+       %pdir = OpVariable %_ptr_in_v3 Input
+        %pdx = OpVariable %_ptr_in_v3 Input
+        %pdy = OpVariable %_ptr_in_v3 Input
+       %pref = OpVariable %_ptr_in_f Input
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %si = OpLoad %sampled %cube
+        %dir = OpLoad %v3float %pdir
+         %dx = OpLoad %v3float %pdx
+         %dy = OpLoad %v3float %pdy
+        %ref = OpLoad %float %pref
+          %r = OpImageSampleDrefExplicitLod %float %si %dir %ref Grad %dx %dy
+        %out = OpCompositeConstruct %v4float %r %zero %zero %zero
+               OpStore %color %out
+               OpReturn
+               OpFunctionEnd

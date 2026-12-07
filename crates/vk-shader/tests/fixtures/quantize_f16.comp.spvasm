@@ -1,0 +1,46 @@
+; OpQuantizeToF16 of a specialization constant (folded to the nearest half float, a half denormal flushed to zero) and of a
+; loaded scalar and vector (rounded with integer arithmetic on the bits: the WGSL builtin leaves a value beyond the half range
+; to the adapter).
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 16
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+               OpDecorate %k SpecId 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+     %v2float = OpTypeVector %float 2
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %float %float %float %v2float
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+    %p_float = OpTypePointer StorageBuffer %float
+  %p_v2float = OpTypePointer StorageBuffer %v2float
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+          %k = OpSpecConstant %float 0
+         %kq = OpSpecConstantOp %float QuantizeToF16 %k
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pi = OpAccessChain %p_float %buf %c0
+         %in = OpLoad %float %pi
+         %pk = OpAccessChain %p_float %buf %c1
+               OpStore %pk %kq
+         %rq = OpQuantizeToF16 %float %in
+         %pr = OpAccessChain %p_float %buf %c2
+               OpStore %pr %rq
+         %v2 = OpCompositeConstruct %v2float %in %rq
+         %vq = OpQuantizeToF16 %v2float %v2
+         %pv = OpAccessChain %p_v2float %buf %c3
+               OpStore %pv %vq
+               OpReturn
+               OpFunctionEnd

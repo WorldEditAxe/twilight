@@ -1,0 +1,37 @@
+; A compute shader whose atomic maxima order the signed integer in memory as unsigned (OpAtomicUMax on an int) and the unsigned one as
+; signed (OpAtomicSMin on a uint): the order of the opcode, not that of the type of the memory.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %bufi %bufu
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %_struct_i Block
+               OpMemberDecorate %_struct_i 0 Offset 0
+               OpDecorate %_struct_u Block
+               OpMemberDecorate %_struct_u 0 Offset 0
+               OpDecorate %bufi DescriptorSet 0
+               OpDecorate %bufi Binding 0
+               OpDecorate %bufu DescriptorSet 0
+               OpDecorate %bufu Binding 1
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+      %int_n = OpConstant %int -5
+ %_struct_i = OpTypeStruct %int
+ %_struct_u = OpTypeStruct %uint
+%_ptr_SB_i = OpTypePointer StorageBuffer %_struct_i
+%_ptr_SB_u = OpTypePointer StorageBuffer %_struct_u
+       %bufi = OpVariable %_ptr_SB_i StorageBuffer
+       %bufu = OpVariable %_ptr_SB_u StorageBuffer
+%_ptr_SB_int = OpTypePointer StorageBuffer %int
+%_ptr_SB_uint = OpTypePointer StorageBuffer %uint
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pi = OpAccessChain %_ptr_SB_int %bufi %uint_0
+         %pu = OpAccessChain %_ptr_SB_uint %bufu %uint_0
+         %r1 = OpAtomicUMax %int %pi %uint_1 %uint_0 %int_n
+         %r2 = OpAtomicSMin %uint %pu %uint_1 %uint_0 %uint_1
+               OpReturn
+               OpFunctionEnd

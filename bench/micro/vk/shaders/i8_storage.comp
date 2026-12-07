@@ -1,0 +1,15 @@
+#version 450
+#extension GL_EXT_shader_8bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer In { uint8_t bytes[]; };
+layout(std430, binding = 1) writeonly buffer Out { uint sums[]; };
+layout(push_constant) uniform P { uint n_out; } p;   // 16 bytes per output
+void main() {
+  uint i = gl_GlobalInvocationID.x;
+  if (i >= p.n_out) return;
+  uint s = 0u;
+  uint base = i * 16u;
+  for (uint k = 0u; k < 16u; k++) s += uint(bytes[base + k]);
+  sums[i] = s;
+}

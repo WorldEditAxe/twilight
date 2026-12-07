@@ -1,0 +1,21 @@
+#version 460
+#extension GL_KHR_shader_subgroup_ballot : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+#extension GL_EXT_maximal_reconvergence : require
+layout(local_size_x = 64) in;
+layout(std430, binding = 0) buffer Out { uvec4 b[64]; uint s[64]; } o;
+void main() [[maximally_reconverges]]
+{
+    uint i = gl_LocalInvocationIndex;
+    if (i % 3u == 0u) {
+        o.s[i] = subgroupAdd(i);
+        return;
+    }
+    for (;;) {
+        if (subgroupElect()) {
+            o.b[i] = subgroupBallot(true);
+            break;
+        }
+    }
+    o.s[i] = subgroupBroadcastFirst(i);
+}

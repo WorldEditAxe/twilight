@@ -1,0 +1,32 @@
+; SPV_AMD_shader_explicit_vertex_parameter: the color input holds the values of the three vertices; the shader sums them.
+               OpCapability Shader
+               OpExtension "SPV_AMD_shader_explicit_vertex_parameter"
+          %ev = OpExtInstImport "SPV_AMD_shader_explicit_vertex_parameter"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %incolor %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %incolor Location 1
+               OpDecorate %incolor ExplicitInterpAMD
+               OpDecorate %color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+       %uint = OpTypeInt 32 0
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+%_ptr_in_v4 = OpTypePointer Input %v4float
+    %incolor = OpVariable %_ptr_in_v4 Input
+%_ptr_out_v4 = OpTypePointer Output %v4float
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %a = OpExtInst %v4float %ev InterpolateAtVertexAMD %incolor %uint_0
+         %b = OpExtInst %v4float %ev InterpolateAtVertexAMD %incolor %uint_1
+         %c = OpExtInst %v4float %ev InterpolateAtVertexAMD %incolor %uint_2
+         %ab = OpFAdd %v4float %a %b
+         %abc = OpFAdd %v4float %ab %c
+               OpStore %color %abc
+               OpReturn
+               OpFunctionEnd

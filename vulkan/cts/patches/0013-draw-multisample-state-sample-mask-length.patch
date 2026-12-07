@@ -1,0 +1,29 @@
+--- a/external/vulkancts/modules/vulkan/draw/vktDrawCreateInfoUtil.cpp	2026-11-12 23:02:44.756642520 +0000
++++ b/external/vulkancts/modules/vulkan/draw/vktDrawCreateInfoUtil.cpp	2026-11-12 23:02:44.764112874 +0000
+@@ -808,6 +808,8 @@
+                                                        bool _alphaToCoverageEnable, bool _alphaToOneEnable)
+     : m_sampleMask(_sampleMask)
+ {
++    // pSampleMask has ceil(rasterizationSamples / 32) words: the default single word leaves the samples past 32 covered too.
++    m_sampleMask.resize((static_cast<size_t>(_rasterizationSamples) + 31u) / 32u, 0xffffffffu);
+     sType                 = vk::VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO;
+     pNext                 = nullptr;
+     flags                 = 0u;
+@@ -829,7 +831,7 @@
+     minSampleShading     = other.minSampleShading;
+ 
+     const size_t sampleMaskArrayLen =
+-        (sizeof(vk::VkSampleMask) * 8 + other.rasterizationSamples) / (sizeof(vk::VkSampleMask) * 8);
++        (other.rasterizationSamples + sizeof(vk::VkSampleMask) * 8 - 1) / (sizeof(vk::VkSampleMask) * 8);
+ 
+     m_sampleMask = std::vector<vk::VkSampleMask>(other.pSampleMask, other.pSampleMask + sampleMaskArrayLen);
+     pSampleMask  = &m_sampleMask[0];
+@@ -845,7 +847,7 @@
+     minSampleShading     = other.minSampleShading;
+ 
+     const size_t sampleMaskArrayLen =
+-        (sizeof(vk::VkSampleMask) * 8 + other.rasterizationSamples) / (sizeof(vk::VkSampleMask) * 8);
++        (other.rasterizationSamples + sizeof(vk::VkSampleMask) * 8 - 1) / (sizeof(vk::VkSampleMask) * 8);
+ 
+     m_sampleMask = std::vector<vk::VkSampleMask>(other.pSampleMask, other.pSampleMask + sampleMaskArrayLen);
+     pSampleMask  = &m_sampleMask[0];

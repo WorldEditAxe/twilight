@@ -1,0 +1,35 @@
+; An image of the resource heap picked at run time: written by invocation i is element i of an array of storage texel buffers
+               OpCapability Shader
+               OpCapability UntypedPointersKHR
+               OpCapability DescriptorHeapEXT
+               OpCapability ImageBuffer
+               OpExtension "SPV_KHR_untyped_pointers"
+               OpExtension "SPV_EXT_descriptor_heap"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %heap %lid
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %heap BuiltIn ResourceHeapEXT
+               OpDecorate %lid BuiltIn LocalInvocationId
+               OpDecorate %array ArrayStride 32
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+       %zero = OpConstant %uint 0
+      %value = OpConstant %uint 51966
+        %uv3 = OpTypeVector %uint 3
+      %in_v3 = OpTypePointer Input %uv3
+        %lid = OpVariable %in_v3 Input
+    %in_uint = OpTypePointer Input %uint
+        %img = OpTypeImage %uint Buffer 0 0 0 2 R32ui
+      %array = OpTypeRuntimeArray %img
+       %uptr = OpTypeUntypedPointerKHR UniformConstant
+       %heap = OpUntypedVariableKHR %uptr UniformConstant
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %xp = OpAccessChain %in_uint %lid %zero
+          %x = OpLoad %uint %xp
+       %elem = OpUntypedAccessChainKHR %uptr %array %heap %x
+      %image = OpLoad %img %elem
+               OpImageWrite %image %zero %value
+               OpReturn
+               OpFunctionEnd

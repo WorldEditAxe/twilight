@@ -1,0 +1,37 @@
+; The weights read with the interpolation qualifiers GLSL cannot put on them (the CTS's `msaa_*_qualifier` tests): the
+; perspective ones at the centroid, the linear ones at each sample.
+               OpCapability Shader
+               OpCapability SampleRateShading
+               OpCapability FragmentBarycentricKHR
+               OpExtension "SPV_KHR_fragment_shader_barycentric"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %bary %bary_np %out_color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %bary BuiltIn BaryCoordKHR
+               OpDecorate %bary Centroid
+               OpDecorate %bary_np BuiltIn BaryCoordNoPerspKHR
+               OpDecorate %bary_np Sample
+               OpDecorate %out_color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+       %vec3 = OpTypeVector %float 3
+       %vec4 = OpTypeVector %float 4
+   %ptr_in3 = OpTypePointer Input %vec3
+  %ptr_out4 = OpTypePointer Output %vec4
+       %bary = OpVariable %ptr_in3 Input
+    %bary_np = OpVariable %ptr_in3 Input
+  %out_color = OpVariable %ptr_out4 Output
+        %one = OpConstant %float 1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %a = OpLoad %vec3 %bary
+          %b = OpLoad %vec3 %bary_np
+          %c = OpFAdd %vec3 %a %b
+          %x = OpCompositeExtract %float %c 0
+          %y = OpCompositeExtract %float %c 1
+          %z = OpCompositeExtract %float %c 2
+          %o = OpCompositeConstruct %vec4 %x %y %z %one
+               OpStore %out_color %o
+               OpReturn
+               OpFunctionEnd

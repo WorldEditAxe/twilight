@@ -1,0 +1,65 @@
+; Variable pointers: OpSelect between pointers into two storage buffers, a pointer passed to and returned from a
+; function, OpPtrAccessChain and OpPtrEqual.
+               OpCapability Shader
+               OpCapability VariablePointers
+               OpExtension "SPV_KHR_variable_pointers"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gid %a %b
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %gid BuiltIn GlobalInvocationId
+               OpDecorate %rtarr ArrayStride 4
+               OpDecorate %blk Block
+               OpMemberDecorate %blk 0 Offset 0
+               OpDecorate %a DescriptorSet 0
+               OpDecorate %a Binding 0
+               OpDecorate %b DescriptorSet 0
+               OpDecorate %b Binding 1
+               OpDecorate %ptr_u ArrayStride 4
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+       %bool = OpTypeBool
+      %rtarr = OpTypeRuntimeArray %uint
+        %blk = OpTypeStruct %rtarr
+    %ptr_blk = OpTypePointer StorageBuffer %blk
+      %ptr_u = OpTypePointer StorageBuffer %uint
+     %fn_ptr = OpTypeFunction %ptr_u %ptr_u %uint
+          %a = OpVariable %ptr_blk StorageBuffer
+          %b = OpVariable %ptr_blk StorageBuffer
+     %v3uint = OpTypeVector %uint 3
+  %ptr_in_v3 = OpTypePointer Input %v3uint
+  %ptr_in_u  = OpTypePointer Input %uint
+        %gid = OpVariable %ptr_in_v3 Input
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_7 = OpConstant %uint 7
+       %null = OpConstantNull %ptr_u
+    %advance = OpFunction %ptr_u None %fn_ptr
+         %pp = OpFunctionParameter %ptr_u
+         %nn = OpFunctionParameter %uint
+       %aent = OpLabel
+         %pq = OpPtrAccessChain %ptr_u %pp %nn
+               OpReturnValue %pq
+               OpFunctionEnd
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+       %gx_p = OpAccessChain %ptr_in_u %gid %uint_0
+         %gx = OpLoad %uint %gx_p
+        %odd = OpBitwiseAnd %uint %gx %uint_1
+          %c = OpIEqual %bool %odd %uint_1
+         %pa = OpAccessChain %ptr_u %a %uint_0 %uint_0
+         %pb = OpAccessChain %ptr_u %b %uint_0 %uint_0
+        %sel = OpSelect %ptr_u %c %pa %pb
+        %adv = OpFunctionCall %ptr_u %advance %sel %gx
+        %cur = OpLoad %uint %adv
+        %new = OpIAdd %uint %cur %uint_7
+               OpStore %adv %new
+         %eq = OpPtrEqual %bool %sel %null
+               OpSelectionMerge %done None
+               OpBranchConditional %eq %then %done
+       %then = OpLabel
+               OpStore %pa %uint_0
+               OpBranch %done
+       %done = OpLabel
+               OpReturn
+               OpFunctionEnd

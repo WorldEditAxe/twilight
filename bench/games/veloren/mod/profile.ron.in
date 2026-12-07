@@ -1,0 +1,26 @@
+(
+    servers: {},
+    mutelist: {},
+    tutorial: (
+        current: None,
+        pending: [
+            (Move, Some(Moved), (
+                secs: 10,
+                nanos: 0,
+            )),
+            (Zoom, None, (
+                secs: 180,
+                nanos: 0,
+            )),
+        ],
+        time_ingame: (
+            secs: 0,
+            nanos: 0,
+        ),
+        goals: [
+            Moved,
+        ],
+        done: [],
+        disabled: true,
+    ),
+)

@@ -1,0 +1,19 @@
+#version 450
+#extension GL_EXT_nonuniform_qualifier : require
+// 8 fetches per output element from a runtime indexed array of 256 textures (descriptor indexing)
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(binding = 0) uniform texture2D tex[256];
+layout(binding = 1) uniform sampler samp;
+layout(std430, binding = 2) writeonly buffer Out { float outv[]; };
+layout(push_constant) uniform P { uint w; uint h; } p;
+void main() {
+  uint x = gl_GlobalInvocationID.x, y = gl_GlobalInvocationID.y;
+  if (x >= p.w || y >= p.h) return;
+  float s = 0.0;
+  for (uint k = 0u; k < 8u; k++) {
+    uint idx = (((x * 13u + y * 7u + k * 29u) * 2654435761u) >> 24) & 255u;
+    uint tx = (x * 3u + k * 5u) & 63u, ty = (y * 7u + k * 3u) & 63u;
+    s += textureLod(sampler2D(tex[nonuniformEXT(idx)], samp), (vec2(tx, ty) + 0.5) / 64.0, 0.0).r;
+  }
+  outv[y * p.w + x] = s;
+}

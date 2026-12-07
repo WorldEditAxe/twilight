@@ -1,0 +1,22 @@
+{
+  "id": "glmark2",
+  "title": "glmark2 2023.01 (16 scenes in one continuous run, 1000 frames each, OpenGL 2.0 / GLX build, 1280x720)",
+  "apis": [
+    "gl"
+  ],
+  "size": [
+    1280,
+    720
+  ],
+  "frames": {
+    "warmup": 100,
+    "measure": 16000
+  },
+  "timeout": 900,
+  "bytes": 6367330,
+  "license": "GPL-3.0+",
+  "tags": [
+    "app"
+  ],
+  "shot": 9600
+}

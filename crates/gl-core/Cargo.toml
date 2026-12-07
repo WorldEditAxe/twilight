@@ -1,0 +1,23 @@
+[package]
+name = "gl-core"
+description = "The OpenGL state machine on top of the GraphicsAdapter interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gpu = { workspace = true }
+gl-shader = { workspace = true }
+vk-decode = { workspace = true }
+indexmap = "2"
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl"] }
+
+[dev-dependencies]
+gpu = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true
+
+[features]
+# Compiles `wgsl_variants` (the enumeration of the pure WGSL generators) outside of tests.
+wgsl-variants = []

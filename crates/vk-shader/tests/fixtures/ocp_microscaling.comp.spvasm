@@ -1,0 +1,83 @@
+; The OCP microscaling formats: a 4 and a 6-bit float cut out of a word, the two 8-bit ones loaded from a buffer, all converted to floats
+               OpCapability Shader
+               OpCapability StorageBuffer8BitAccess
+               OpCapability Float4EXT
+               OpCapability Float6EXT
+               OpCapability Float8UnsignedE8M0EXT
+               OpCapability MXInt8EXT
+               OpCapability BitcastExtractEXT
+               OpExtension "SPV_KHR_8bit_storage"
+               OpExtension "SPV_EXT_float8"
+               OpExtension "SPV_EXT_ocp_microscaling_types"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %in %out
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %in_block Block
+               OpMemberDecorate %in_block 0 Offset 0
+               OpMemberDecorate %in_block 1 Offset 4
+               OpMemberDecorate %in_block 2 Offset 5
+               OpDecorate %in DescriptorSet 0
+               OpDecorate %in Binding 0
+               OpDecorate %out_block Block
+               OpDecorate %floats ArrayStride 4
+               OpMemberDecorate %out_block 0 Offset 0
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 1
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %float = OpTypeFloat 32
+       %e2m1 = OpTypeFloat 4 Float4E2M1EXT
+       %e2m3 = OpTypeFloat 6 Float6E2M3EXT
+       %e3m2 = OpTypeFloat 6 Float6E3M2EXT
+       %e8m0 = OpTypeFloat 8 Float8UnsignedE8M0EXT
+       %mxi8 = OpTypeFloat 8 MXInt8EXT
+   %in_block = OpTypeStruct %uint %e8m0 %mxi8
+ %ptr_in_blk = OpTypePointer StorageBuffer %in_block
+         %in = OpVariable %ptr_in_blk StorageBuffer
+     %floats = OpTypeRuntimeArray %float
+  %out_block = OpTypeStruct %floats
+%ptr_out_blk = OpTypePointer StorageBuffer %out_block
+        %out = OpVariable %ptr_out_blk StorageBuffer
+  %ptr_uint = OpTypePointer StorageBuffer %uint
+  %ptr_e8m0 = OpTypePointer StorageBuffer %e8m0
+  %ptr_mxi8 = OpTypePointer StorageBuffer %mxi8
+ %ptr_float = OpTypePointer StorageBuffer %float
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+      %int_4 = OpConstant %int 4
+      %int_5 = OpConstant %int 5
+     %uint_4 = OpConstant %uint 4
+     %uint_8 = OpConstant %uint 8
+    %uint_14 = OpConstant %uint 14
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pw = OpAccessChain %ptr_uint %in %int_0
+          %w = OpLoad %uint %pw
+          %a = OpBitcastExtractEXT %e2m1 %w %uint_4
+          %b = OpBitcastExtractEXT %e2m3 %w %uint_8
+          %c = OpBitcastExtractEXT %e3m2 %w %uint_14
+         %fa = OpFConvert %float %a
+         %fb = OpFConvert %float %b
+         %fc = OpFConvert %float %c
+         %ps = OpAccessChain %ptr_e8m0 %in %int_1
+          %s = OpLoad %e8m0 %ps
+         %fs = OpFConvert %float %s
+         %pq = OpAccessChain %ptr_mxi8 %in %int_2
+          %q = OpLoad %mxi8 %pq
+         %fq = OpFConvert %float %q
+         %o0 = OpAccessChain %ptr_float %out %int_0 %int_0
+               OpStore %o0 %fa
+         %o1 = OpAccessChain %ptr_float %out %int_0 %int_1
+               OpStore %o1 %fb
+         %o2 = OpAccessChain %ptr_float %out %int_0 %int_2
+               OpStore %o2 %fc
+         %o3 = OpAccessChain %ptr_float %out %int_0 %int_3
+               OpStore %o3 %fs
+         %o4 = OpAccessChain %ptr_float %out %int_0 %int_4
+               OpStore %o4 %fq
+               OpReturn
+               OpFunctionEnd

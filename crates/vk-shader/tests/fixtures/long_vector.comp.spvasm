@@ -1,0 +1,216 @@
+; SPV_EXT_long_vector: vectors of 8 components (a count constant and OpTypeVector), 5, 1 and a count that is a specialization constant,
+; in a buffer, a Workgroup variable and function values; arithmetic, comparison, select, reductions, shuffles, construction, dynamic
+; indexing, GLSL.std.450 (component-wise and the vector ones), conversion, bitcast, a call with long vector parameters.
+               OpCapability Shader
+               OpCapability LongVectorEXT
+               OpExtension "SPV_EXT_long_vector"
+        %ext = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %n SpecId 0
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 32
+               OpMemberDecorate %B 2 Offset 64
+               OpMemberDecorate %B 3 Offset 68
+               OpDecorate %bvar DescriptorSet 0
+               OpDecorate %bvar Binding 0
+               OpDecorate %O Block
+               OpMemberDecorate %O 0 Offset 0
+               OpMemberDecorate %O 1 Offset 32
+               OpMemberDecorate %O 2 Offset 64
+               OpMemberDecorate %O 3 Offset 96
+               OpMemberDecorate %O 4 Offset 112
+               OpMemberDecorate %O 5 Offset 144
+               OpMemberDecorate %O 6 Offset 176
+               OpMemberDecorate %O 7 Offset 208
+               OpMemberDecorate %O 8 Offset 240
+               OpMemberDecorate %O 9 Offset 272
+               OpMemberDecorate %O 10 Offset 304
+               OpMemberDecorate %O 11 Offset 336
+               OpMemberDecorate %O 12 Offset 368
+               OpMemberDecorate %O 13 Offset 372
+               OpMemberDecorate %O 14 Offset 376
+               OpMemberDecorate %O 15 Offset 380
+               OpMemberDecorate %O 16 Offset 384
+               OpMemberDecorate %O 17 Offset 388
+               OpMemberDecorate %O 18 Offset 392
+               OpMemberDecorate %O 19 Offset 396
+               OpMemberDecorate %O 20 Offset 428
+               OpMemberDecorate %O 21 Offset 432
+               OpMemberDecorate %O 22 Offset 452
+               OpMemberDecorate %O 23 Offset 456
+               OpDecorate %ovar DescriptorSet 0
+               OpDecorate %ovar Binding 1
+        %void = OpTypeVoid
+     %fn_void = OpTypeFunction %void
+       %float = OpTypeFloat 32
+        %uint = OpTypeInt 32 0
+         %int = OpTypeInt 32 1
+        %bool = OpTypeBool
+         %v4f = OpTypeVector %float 4
+      %uint_0 = OpConstant %uint 0
+      %uint_1 = OpConstant %uint 1
+      %uint_2 = OpConstant %uint 2
+      %uint_3 = OpConstant %uint 3
+      %uint_4 = OpConstant %uint 4
+      %uint_5 = OpConstant %uint 5
+      %uint_6 = OpConstant %uint 6
+      %uint_7 = OpConstant %uint 7
+      %uint_8 = OpConstant %uint 8
+      %uint_9 = OpConstant %uint 9
+     %uint_10 = OpConstant %uint 10
+     %uint_11 = OpConstant %uint 11
+     %uint_12 = OpConstant %uint 12
+     %uint_13 = OpConstant %uint 13
+     %uint_14 = OpConstant %uint 14
+     %uint_15 = OpConstant %uint 15
+     %uint_16 = OpConstant %uint 16
+     %uint_17 = OpConstant %uint 17
+     %uint_18 = OpConstant %uint 18
+     %uint_19 = OpConstant %uint 19
+     %uint_20 = OpConstant %uint 20
+     %uint_21 = OpConstant %uint 21
+     %uint_22 = OpConstant %uint 22
+     %uint_23 = OpConstant %uint 23
+    %uint_264 = OpConstant %uint 264
+     %float_3 = OpConstant %float 3
+         %v8f = OpTypeVectorIdEXT %float %uint_8
+         %v8i = OpTypeVectorIdEXT %int %uint_8
+         %v8u = OpTypeVectorIdEXT %uint %uint_8
+         %v8b = OpTypeVectorIdEXT %bool %uint_8
+         %v5f = OpTypeVector %float 5
+         %v1f = OpTypeVectorIdEXT %float %uint_1
+           %n = OpSpecConstant %uint 6
+         %vnf = OpTypeVectorIdEXT %float %n
+           %B = OpTypeStruct %v8f %v8f %float %uint
+           %O = OpTypeStruct %v8f %v8f %v8f %v4f %v8f %v8f %v8f %v8f %v8f %v8f %v8i %v8u %float %float %uint %uint %float %float %float %v8f %float %v5f %float %float
+ %ptr_sb_B = OpTypePointer StorageBuffer %B
+ %ptr_sb_O = OpTypePointer StorageBuffer %O
+ %ptr_sb_v8f = OpTypePointer StorageBuffer %v8f
+ %ptr_sb_v4f = OpTypePointer StorageBuffer %v4f
+ %ptr_sb_v8i = OpTypePointer StorageBuffer %v8i
+ %ptr_sb_v8u = OpTypePointer StorageBuffer %v8u
+ %ptr_sb_v5f = OpTypePointer StorageBuffer %v5f
+ %ptr_sb_float = OpTypePointer StorageBuffer %float
+ %ptr_sb_uint = OpTypePointer StorageBuffer %uint
+ %ptr_wg_v8f = OpTypePointer Workgroup %v8f
+ %ptr_pv_vnf = OpTypePointer Private %vnf
+        %bvar = OpVariable %ptr_sb_B StorageBuffer
+        %ovar = OpVariable %ptr_sb_O StorageBuffer
+          %wg = OpVariable %ptr_wg_v8f Workgroup
+          %pv = OpVariable %ptr_pv_vnf Private
+       %fn_add = OpTypeFunction %v8f %v8f %v8f
+   %null_vnf = OpConstantNull %vnf
+       %fadd = OpFunction %v8f None %fn_add
+         %pa = OpFunctionParameter %v8f
+         %pb = OpFunctionParameter %v8f
+      %fentry = OpLabel
+        %fsum = OpFAdd %v8f %pa %pb
+        %fneg = OpFNegate %v8f %fsum
+        %fres = OpFSub %v8f %fsum %fneg
+               OpReturnValue %fres
+               OpFunctionEnd
+        %main = OpFunction %void None %fn_void
+       %entry = OpLabel
+         %p_a = OpAccessChain %ptr_sb_v8f %bvar %uint_0
+           %a = OpLoad %v8f %p_a
+         %p_b = OpAccessChain %ptr_sb_v8f %bvar %uint_1
+           %b = OpLoad %v8f %p_b
+         %p_s = OpAccessChain %ptr_sb_float %bvar %uint_2
+           %s = OpLoad %float %p_s
+         %p_i = OpAccessChain %ptr_sb_uint %bvar %uint_3
+         %idx = OpLoad %uint %p_i
+         %sum = OpFAdd %v8f %a %b
+        %prod = OpFMul %v8f %sum %b
+      %scaled = OpVectorTimesScalar %v8f %prod %s
+         %neg = OpFNegate %v8f %scaled
+         %cmp = OpFOrdGreaterThan %v8b %sum %b
+         %sel = OpSelect %v8f %cmp %a %b
+         %any = OpAny %bool %cmp
+         %all = OpAll %bool %cmp
+           %d = OpDot %float %a %b
+       %shuf4 = OpVectorShuffle %v4f %a %b 0 9 3 15
+       %shufL = OpVectorShuffle %v8f %a %b 15 14 13 12 11 10 9 8
+        %cons = OpCompositeConstruct %v8f %s %s %s %s %shuf4
+         %ins = OpVectorInsertDynamic %v8f %sel %s %idx
+          %ex = OpVectorExtractDynamic %float %sum %idx
+         %abs = OpExtInst %v8f %ext FAbs %a
+          %sq = OpExtInst %v8f %ext Sqrt %abs
+         %len = OpExtInst %float %ext Length %a
+        %dist = OpExtInst %float %ext Distance %a %b
+        %norm = OpExtInst %v8f %ext Normalize %b
+        %fmax = OpExtInst %v8f %ext FMax %a %b
+        %ints = OpConvertFToS %v8i %a
+       %ints2 = OpIAdd %v8i %ints %ints
+        %bits = OpBitcast %v8u %b
+        %call = OpFunctionCall %v8f %fadd %a %b
+          %v1 = OpCompositeConstruct %v1f %s
+         %v1b = OpFAdd %v1f %v1 %v1
+         %v1x = OpCompositeExtract %float %v1b 0
+          %v5 = OpCompositeConstruct %v5f %s %s %s %s %s
+         %v5b = OpFMul %v5f %v5 %v5
+               OpStore %wg %a
+               OpControlBarrier %uint_2 %uint_2 %uint_264
+          %wl = OpLoad %v8f %wg
+        %wsum = OpFAdd %v8f %wl %a
+         %cni = OpCompositeInsert %vnf %float_3 %null_vnf 2
+         %cns = OpFAdd %vnf %cni %cni
+               OpStore %pv %cns
+         %pvl = OpLoad %vnf %pv
+         %cnd = OpDot %float %pvl %pvl
+        %anyu = OpSelect %uint %any %uint_1 %uint_0
+        %allu = OpSelect %uint %all %uint_1 %uint_0
+         %o0 = OpAccessChain %ptr_sb_v8f %ovar %uint_0
+               OpStore %o0 %sum
+         %o1 = OpAccessChain %ptr_sb_v8f %ovar %uint_1
+               OpStore %o1 %neg
+         %o2 = OpAccessChain %ptr_sb_v8f %ovar %uint_2
+               OpStore %o2 %sel
+         %o3 = OpAccessChain %ptr_sb_v4f %ovar %uint_3
+               OpStore %o3 %shuf4
+         %o4 = OpAccessChain %ptr_sb_v8f %ovar %uint_4
+               OpStore %o4 %shufL
+         %o5 = OpAccessChain %ptr_sb_v8f %ovar %uint_5
+               OpStore %o5 %cons
+         %o6 = OpAccessChain %ptr_sb_v8f %ovar %uint_6
+               OpStore %o6 %ins
+         %o7 = OpAccessChain %ptr_sb_v8f %ovar %uint_7
+               OpStore %o7 %sq
+         %o8 = OpAccessChain %ptr_sb_v8f %ovar %uint_8
+               OpStore %o8 %norm
+         %o9 = OpAccessChain %ptr_sb_v8f %ovar %uint_9
+               OpStore %o9 %fmax
+        %o10 = OpAccessChain %ptr_sb_v8i %ovar %uint_10
+               OpStore %o10 %ints2
+        %o11 = OpAccessChain %ptr_sb_v8u %ovar %uint_11
+               OpStore %o11 %bits
+        %o12 = OpAccessChain %ptr_sb_float %ovar %uint_12
+               OpStore %o12 %v1x
+        %o13 = OpAccessChain %ptr_sb_float %ovar %uint_13
+               OpStore %o13 %d
+        %o14 = OpAccessChain %ptr_sb_uint %ovar %uint_14
+               OpStore %o14 %anyu
+        %o15 = OpAccessChain %ptr_sb_uint %ovar %uint_15
+               OpStore %o15 %allu
+        %o16 = OpAccessChain %ptr_sb_float %ovar %uint_16
+               OpStore %o16 %ex
+        %o17 = OpAccessChain %ptr_sb_float %ovar %uint_17
+               OpStore %o17 %len
+        %o18 = OpAccessChain %ptr_sb_float %ovar %uint_18
+               OpStore %o18 %dist
+        %o19 = OpAccessChain %ptr_sb_v8f %ovar %uint_19
+               OpStore %o19 %call
+        %o20 = OpAccessChain %ptr_sb_float %ovar %uint_20
+        %v5x = OpCompositeExtract %float %v5b 4
+               OpStore %o20 %v5x
+        %o21 = OpAccessChain %ptr_sb_v5f %ovar %uint_21
+               OpStore %o21 %v5b
+        %o22 = OpAccessChain %ptr_sb_float %ovar %uint_22
+               OpStore %o22 %cnd
+        %wsx = OpCompositeExtract %float %wsum 7
+        %o23 = OpAccessChain %ptr_sb_float %ovar %uint_23
+               OpStore %o23 %wsx
+               OpReturn
+               OpFunctionEnd

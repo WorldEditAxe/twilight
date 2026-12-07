@@ -1,0 +1,12 @@
+[package]
+name = "gpu-web"
+description = "GraphicsAdapter over the twilight_gpu wasm imports (implemented over navigator.gpu by js/gpu-imports.mjs)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gpu = { workspace = true }
+
+[lints]
+workspace = true

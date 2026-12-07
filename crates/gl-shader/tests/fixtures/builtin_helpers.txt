@@ -1,0 +1,1170 @@
+=== cubeuv
+helper _w_cubeuv "fn _w_cubeuv(d: vec3<f32>) -> vec3<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var face: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = a.x;\n    if (d.x > 0.0f) { face = 0.0f; sc = -d.z; tc = -d.y; } else { face = 1.0f; sc = d.z; tc = -d.y; }\n  } else if (a.y >= a.z) {\n    ma = a.y;\n    if (d.y > 0.0f) { face = 2.0f; sc = d.x; tc = d.z; } else { face = 3.0f; sc = d.x; tc = -d.z; }\n  } else {\n    ma = a.z;\n    if (d.z > 0.0f) { face = 4.0f; sc = d.x; tc = -d.y; } else { face = 5.0f; sc = -d.x; tc = -d.y; }\n  }\n  // A zero direction (undefined in GL) reads the center of the selected face, as hardware does, not NaN.\n  if (ma == 0.0f) { ma = 1.0f; }\n  return vec3<f32>((sc / ma + 1.0f) * 0.5f, (tc / ma + 1.0f) * 0.5f, face);\n}"
+=== cubeduv
+helper _w_cubeduv "fn _w_cubeduv(d: vec3<f32>, g: vec3<f32>) -> vec2<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var dsc: f32; var dtc: f32; var dma: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = d.x; dma = g.x; tc = -d.y; dtc = -g.y;\n    if (d.x > 0.0f) { sc = -d.z; dsc = -g.z; } else { sc = d.z; dsc = g.z; }\n  } else if (a.y >= a.z) {\n    ma = d.y; dma = g.y; sc = d.x; dsc = g.x;\n    if (d.y > 0.0f) { tc = d.z; dtc = g.z; } else { tc = -d.z; dtc = -g.z; }\n  } else {\n    ma = d.z; dma = g.z; tc = -d.y; dtc = -g.y;\n    if (d.z > 0.0f) { sc = d.x; dsc = g.x; } else { sc = -d.x; dsc = -g.x; }\n  }\n  let m = abs(ma);\n  let dm = sign(ma) * dma;\n  return 0.5f * vec2<f32>(dsc * m - sc * dm, dtc * m - tc * dm) / (m * m);\n}"
+=== nsc_f
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cubeuv "fn _w_cubeuv(d: vec3<f32>) -> vec3<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var face: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = a.x;\n    if (d.x > 0.0f) { face = 0.0f; sc = -d.z; tc = -d.y; } else { face = 1.0f; sc = d.z; tc = -d.y; }\n  } else if (a.y >= a.z) {\n    ma = a.y;\n    if (d.y > 0.0f) { face = 2.0f; sc = d.x; tc = d.z; } else { face = 3.0f; sc = d.x; tc = -d.z; }\n  } else {\n    ma = a.z;\n    if (d.z > 0.0f) { face = 4.0f; sc = d.x; tc = -d.y; } else { face = 5.0f; sc = -d.x; tc = -d.y; }\n  }\n  // A zero direction (undefined in GL) reads the center of the selected face, as hardware does, not NaN.\n  if (ma == 0.0f) { ma = 1.0f; }\n  return vec3<f32>((sc / ma + 1.0f) * 0.5f, (tc / ma + 1.0f) * 0.5f, face);\n}"
+helper _w_nsc_mode "fn _w_nsc_mode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (16i << a)) != 0i) { return 3i; }\n  return _w_wmode(st, a);\n}"
+helper _w_nsc_near "fn _w_nsc_near(u: vec2<f32>, n: i32, st: _WSmpState) -> vec2<i32> {\n  var i = vec2<i32>(floor(u));\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { i[a] = min(i[a], n - 1i); }\n  }\n  return i;\n}"
+helper _w_nsc_uv "fn _w_nsc_uv(uv: vec2<f32>, st: _WSmpState) -> vec2<f32> {\n  var r = uv;\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { r[a] = clamp(r[a], 0.0f, 1.0f); }\n  }\n  return r;\n}"
+helper _w_nsc_f_t "fn _w_nsc_f_t(t: texture_2d_array<f32>, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> vec4<f32> {\n  let n = i32(textureDimensions(t, l).x);\n  let w = vec2<i32>(_w_wrapc(i.x, n, _w_nsc_mode(st, 0u)), _w_wrapc(i.y, n, _w_nsc_mode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return st.border; }\n  return textureLoad(t, w, ly, l);\n}"
+helper _w_nsc_f_l "fn _w_nsc_f_l(t: texture_2d_array<f32>, uv: vec2<f32>, ly: i32, l: i32, lin: bool, rf: f32, st: _WSmpState) -> vec4<f32> {\n  let u = uv * f32(textureDimensions(t, l).x);\n  if (!lin) { return _w_nsc_f_t(t, _w_nsc_near(u, i32(textureDimensions(t, l).x), st), ly, l, rf, st); }\n  let b = u - vec2<f32>(0.5f);\n  let i0 = vec2<i32>(floor(b));\n  let f = b - floor(b);\n  return mix(mix(_w_nsc_f_t(t, i0 + vec2<i32>(0i, 0i), ly, l, rf, st), _w_nsc_f_t(t, i0 + vec2<i32>(1i, 0i), ly, l, rf, st), f.x), mix(_w_nsc_f_t(t, i0 + vec2<i32>(0i, 1i), ly, l, rf, st), _w_nsc_f_t(t, i0 + vec2<i32>(1i, 1i), ly, l, rf, st), f.x), f.y);\n}"
+helper _w_nsc_f "fn _w_nsc_f(t: texture_2d_array<f32>, d: vec3<f32>, layer: i32, lambda: f32, rf: f32, st: _WSmpState) -> vec4<f32> {\n  let fc = _w_cubeuv(d);\n  let ly = i32(fc.z) + 6i * clamp(layer, 0i, max(i32(textureNumLayers(t)) / 6i - 1i, 0i));\n  let uv = _w_nsc_uv(fc.xy, st);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_nsc_f_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_nsc_f_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, rf, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_nsc_f_l(t, uv, ly, d0, minLin, rf, st);\n  if (lc == floor(lc)) { return a; }\n  return mix(a, _w_nsc_f_l(t, uv, ly, min(d0 + 1i, nl - 1i), minLin, rf, st), lc - floor(lc));\n}"
+helper _w_nsg_f "fn _w_nsg_f(t: texture_2d_array<f32>, d: vec3<f32>, layer: i32, c: i32, rf: f32, st: _WSmpState) -> vec4<f32> {\n  let fc = _w_cubeuv(d);\n  let ly = i32(fc.z) + 6i * clamp(layer, 0i, max(i32(textureNumLayers(t)) / 6i - 1i, 0i));\n  let uv = _w_nsc_uv(fc.xy, st);\n  let l = 0i;\n  let i0 = vec2<i32>(floor(uv * f32(textureDimensions(t, 0).x) - vec2<f32>(0.5f)));\n  return vec4<f32>(_w_nsc_f_t(t, i0 + vec2<i32>(0i, 1i), ly, l, rf, st)[c], _w_nsc_f_t(t, i0 + vec2<i32>(1i, 1i), ly, l, rf, st)[c], _w_nsc_f_t(t, i0 + vec2<i32>(1i, 0i), ly, l, rf, st)[c], _w_nsc_f_t(t, i0 + vec2<i32>(0i, 0i), ly, l, rf, st)[c]);\n}"
+=== nsc_d
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cubeuv "fn _w_cubeuv(d: vec3<f32>) -> vec3<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var face: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = a.x;\n    if (d.x > 0.0f) { face = 0.0f; sc = -d.z; tc = -d.y; } else { face = 1.0f; sc = d.z; tc = -d.y; }\n  } else if (a.y >= a.z) {\n    ma = a.y;\n    if (d.y > 0.0f) { face = 2.0f; sc = d.x; tc = d.z; } else { face = 3.0f; sc = d.x; tc = -d.z; }\n  } else {\n    ma = a.z;\n    if (d.z > 0.0f) { face = 4.0f; sc = d.x; tc = -d.y; } else { face = 5.0f; sc = -d.x; tc = -d.y; }\n  }\n  // A zero direction (undefined in GL) reads the center of the selected face, as hardware does, not NaN.\n  if (ma == 0.0f) { ma = 1.0f; }\n  return vec3<f32>((sc / ma + 1.0f) * 0.5f, (tc / ma + 1.0f) * 0.5f, face);\n}"
+helper _w_cmpf "fn _w_cmpf(r: f32, d: f32, f: i32) -> f32 {\n  var b = true;\n  switch f {\n    case 0: { b = false; }\n    case 1: { b = r < d; }\n    case 2: { b = r == d; }\n    case 3: { b = r <= d; }\n    case 4: { b = r > d; }\n    case 5: { b = r != d; }\n    case 6: { b = r >= d; }\n    default: {}\n  }\n  return select(0.0f, 1.0f, b);\n}"
+helper _w_nsc_mode "fn _w_nsc_mode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (16i << a)) != 0i) { return 3i; }\n  return _w_wmode(st, a);\n}"
+helper _w_nsc_near "fn _w_nsc_near(u: vec2<f32>, n: i32, st: _WSmpState) -> vec2<i32> {\n  var i = vec2<i32>(floor(u));\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { i[a] = min(i[a], n - 1i); }\n  }\n  return i;\n}"
+helper _w_nsc_uv "fn _w_nsc_uv(uv: vec2<f32>, st: _WSmpState) -> vec2<f32> {\n  var r = uv;\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { r[a] = clamp(r[a], 0.0f, 1.0f); }\n  }\n  return r;\n}"
+helper _w_nsc_d_t "fn _w_nsc_d_t(t: texture_depth_2d_array, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> f32 {\n  let n = i32(textureDimensions(t, l).x);\n  let w = vec2<i32>(_w_wrapc(i.x, n, _w_nsc_mode(st, 0u)), _w_wrapc(i.y, n, _w_nsc_mode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return _w_cmpf(rf, st.border.x, (st.p.w >> 10u) & 7i); }\n  return _w_cmpf(rf, textureLoad(t, w, ly, l), (st.p.w >> 10u) & 7i);\n}"
+helper _w_nsc_d_l "fn _w_nsc_d_l(t: texture_depth_2d_array, uv: vec2<f32>, ly: i32, l: i32, lin: bool, rf: f32, st: _WSmpState) -> f32 {\n  let u = uv * f32(textureDimensions(t, l).x);\n  if (!lin) { return _w_nsc_d_t(t, _w_nsc_near(u, i32(textureDimensions(t, l).x), st), ly, l, rf, st); }\n  let b = u - vec2<f32>(0.5f);\n  let i0 = vec2<i32>(floor(b));\n  let f = b - floor(b);\n  return mix(mix(_w_nsc_d_t(t, i0 + vec2<i32>(0i, 0i), ly, l, rf, st), _w_nsc_d_t(t, i0 + vec2<i32>(1i, 0i), ly, l, rf, st), f.x), mix(_w_nsc_d_t(t, i0 + vec2<i32>(0i, 1i), ly, l, rf, st), _w_nsc_d_t(t, i0 + vec2<i32>(1i, 1i), ly, l, rf, st), f.x), f.y);\n}"
+helper _w_nsc_d "fn _w_nsc_d(t: texture_depth_2d_array, d: vec3<f32>, layer: i32, lambda: f32, rf: f32, st: _WSmpState) -> f32 {\n  let fc = _w_cubeuv(d);\n  let ly = i32(fc.z) + 6i * clamp(layer, 0i, max(i32(textureNumLayers(t)) / 6i - 1i, 0i));\n  let uv = _w_nsc_uv(fc.xy, st);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_nsc_d_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_nsc_d_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, rf, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_nsc_d_l(t, uv, ly, d0, minLin, rf, st);\n  if (lc == floor(lc)) { return a; }\n  return mix(a, _w_nsc_d_l(t, uv, ly, min(d0 + 1i, nl - 1i), minLin, rf, st), lc - floor(lc));\n}"
+helper _w_nsg_d "fn _w_nsg_d(t: texture_depth_2d_array, d: vec3<f32>, layer: i32, c: i32, rf: f32, st: _WSmpState) -> vec4<f32> {\n  let fc = _w_cubeuv(d);\n  let ly = i32(fc.z) + 6i * clamp(layer, 0i, max(i32(textureNumLayers(t)) / 6i - 1i, 0i));\n  let uv = _w_nsc_uv(fc.xy, st);\n  let l = 0i;\n  let i0 = vec2<i32>(floor(uv * f32(textureDimensions(t, 0).x) - vec2<f32>(0.5f)));\n  return vec4<f32>(_w_nsc_d_t(t, i0 + vec2<i32>(0i, 1i), ly, l, rf, st), _w_nsc_d_t(t, i0 + vec2<i32>(1i, 1i), ly, l, rf, st), _w_nsc_d_t(t, i0 + vec2<i32>(1i, 0i), ly, l, rf, st), _w_nsc_d_t(t, i0 + vec2<i32>(0i, 0i), ly, l, rf, st));\n}"
+=== bts1
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_rmix "fn _w_rmix(a: vec4<f32>, b: vec4<f32>, f: f32, st: _WSmpState) -> vec4<f32> {\n  let m = (st.p.w >> 13u) & 3i;\n  if (m == 0i) { return mix(a, b, f); }\n  if (f <= 0.0f) { return a; }\n  if (f >= 1.0f) { return b; }\n  return select(max(a, b), min(a, b), m == 1i);\n}"
+helper _w_bts1_t "fn _w_bts1_t(t: texture_2d<f32>, b: texture_2d_array<f32>, i: vec2<i32>, l: i32, st: _WSmpState) -> vec4<f32> {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  var w = vec2<i32>(i.x, 0i);\n  var edge = false;\n  for (var a = 0u; a < 1u; a++) {\n    let m = (st.p.w >> (2u * a)) & 3i;\n    if ((st.p.y & (16i << a)) != 0i || m == 3i) {\n      if (i[a] < -1i || i[a] > sz[a]) { return st.border; }\n      w[a] = i[a];\n      edge = edge || i[a] == -1i || i[a] == sz[a];\n    } else {\n      w[a] = _w_wrapc(i[a], sz[a], _w_wmode(st, a));\n    }\n  }\n  if (edge) {\n    if ((st.p.y & 1024i) == 0i) { return st.border; }\n    return textureLoad(b, w + vec2<i32>(1i, 0i), l, 0i);\n  }\n  return textureLoad(t, w, l);\n}"
+helper _w_bts1_l "fn _w_bts1_l(t: texture_2d<f32>, b: texture_2d_array<f32>, uv: vec2<f32>, l: i32, lin: bool, off: vec2<i32>, st: _WSmpState) -> vec4<f32> {\n  let sz = vec2<f32>(textureDimensions(t, l));\n  var u = uv * sz + vec2<f32>(off);\n  for (var a = 0u; a < 1u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { u[a] = clamp(u[a], 0.0f, select(sz[a], sz[a] - 0.5f, !lin)); }\n  }\n  for (var a = 0u; a < 1u; a++) {\n    if (((st.p.w >> (2u * a)) & 3i) == 3i) { u[a] = clamp(u[a], -0.5f, sz[a] + 0.5f); }\n  }\n  if (!lin) { return _w_bts1_t(t, b, vec2<i32>(floor(u)), l, st); }\n  let c = u - vec2<f32>(0.5f);\n  let i0 = vec2<i32>(floor(c));\n  let f = vec2<f32>(c.x - floor(c.x), 0.0f);\n  return _w_rmix(_w_rmix(_w_bts1_t(t, b, i0 + vec2<i32>(0i, 0i), l, st), _w_bts1_t(t, b, i0 + vec2<i32>(1i, 0i), l, st), f.x, st), _w_rmix(_w_bts1_t(t, b, i0 + vec2<i32>(0i, 1i), l, st), _w_bts1_t(t, b, i0 + vec2<i32>(1i, 1i), l, st), f.x, st), f.y, st);\n}"
+helper _w_bts1 "fn _w_bts1(t: texture_2d<f32>, b: texture_2d_array<f32>, uv: vec2<f32>, lambda: f32, off: vec2<i32>, st: _WSmpState) -> vec4<f32> {\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_bts1_l(t, b, uv, 0i, select(magLin, minLin, lam > c), off, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_bts1_l(t, b, uv, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_bts1_l(t, b, uv, d0, minLin, off, st);\n  if (lc == floor(lc)) { return a; }\n  return _w_rmix(a, _w_bts1_l(t, b, uv, min(d0 + 1i, nl - 1i), minLin, off, st), lc - floor(lc), st);\n}"
+=== bts2
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_rmix "fn _w_rmix(a: vec4<f32>, b: vec4<f32>, f: f32, st: _WSmpState) -> vec4<f32> {\n  let m = (st.p.w >> 13u) & 3i;\n  if (m == 0i) { return mix(a, b, f); }\n  if (f <= 0.0f) { return a; }\n  if (f >= 1.0f) { return b; }\n  return select(max(a, b), min(a, b), m == 1i);\n}"
+helper _w_bts2_t "fn _w_bts2_t(t: texture_2d<f32>, b: texture_2d_array<f32>, i: vec2<i32>, l: i32, st: _WSmpState) -> vec4<f32> {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  var w = vec2<i32>(i.x, 0i);\n  var edge = false;\n  for (var a = 0u; a < 2u; a++) {\n    let m = (st.p.w >> (2u * a)) & 3i;\n    if ((st.p.y & (16i << a)) != 0i || m == 3i) {\n      if (i[a] < -1i || i[a] > sz[a]) { return st.border; }\n      w[a] = i[a];\n      edge = edge || i[a] == -1i || i[a] == sz[a];\n    } else {\n      w[a] = _w_wrapc(i[a], sz[a], _w_wmode(st, a));\n    }\n  }\n  if (edge) {\n    if ((st.p.y & 1024i) == 0i) { return st.border; }\n    return textureLoad(b, w + vec2<i32>(1i, 1i), l, 0i);\n  }\n  return textureLoad(t, w, l);\n}"
+helper _w_bts2_l "fn _w_bts2_l(t: texture_2d<f32>, b: texture_2d_array<f32>, uv: vec2<f32>, l: i32, lin: bool, off: vec2<i32>, st: _WSmpState) -> vec4<f32> {\n  let sz = vec2<f32>(textureDimensions(t, l));\n  var u = uv * sz + vec2<f32>(off);\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { u[a] = clamp(u[a], 0.0f, select(sz[a], sz[a] - 0.5f, !lin)); }\n  }\n  for (var a = 0u; a < 2u; a++) {\n    if (((st.p.w >> (2u * a)) & 3i) == 3i) { u[a] = clamp(u[a], -0.5f, sz[a] + 0.5f); }\n  }\n  if (!lin) { return _w_bts2_t(t, b, vec2<i32>(floor(u)), l, st); }\n  let c = u - vec2<f32>(0.5f);\n  let i0 = vec2<i32>(floor(c));\n  let f = c - floor(c);\n  return _w_rmix(_w_rmix(_w_bts2_t(t, b, i0 + vec2<i32>(0i, 0i), l, st), _w_bts2_t(t, b, i0 + vec2<i32>(1i, 0i), l, st), f.x, st), _w_rmix(_w_bts2_t(t, b, i0 + vec2<i32>(0i, 1i), l, st), _w_bts2_t(t, b, i0 + vec2<i32>(1i, 1i), l, st), f.x, st), f.y, st);\n}"
+helper _w_bts2 "fn _w_bts2(t: texture_2d<f32>, b: texture_2d_array<f32>, uv: vec2<f32>, lambda: f32, off: vec2<i32>, st: _WSmpState) -> vec4<f32> {\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_bts2_l(t, b, uv, 0i, select(magLin, minLin, lam > c), off, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_bts2_l(t, b, uv, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_bts2_l(t, b, uv, d0, minLin, off, st);\n  if (lc == floor(lc)) { return a; }\n  return _w_rmix(a, _w_bts2_l(t, b, uv, min(d0 + 1i, nl - 1i), minLin, off, st), lc - floor(lc), st);\n}"
+=== btx_a1
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_rmix "fn _w_rmix(a: vec4<f32>, b: vec4<f32>, f: f32, st: _WSmpState) -> vec4<f32> {\n  let m = (st.p.w >> 13u) & 3i;\n  if (m == 0i) { return mix(a, b, f); }\n  if (f <= 0.0f) { return a; }\n  if (f >= 1.0f) { return b; }\n  return select(max(a, b), min(a, b), m == 1i);\n}"
+helper _w_btx_a1_t "fn _w_btx_a1_t(t: texture_2d_array<f32>, b: texture_2d_array<f32>, i: vec3<i32>, ly: i32, l: i32, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<i32>(vec2<i32>(textureDimensions(t, l)), 1i);\n  var w = vec3<i32>(0i);\n  var edge = false;\n  for (var a = 0u; a < 1u; a++) {\n    let m = (st.p.w >> (2u * a)) & 3i;\n    if ((st.p.y & (16i << a)) != 0i || m == 3i) {\n      if (i[a] < -1i || i[a] > sz[a]) { return st.border; }\n      w[a] = i[a];\n      edge = edge || i[a] == -1i || i[a] == sz[a];\n    } else {\n      w[a] = _w_wrapc(i[a], sz[a], _w_wmode(st, a));\n    }\n  }\n  if (edge) {\n    if ((st.p.y & 1024i) == 0i) { return st.border; }\n    return textureLoad(b, vec2<i32>(w.x + 1i, 0i), l * i32(textureNumLayers(t)) + ly, 0i);\n  }\n  return textureLoad(t, w.xy, ly, l);\n}"
+helper _w_btx_a1_l "fn _w_btx_a1_l(t: texture_2d_array<f32>, b: texture_2d_array<f32>, uv: vec3<f32>, ly: i32, l: i32, lin: bool, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<f32>(vec3<i32>(vec2<i32>(textureDimensions(t, l)), 1i));\n  var u = uv * sz + vec3<f32>(off);\n  for (var a = 0u; a < 1u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { u[a] = clamp(u[a], 0.0f, select(sz[a], sz[a] - 0.5f, !lin)); }\n  }\n  for (var a = 0u; a < 1u; a++) {\n    if (((st.p.w >> (2u * a)) & 3i) == 3i) { u[a] = clamp(u[a], -0.5f, sz[a] + 0.5f); }\n  }\n  if (!lin) { return _w_btx_a1_t(t, b, vec3<i32>(floor(u)), ly, l, st); }\n  let c = u - vec3<f32>(0.5f);\n  let i0 = vec3<i32>(floor(c));\n  var f = c - floor(c);\n  for (var a = 1u; a < 3u; a++) { f[a] = 0.0f; }\n  return _w_rmix(_w_rmix(_w_btx_a1_t(t, b, i0 + vec3<i32>(0i, 0i, 0i), ly, l, st), _w_btx_a1_t(t, b, i0 + vec3<i32>(1i, 0i, 0i), ly, l, st), f.x, st), _w_rmix(_w_btx_a1_t(t, b, i0 + vec3<i32>(0i, 1i, 0i), ly, l, st), _w_btx_a1_t(t, b, i0 + vec3<i32>(1i, 1i, 0i), ly, l, st), f.x, st), f.y, st);\n}"
+helper _w_btx_a1 "fn _w_btx_a1(t: texture_2d_array<f32>, b: texture_2d_array<f32>, c: vec4<f32>, lambda: f32, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let uv = vec3<f32>(c.x, 0.5f, 0.0f);\n  let ly = clamp(i32(floor(c.y + 0.5f)), 0i, i32(textureNumLayers(t)) - 1i);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let cc = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= cc || mip == 0i || nl <= 1i) { return _w_btx_a1_l(t, b, uv, ly, 0i, select(magLin, minLin, lam > cc), off, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_btx_a1_l(t, b, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_btx_a1_l(t, b, uv, ly, d0, minLin, off, st);\n  if (lc == floor(lc)) { return a; }\n  return _w_rmix(a, _w_btx_a1_l(t, b, uv, ly, min(d0 + 1i, nl - 1i), minLin, off, st), lc - floor(lc), st);\n}"
+=== btx_a2
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_rmix "fn _w_rmix(a: vec4<f32>, b: vec4<f32>, f: f32, st: _WSmpState) -> vec4<f32> {\n  let m = (st.p.w >> 13u) & 3i;\n  if (m == 0i) { return mix(a, b, f); }\n  if (f <= 0.0f) { return a; }\n  if (f >= 1.0f) { return b; }\n  return select(max(a, b), min(a, b), m == 1i);\n}"
+helper _w_btx_a2_t "fn _w_btx_a2_t(t: texture_2d_array<f32>, b: texture_2d_array<f32>, i: vec3<i32>, ly: i32, l: i32, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<i32>(vec2<i32>(textureDimensions(t, l)), 1i);\n  var w = vec3<i32>(0i);\n  var edge = false;\n  for (var a = 0u; a < 2u; a++) {\n    let m = (st.p.w >> (2u * a)) & 3i;\n    if ((st.p.y & (16i << a)) != 0i || m == 3i) {\n      if (i[a] < -1i || i[a] > sz[a]) { return st.border; }\n      w[a] = i[a];\n      edge = edge || i[a] == -1i || i[a] == sz[a];\n    } else {\n      w[a] = _w_wrapc(i[a], sz[a], _w_wmode(st, a));\n    }\n  }\n  if (edge) {\n    if ((st.p.y & 1024i) == 0i) { return st.border; }\n    return textureLoad(b, vec2<i32>(w.x + 1i, w.y + 1i), l * i32(textureNumLayers(t)) + ly, 0i);\n  }\n  return textureLoad(t, w.xy, ly, l);\n}"
+helper _w_btx_a2_l "fn _w_btx_a2_l(t: texture_2d_array<f32>, b: texture_2d_array<f32>, uv: vec3<f32>, ly: i32, l: i32, lin: bool, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<f32>(vec3<i32>(vec2<i32>(textureDimensions(t, l)), 1i));\n  var u = uv * sz + vec3<f32>(off);\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { u[a] = clamp(u[a], 0.0f, select(sz[a], sz[a] - 0.5f, !lin)); }\n  }\n  for (var a = 0u; a < 2u; a++) {\n    if (((st.p.w >> (2u * a)) & 3i) == 3i) { u[a] = clamp(u[a], -0.5f, sz[a] + 0.5f); }\n  }\n  if (!lin) { return _w_btx_a2_t(t, b, vec3<i32>(floor(u)), ly, l, st); }\n  let c = u - vec3<f32>(0.5f);\n  let i0 = vec3<i32>(floor(c));\n  var f = c - floor(c);\n  for (var a = 2u; a < 3u; a++) { f[a] = 0.0f; }\n  return _w_rmix(_w_rmix(_w_btx_a2_t(t, b, i0 + vec3<i32>(0i, 0i, 0i), ly, l, st), _w_btx_a2_t(t, b, i0 + vec3<i32>(1i, 0i, 0i), ly, l, st), f.x, st), _w_rmix(_w_btx_a2_t(t, b, i0 + vec3<i32>(0i, 1i, 0i), ly, l, st), _w_btx_a2_t(t, b, i0 + vec3<i32>(1i, 1i, 0i), ly, l, st), f.x, st), f.y, st);\n}"
+helper _w_btx_a2 "fn _w_btx_a2(t: texture_2d_array<f32>, b: texture_2d_array<f32>, c: vec4<f32>, lambda: f32, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let uv = vec3<f32>(c.x, c.y, 0.0f);\n  let ly = clamp(i32(floor(c.z + 0.5f)), 0i, i32(textureNumLayers(t)) - 1i);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let cc = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= cc || mip == 0i || nl <= 1i) { return _w_btx_a2_l(t, b, uv, ly, 0i, select(magLin, minLin, lam > cc), off, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_btx_a2_l(t, b, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_btx_a2_l(t, b, uv, ly, d0, minLin, off, st);\n  if (lc == floor(lc)) { return a; }\n  return _w_rmix(a, _w_btx_a2_l(t, b, uv, ly, min(d0 + 1i, nl - 1i), minLin, off, st), lc - floor(lc), st);\n}"
+=== btx_3
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_rmix "fn _w_rmix(a: vec4<f32>, b: vec4<f32>, f: f32, st: _WSmpState) -> vec4<f32> {\n  let m = (st.p.w >> 13u) & 3i;\n  if (m == 0i) { return mix(a, b, f); }\n  if (f <= 0.0f) { return a; }\n  if (f >= 1.0f) { return b; }\n  return select(max(a, b), min(a, b), m == 1i);\n}"
+helper _w_btx_3_t "fn _w_btx_3_t(t: texture_3d<f32>, b: texture_2d_array<f32>, i: vec3<i32>, ly: i32, l: i32, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<i32>(textureDimensions(t, l));\n  var w = vec3<i32>(0i);\n  var edge = false;\n  for (var a = 0u; a < 3u; a++) {\n    let m = (st.p.w >> (2u * a)) & 3i;\n    if ((st.p.y & (16i << a)) != 0i || m == 3i) {\n      if (i[a] < -1i || i[a] > sz[a]) { return st.border; }\n      w[a] = i[a];\n      edge = edge || i[a] == -1i || i[a] == sz[a];\n    } else {\n      w[a] = _w_wrapc(i[a], sz[a], _w_wmode(st, a));\n    }\n  }\n  if (edge) {\n    if ((st.p.y & 1024i) == 0i) { return st.border; }\n    return textureLoad(b, vec2<i32>(w.x + 1i, w.y + 1i), l * (i32(textureDimensions(t, 0).z) + 2i) + w.z + 1i, 0i);\n  }\n  return textureLoad(t, w, l);\n}"
+helper _w_btx_3_l "fn _w_btx_3_l(t: texture_3d<f32>, b: texture_2d_array<f32>, uv: vec3<f32>, ly: i32, l: i32, lin: bool, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<f32>(vec3<i32>(textureDimensions(t, l)));\n  var u = uv * sz + vec3<f32>(off);\n  for (var a = 0u; a < 3u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { u[a] = clamp(u[a], 0.0f, select(sz[a], sz[a] - 0.5f, !lin)); }\n  }\n  for (var a = 0u; a < 3u; a++) {\n    if (((st.p.w >> (2u * a)) & 3i) == 3i) { u[a] = clamp(u[a], -0.5f, sz[a] + 0.5f); }\n  }\n  if (!lin) { return _w_btx_3_t(t, b, vec3<i32>(floor(u)), ly, l, st); }\n  let c = u - vec3<f32>(0.5f);\n  let i0 = vec3<i32>(floor(c));\n  var f = c - floor(c);\n  for (var a = 3u; a < 3u; a++) { f[a] = 0.0f; }\n  return _w_rmix(_w_rmix(_w_rmix(_w_btx_3_t(t, b, i0 + vec3<i32>(0i, 0i, 0i), ly, l, st), _w_btx_3_t(t, b, i0 + vec3<i32>(1i, 0i, 0i), ly, l, st), f.x, st), _w_rmix(_w_btx_3_t(t, b, i0 + vec3<i32>(0i, 1i, 0i), ly, l, st), _w_btx_3_t(t, b, i0 + vec3<i32>(1i, 1i, 0i), ly, l, st), f.x, st), f.y, st), _w_rmix(_w_rmix(_w_btx_3_t(t, b, i0 + vec3<i32>(0i, 0i, 1i), ly, l, st), _w_btx_3_t(t, b, i0 + vec3<i32>(1i, 0i, 1i), ly, l, st), f.x, st), _w_rmix(_w_btx_3_t(t, b, i0 + vec3<i32>(0i, 1i, 1i), ly, l, st), _w_btx_3_t(t, b, i0 + vec3<i32>(1i, 1i, 1i), ly, l, st), f.x, st), f.y, st), f.z, st);\n}"
+helper _w_btx_3 "fn _w_btx_3(t: texture_3d<f32>, b: texture_2d_array<f32>, c: vec4<f32>, lambda: f32, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let uv = c.xyz;\n  let ly = 0i;\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let cc = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= cc || mip == 0i || nl <= 1i) { return _w_btx_3_l(t, b, uv, ly, 0i, select(magLin, minLin, lam > cc), off, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_btx_3_l(t, b, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_btx_3_l(t, b, uv, ly, d0, minLin, off, st);\n  if (lc == floor(lc)) { return a; }\n  return _w_rmix(a, _w_btx_3_l(t, b, uv, ly, min(d0 + 1i, nl - 1i), minLin, off, st), lc - floor(lc), st);\n}"
+=== btx_c
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_rmix "fn _w_rmix(a: vec4<f32>, b: vec4<f32>, f: f32, st: _WSmpState) -> vec4<f32> {\n  let m = (st.p.w >> 13u) & 3i;\n  if (m == 0i) { return mix(a, b, f); }\n  if (f <= 0.0f) { return a; }\n  if (f >= 1.0f) { return b; }\n  return select(max(a, b), min(a, b), m == 1i);\n}"
+helper _w_cubeuv "fn _w_cubeuv(d: vec3<f32>) -> vec3<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var face: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = a.x;\n    if (d.x > 0.0f) { face = 0.0f; sc = -d.z; tc = -d.y; } else { face = 1.0f; sc = d.z; tc = -d.y; }\n  } else if (a.y >= a.z) {\n    ma = a.y;\n    if (d.y > 0.0f) { face = 2.0f; sc = d.x; tc = d.z; } else { face = 3.0f; sc = d.x; tc = -d.z; }\n  } else {\n    ma = a.z;\n    if (d.z > 0.0f) { face = 4.0f; sc = d.x; tc = -d.y; } else { face = 5.0f; sc = -d.x; tc = -d.y; }\n  }\n  // A zero direction (undefined in GL) reads the center of the selected face, as hardware does, not NaN.\n  if (ma == 0.0f) { ma = 1.0f; }\n  return vec3<f32>((sc / ma + 1.0f) * 0.5f, (tc / ma + 1.0f) * 0.5f, face);\n}"
+helper _w_btx_c_t "fn _w_btx_c_t(t: texture_2d_array<f32>, b: texture_2d_array<f32>, i: vec3<i32>, ly: i32, l: i32, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<i32>(vec2<i32>(textureDimensions(t, l)), 1i);\n  var w = vec3<i32>(0i);\n  var edge = false;\n  for (var a = 0u; a < 2u; a++) {\n    let m = (st.p.w >> (2u * a)) & 3i;\n    if ((st.p.y & (16i << a)) != 0i || m == 3i) {\n      if (i[a] < -1i || i[a] > sz[a]) { return st.border; }\n      w[a] = i[a];\n      edge = edge || i[a] == -1i || i[a] == sz[a];\n    } else {\n      w[a] = _w_wrapc(i[a], sz[a], _w_wmode(st, a));\n    }\n  }\n  if (edge) {\n    if ((st.p.y & 1024i) == 0i) { return st.border; }\n    return textureLoad(b, vec2<i32>(w.x + 1i, w.y + 1i), l * 6i + ly, 0i);\n  }\n  return textureLoad(t, w.xy, ly, l);\n}"
+helper _w_btx_c_l "fn _w_btx_c_l(t: texture_2d_array<f32>, b: texture_2d_array<f32>, uv: vec3<f32>, ly: i32, l: i32, lin: bool, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let sz = vec3<f32>(vec3<i32>(vec2<i32>(textureDimensions(t, l)), 1i));\n  var u = uv * sz + vec3<f32>(off);\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) { u[a] = clamp(u[a], 0.0f, select(sz[a], sz[a] - 0.5f, !lin)); }\n  }\n  for (var a = 0u; a < 2u; a++) {\n    if (((st.p.w >> (2u * a)) & 3i) == 3i) { u[a] = clamp(u[a], -0.5f, sz[a] + 0.5f); }\n  }\n  if (!lin) { return _w_btx_c_t(t, b, vec3<i32>(floor(u)), ly, l, st); }\n  let c = u - vec3<f32>(0.5f);\n  let i0 = vec3<i32>(floor(c));\n  var f = c - floor(c);\n  for (var a = 2u; a < 3u; a++) { f[a] = 0.0f; }\n  return _w_rmix(_w_rmix(_w_btx_c_t(t, b, i0 + vec3<i32>(0i, 0i, 0i), ly, l, st), _w_btx_c_t(t, b, i0 + vec3<i32>(1i, 0i, 0i), ly, l, st), f.x, st), _w_rmix(_w_btx_c_t(t, b, i0 + vec3<i32>(0i, 1i, 0i), ly, l, st), _w_btx_c_t(t, b, i0 + vec3<i32>(1i, 1i, 0i), ly, l, st), f.x, st), f.y, st);\n}"
+helper _w_btx_c "fn _w_btx_c(t: texture_2d_array<f32>, b: texture_2d_array<f32>, c: vec4<f32>, lambda: f32, off: vec3<i32>, st: _WSmpState) -> vec4<f32> {\n  let fc = _w_cubeuv(c.xyz);\n  let uv = vec3<f32>(fc.xy, 0.0f);\n  let ly = i32(fc.z);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let cc = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= cc || mip == 0i || nl <= 1i) { return _w_btx_c_l(t, b, uv, ly, 0i, select(magLin, minLin, lam > cc), off, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_btx_c_l(t, b, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_btx_c_l(t, b, uv, ly, d0, minLin, off, st);\n  if (lc == floor(lc)) { return a; }\n  return _w_rmix(a, _w_btx_c_l(t, b, uv, ly, min(d0 + 1i, nl - 1i), minLin, off, st), lc - floor(lc), st);\n}"
+=== gather_2d_f
+ret "_w_gath_2d_f"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_gath_2d_f_t "fn _w_gath_2d_f_t(t: texture_2d<f32>, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> f32 {\n  let sz = vec2<i32>(textureDimensions(t, 0));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return f32(st.border[c]); }\n  let v = textureLoad(t, w, 0);\n  return v[c];\n}"
+helper _w_gath_2d_f "fn _w_gath_2d_f(t: texture_2d<f32>, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st0: _WSmpState) -> vec4<f32> {\n  var st = st0;\n  var i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  if ((st.p.y & 48i) != 0i) {\n    let sz = vec2<f32>(vec2<i32>(textureDimensions(t, 0)));\n    let u = uv * sz + vec2<f32>(off);\n    for (var a = 0u; a < 2u; a++) {\n      if ((st.p.y & (16i << a)) != 0i) {\n        i0[a] = i32(floor(clamp(u[a], 0.0f, sz[a]) - 0.5f));\n        st.p.w = st.p.w | (3i << (2u * a));\n      }\n    }\n  }\n  return vec4<f32>(_w_gath_2d_f_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_2d_f_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_2d_f_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_2d_f_t(t, i0, ly, c, rf, st));\n}"
+=== gather_2d_d
+ret "_w_gath_2d_d"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cmpf "fn _w_cmpf(r: f32, d: f32, f: i32) -> f32 {\n  var b = true;\n  switch f {\n    case 0: { b = false; }\n    case 1: { b = r < d; }\n    case 2: { b = r == d; }\n    case 3: { b = r <= d; }\n    case 4: { b = r > d; }\n    case 5: { b = r != d; }\n    case 6: { b = r >= d; }\n    default: {}\n  }\n  return select(0.0f, 1.0f, b);\n}"
+helper _w_gath_2d_d_t "fn _w_gath_2d_d_t(t: texture_depth_2d, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> f32 {\n  let sz = vec2<i32>(textureDimensions(t, 0));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return _w_cmpf(rf, st.border.x, (st.p.w >> 10u) & 7i); }\n  let v = textureLoad(t, w, 0);\n  return _w_cmpf(rf, v, (st.p.w >> 10u) & 7i);\n}"
+helper _w_gath_2d_d "fn _w_gath_2d_d(t: texture_depth_2d, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st0: _WSmpState) -> vec4<f32> {\n  var st = st0;\n  var i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  if ((st.p.y & 48i) != 0i) {\n    let sz = vec2<f32>(vec2<i32>(textureDimensions(t, 0)));\n    let u = uv * sz + vec2<f32>(off);\n    for (var a = 0u; a < 2u; a++) {\n      if ((st.p.y & (16i << a)) != 0i) {\n        i0[a] = i32(floor(clamp(u[a], 0.0f, sz[a]) - 0.5f));\n        st.p.w = st.p.w | (3i << (2u * a));\n      }\n    }\n  }\n  return vec4<f32>(_w_gath_2d_d_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_2d_d_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_2d_d_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_2d_d_t(t, i0, ly, c, rf, st));\n}"
+=== gather_2da_f
+ret "_w_gath_2da_f"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_gath_2da_f_t "fn _w_gath_2da_f_t(t: texture_2d_array<f32>, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> f32 {\n  let sz = vec2<i32>(textureDimensions(t, 0));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return f32(st.border[c]); }\n  let v = textureLoad(t, w, clamp(ly, 0i, i32(textureNumLayers(t)) - 1i), 0);\n  return v[c];\n}"
+helper _w_gath_2da_f "fn _w_gath_2da_f(t: texture_2d_array<f32>, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st0: _WSmpState) -> vec4<f32> {\n  var st = st0;\n  var i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  if ((st.p.y & 48i) != 0i) {\n    let sz = vec2<f32>(vec2<i32>(textureDimensions(t, 0)));\n    let u = uv * sz + vec2<f32>(off);\n    for (var a = 0u; a < 2u; a++) {\n      if ((st.p.y & (16i << a)) != 0i) {\n        i0[a] = i32(floor(clamp(u[a], 0.0f, sz[a]) - 0.5f));\n        st.p.w = st.p.w | (3i << (2u * a));\n      }\n    }\n  }\n  return vec4<f32>(_w_gath_2da_f_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_2da_f_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_2da_f_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_2da_f_t(t, i0, ly, c, rf, st));\n}"
+=== gather_2da_d
+ret "_w_gath_2da_d"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cmpf "fn _w_cmpf(r: f32, d: f32, f: i32) -> f32 {\n  var b = true;\n  switch f {\n    case 0: { b = false; }\n    case 1: { b = r < d; }\n    case 2: { b = r == d; }\n    case 3: { b = r <= d; }\n    case 4: { b = r > d; }\n    case 5: { b = r != d; }\n    case 6: { b = r >= d; }\n    default: {}\n  }\n  return select(0.0f, 1.0f, b);\n}"
+helper _w_gath_2da_d_t "fn _w_gath_2da_d_t(t: texture_depth_2d_array, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> f32 {\n  let sz = vec2<i32>(textureDimensions(t, 0));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return _w_cmpf(rf, st.border.x, (st.p.w >> 10u) & 7i); }\n  let v = textureLoad(t, w, clamp(ly, 0i, i32(textureNumLayers(t)) - 1i), 0);\n  return _w_cmpf(rf, v, (st.p.w >> 10u) & 7i);\n}"
+helper _w_gath_2da_d "fn _w_gath_2da_d(t: texture_depth_2d_array, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st0: _WSmpState) -> vec4<f32> {\n  var st = st0;\n  var i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  if ((st.p.y & 48i) != 0i) {\n    let sz = vec2<f32>(vec2<i32>(textureDimensions(t, 0)));\n    let u = uv * sz + vec2<f32>(off);\n    for (var a = 0u; a < 2u; a++) {\n      if ((st.p.y & (16i << a)) != 0i) {\n        i0[a] = i32(floor(clamp(u[a], 0.0f, sz[a]) - 0.5f));\n        st.p.w = st.p.w | (3i << (2u * a));\n      }\n    }\n  }\n  return vec4<f32>(_w_gath_2da_d_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_2da_d_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_2da_d_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_2da_d_t(t, i0, ly, c, rf, st));\n}"
+=== gather_cube_i
+ret "_w_gath_cube_i"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cubeuv "fn _w_cubeuv(d: vec3<f32>) -> vec3<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var face: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = a.x;\n    if (d.x > 0.0f) { face = 0.0f; sc = -d.z; tc = -d.y; } else { face = 1.0f; sc = d.z; tc = -d.y; }\n  } else if (a.y >= a.z) {\n    ma = a.y;\n    if (d.y > 0.0f) { face = 2.0f; sc = d.x; tc = d.z; } else { face = 3.0f; sc = d.x; tc = -d.z; }\n  } else {\n    ma = a.z;\n    if (d.z > 0.0f) { face = 4.0f; sc = d.x; tc = -d.y; } else { face = 5.0f; sc = -d.x; tc = -d.y; }\n  }\n  // A zero direction (undefined in GL) reads the center of the selected face, as hardware does, not NaN.\n  if (ma == 0.0f) { ma = 1.0f; }\n  return vec3<f32>((sc / ma + 1.0f) * 0.5f, (tc / ma + 1.0f) * 0.5f, face);\n}"
+helper _w_cubedir "fn _w_cubedir(f: i32, s: f32, t: f32) -> vec3<f32> {\n  switch (f) {\n    case 0i: { return vec3<f32>(1.0f, -t, -s); }\n    case 1i: { return vec3<f32>(-1.0f, -t, s); }\n    case 2i: { return vec3<f32>(s, 1.0f, t); }\n    case 3i: { return vec3<f32>(s, -1.0f, -t); }\n    case 4i: { return vec3<f32>(s, -t, 1.0f); }\n    default: { return vec3<f32>(-s, -t, -1.0f); }\n  }\n}"
+helper _w_gath_cube_i_t "fn _w_gath_cube_i_t(t: texture_2d_array<i32>, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> i32 {\n  let n = i32(textureDimensions(t, 0).x);\n  var w = i;\n  var l = clamp(ly, 0i, i32(textureNumLayers(t)) - 1i);\n  if (any(i < vec2<i32>(0i)) || any(i >= vec2<i32>(n))) {\n    let face = l % 6i;\n    let uv = (vec2<f32>(i) + vec2<f32>(0.5f)) / f32(n) * 2.0f - vec2<f32>(1.0f);\n    let p = _w_cubeuv(_w_cubedir(face, uv.x, uv.y));\n    w = clamp(vec2<i32>(floor(p.xy * f32(n))), vec2<i32>(0i), vec2<i32>(n - 1i));\n    l = l - face + i32(p.z);\n  }\n  let v = textureLoad(t, w, l, 0);\n  return v[c];\n}"
+helper _w_gath_cube_i "fn _w_gath_cube_i(t: texture_2d_array<i32>, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  return vec4<i32>(_w_gath_cube_i_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_cube_i_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_cube_i_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_cube_i_t(t, i0, ly, c, rf, st));\n}"
+=== gather_cubea_u
+ret "_w_gath_cube_u"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cubeuv "fn _w_cubeuv(d: vec3<f32>) -> vec3<f32> {\n  let a = abs(d);\n  var sc: f32; var tc: f32; var ma: f32; var face: f32;\n  if (a.x >= a.y && a.x >= a.z) {\n    ma = a.x;\n    if (d.x > 0.0f) { face = 0.0f; sc = -d.z; tc = -d.y; } else { face = 1.0f; sc = d.z; tc = -d.y; }\n  } else if (a.y >= a.z) {\n    ma = a.y;\n    if (d.y > 0.0f) { face = 2.0f; sc = d.x; tc = d.z; } else { face = 3.0f; sc = d.x; tc = -d.z; }\n  } else {\n    ma = a.z;\n    if (d.z > 0.0f) { face = 4.0f; sc = d.x; tc = -d.y; } else { face = 5.0f; sc = -d.x; tc = -d.y; }\n  }\n  // A zero direction (undefined in GL) reads the center of the selected face, as hardware does, not NaN.\n  if (ma == 0.0f) { ma = 1.0f; }\n  return vec3<f32>((sc / ma + 1.0f) * 0.5f, (tc / ma + 1.0f) * 0.5f, face);\n}"
+helper _w_cubedir "fn _w_cubedir(f: i32, s: f32, t: f32) -> vec3<f32> {\n  switch (f) {\n    case 0i: { return vec3<f32>(1.0f, -t, -s); }\n    case 1i: { return vec3<f32>(-1.0f, -t, s); }\n    case 2i: { return vec3<f32>(s, 1.0f, t); }\n    case 3i: { return vec3<f32>(s, -1.0f, -t); }\n    case 4i: { return vec3<f32>(s, -t, 1.0f); }\n    default: { return vec3<f32>(-s, -t, -1.0f); }\n  }\n}"
+helper _w_gath_cube_u_t "fn _w_gath_cube_u_t(t: texture_2d_array<u32>, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> u32 {\n  let n = i32(textureDimensions(t, 0).x);\n  var w = i;\n  var l = clamp(ly, 0i, i32(textureNumLayers(t)) - 1i);\n  if (any(i < vec2<i32>(0i)) || any(i >= vec2<i32>(n))) {\n    let face = l % 6i;\n    let uv = (vec2<f32>(i) + vec2<f32>(0.5f)) / f32(n) * 2.0f - vec2<f32>(1.0f);\n    let p = _w_cubeuv(_w_cubedir(face, uv.x, uv.y));\n    w = clamp(vec2<i32>(floor(p.xy * f32(n))), vec2<i32>(0i), vec2<i32>(n - 1i));\n    l = l - face + i32(p.z);\n  }\n  let v = textureLoad(t, w, l, 0);\n  return v[c];\n}"
+helper _w_gath_cube_u "fn _w_gath_cube_u(t: texture_2d_array<u32>, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  return vec4<u32>(_w_gath_cube_u_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_cube_u_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_cube_u_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_cube_u_t(t, i0, ly, c, rf, st));\n}"
+=== gather_2d_i
+ret "_w_gath_2d_i"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_gath_2d_i_t "fn _w_gath_2d_i_t(t: texture_2d<i32>, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> i32 {\n  let sz = vec2<i32>(textureDimensions(t, 0));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return i32(st.border[c]); }\n  let v = textureLoad(t, w, 0);\n  return v[c];\n}"
+helper _w_gath_2d_i "fn _w_gath_2d_i(t: texture_2d<i32>, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st0: _WSmpState) -> vec4<i32> {\n  var st = st0;\n  var i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  if ((st.p.y & 48i) != 0i) {\n    let sz = vec2<f32>(vec2<i32>(textureDimensions(t, 0)));\n    let u = uv * sz + vec2<f32>(off);\n    for (var a = 0u; a < 2u; a++) {\n      if ((st.p.y & (16i << a)) != 0i) {\n        i0[a] = i32(floor(clamp(u[a], 0.0f, sz[a]) - 0.5f));\n        st.p.w = st.p.w | (3i << (2u * a));\n      }\n    }\n  }\n  return vec4<i32>(_w_gath_2d_i_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_2d_i_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_2d_i_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_2d_i_t(t, i0, ly, c, rf, st));\n}"
+=== gather_2d_u
+ret "_w_gath_2d_u"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_gath_2d_u_t "fn _w_gath_2d_u_t(t: texture_2d<u32>, i: vec2<i32>, ly: i32, c: i32, rf: f32, st: _WSmpState) -> u32 {\n  let sz = vec2<i32>(textureDimensions(t, 0));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return u32(st.border[c]); }\n  let v = textureLoad(t, w, 0);\n  return v[c];\n}"
+helper _w_gath_2d_u "fn _w_gath_2d_u(t: texture_2d<u32>, uv: vec2<f32>, ly: i32, off: vec2<i32>, c: i32, rf: f32, st0: _WSmpState) -> vec4<u32> {\n  var st = st0;\n  var i0 = vec2<i32>(floor(uv * vec2<f32>(vec2<i32>(textureDimensions(t, 0))) - vec2<f32>(0.5f))) + off;\n  if ((st.p.y & 48i) != 0i) {\n    let sz = vec2<f32>(vec2<i32>(textureDimensions(t, 0)));\n    let u = uv * sz + vec2<f32>(off);\n    for (var a = 0u; a < 2u; a++) {\n      if ((st.p.y & (16i << a)) != 0i) {\n        i0[a] = i32(floor(clamp(u[a], 0.0f, sz[a]) - 0.5f));\n        st.p.w = st.p.w | (3i << (2u * a));\n      }\n    }\n  }\n  return vec4<u32>(_w_gath_2d_u_t(t, i0 + vec2<i32>(0i, 1i), ly, c, rf, st), _w_gath_2d_u_t(t, i0 + vec2<i32>(1i, 1i), ly, c, rf, st),\n    _w_gath_2d_u_t(t, i0 + vec2<i32>(1i, 0i), ly, c, rf, st), _w_gath_2d_u_t(t, i0, ly, c, rf, st));\n}"
+=== msmp_2d_i
+ret "_w_msmp_2d_i"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_msmp_2d_i_t "fn _w_msmp_2d_i_t(t: texture_2d<i32>, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return vec4<i32>(st.border); }\n  return textureLoad(t, w, l);\n}"
+helper _w_msmp_2d_i_l "fn _w_msmp_2d_i_l(t: texture_2d<i32>, uv: vec2<f32>, ly: i32, l: i32, lin: bool, off: vec2<i32>, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let u = uv * vec2<f32>(vec2<i32>(textureDimensions(t, l))) + vec2<f32>(off);\n  _ = lin;\n  return _w_msmp_2d_i_t(t, vec2<i32>(floor(u)), ly, l, rf, st);\n}"
+helper _w_msmp_2d_i "fn _w_msmp_2d_i(t: texture_2d<i32>, uv: vec2<f32>, layer: i32, lambda: f32, off: vec2<i32>, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let ly = layer;\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_msmp_2d_i_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), off, rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_msmp_2d_i_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, rf, st); }\n  return _w_msmp_2d_i_l(t, uv, ly, i32(floor(min(lam, q))), minLin, off, rf, st);\n}"
+=== msmp_2d_u
+ret "_w_msmp_2d_u"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_msmp_2d_u_t "fn _w_msmp_2d_u_t(t: texture_2d<u32>, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return vec4<u32>(st.border); }\n  return textureLoad(t, w, l);\n}"
+helper _w_msmp_2d_u_l "fn _w_msmp_2d_u_l(t: texture_2d<u32>, uv: vec2<f32>, ly: i32, l: i32, lin: bool, off: vec2<i32>, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let u = uv * vec2<f32>(vec2<i32>(textureDimensions(t, l))) + vec2<f32>(off);\n  _ = lin;\n  return _w_msmp_2d_u_t(t, vec2<i32>(floor(u)), ly, l, rf, st);\n}"
+helper _w_msmp_2d_u "fn _w_msmp_2d_u(t: texture_2d<u32>, uv: vec2<f32>, layer: i32, lambda: f32, off: vec2<i32>, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let ly = layer;\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_msmp_2d_u_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), off, rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_msmp_2d_u_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, rf, st); }\n  return _w_msmp_2d_u_l(t, uv, ly, i32(floor(min(lam, q))), minLin, off, rf, st);\n}"
+=== msmp_3d_u
+ret "_w_msmp_3d_u"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_msmp_3d_u_t "fn _w_msmp_3d_u_t(t: texture_3d<u32>, i: vec3<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let sz = vec3<i32>(textureDimensions(t, l));\n  let w = vec3<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)), _w_wrapc(i.z, sz.z, _w_wmode(st, 2u)));\n  if (any(w < vec3<i32>(0i))) { return vec4<u32>(st.border); }\n  return textureLoad(t, w, l);\n}"
+helper _w_msmp_3d_u_l "fn _w_msmp_3d_u_l(t: texture_3d<u32>, uv: vec3<f32>, ly: i32, l: i32, lin: bool, off: vec3<i32>, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let u = uv * vec3<f32>(vec3<i32>(textureDimensions(t, l))) + vec3<f32>(off);\n  _ = lin;\n  return _w_msmp_3d_u_t(t, vec3<i32>(floor(u)), ly, l, rf, st);\n}"
+helper _w_msmp_3d_u "fn _w_msmp_3d_u(t: texture_3d<u32>, uv: vec3<f32>, layer: i32, lambda: f32, off: vec3<i32>, rf: f32, st: _WSmpState) -> vec4<u32> {\n  let ly = layer;\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_msmp_3d_u_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), off, rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_msmp_3d_u_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, rf, st); }\n  return _w_msmp_3d_u_l(t, uv, ly, i32(floor(min(lam, q))), minLin, off, rf, st);\n}"
+=== msmp_2da_i
+ret "_w_msmp_2da_i"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_msmp_2da_i_t "fn _w_msmp_2da_i_t(t: texture_2d_array<i32>, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return vec4<i32>(st.border); }\n  return textureLoad(t, w, clamp(ly, 0i, i32(textureNumLayers(t)) - 1i), l);\n}"
+helper _w_msmp_2da_i_l "fn _w_msmp_2da_i_l(t: texture_2d_array<i32>, uv: vec2<f32>, ly: i32, l: i32, lin: bool, off: vec2<i32>, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let u = uv * vec2<f32>(vec2<i32>(textureDimensions(t, l))) + vec2<f32>(off);\n  _ = lin;\n  return _w_msmp_2da_i_t(t, vec2<i32>(floor(u)), ly, l, rf, st);\n}"
+helper _w_msmp_2da_i "fn _w_msmp_2da_i(t: texture_2d_array<i32>, uv: vec2<f32>, layer: i32, lambda: f32, off: vec2<i32>, rf: f32, st: _WSmpState) -> vec4<i32> {\n  let ly = clamp(layer, 0i, i32(textureNumLayers(t)) - 1i);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_msmp_2da_i_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), off, rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_msmp_2da_i_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, rf, st); }\n  return _w_msmp_2da_i_l(t, uv, ly, i32(floor(min(lam, q))), minLin, off, rf, st);\n}"
+=== msmp_2d_sh
+ret "_w_msmp_2d_f"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cmpf "fn _w_cmpf(r: f32, d: f32, f: i32) -> f32 {\n  var b = true;\n  switch f {\n    case 0: { b = false; }\n    case 1: { b = r < d; }\n    case 2: { b = r == d; }\n    case 3: { b = r <= d; }\n    case 4: { b = r > d; }\n    case 5: { b = r != d; }\n    case 6: { b = r >= d; }\n    default: {}\n  }\n  return select(0.0f, 1.0f, b);\n}"
+helper _w_msmp_2d_f_t "fn _w_msmp_2d_f_t(t: texture_depth_2d, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> f32 {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return _w_cmpf(rf, st.border.x, (st.p.w >> 10u) & 7i); }\n  return _w_cmpf(rf, textureLoad(t, w, l), (st.p.w >> 10u) & 7i);\n}"
+helper _w_msmp_2d_f_l "fn _w_msmp_2d_f_l(t: texture_depth_2d, uv: vec2<f32>, ly: i32, l: i32, lin: bool, off: vec2<i32>, rf: f32, st0: _WSmpState) -> f32 {\n  var st = st0;\n  let sz = vec2<f32>(vec2<i32>(textureDimensions(t, l)));\n  var u = uv * sz + vec2<f32>(off);\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) {\n      u[a] = clamp(u[a], 0.0f, sz[a]);\n      if (lin) { st.p.w = st.p.w | (3i << (2u * a)); }\n    }\n  }\n  if (!lin) { return _w_msmp_2d_f_t(t, vec2<i32>(floor(u)), ly, l, rf, st); }\n  let b = u - vec2<f32>(0.5f);\n  let i0 = vec2<i32>(floor(b));\n  let f = b - floor(b);\n  return mix(mix(_w_msmp_2d_f_t(t, i0 + vec2<i32>(0i, 0i), ly, l, rf, st), _w_msmp_2d_f_t(t, i0 + vec2<i32>(1i, 0i), ly, l, rf, st), f.x), mix(_w_msmp_2d_f_t(t, i0 + vec2<i32>(0i, 1i), ly, l, rf, st), _w_msmp_2d_f_t(t, i0 + vec2<i32>(1i, 1i), ly, l, rf, st), f.x), f.y);\n}"
+helper _w_msmp_2d_f "fn _w_msmp_2d_f(t: texture_depth_2d, uv: vec2<f32>, layer: i32, lambda: f32, off: vec2<i32>, rf: f32, st: _WSmpState) -> f32 {\n  let ly = layer;\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_msmp_2d_f_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), off, rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_msmp_2d_f_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, rf, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_msmp_2d_f_l(t, uv, ly, d0, minLin, off, rf, st);\n  if (lc == floor(lc)) { return a; }\n  return mix(a, _w_msmp_2d_f_l(t, uv, ly, min(d0 + 1i, nl - 1i), minLin, off, rf, st), lc - floor(lc));\n}"
+=== msmp_2da_sh
+ret "_w_msmp_2da_f"
+helper _w_wmode "fn _w_wmode(st: _WSmpState, a: u32) -> i32 {\n  if ((st.p.y & (128i << a)) != 0i) { return 4i; }\n  return (st.p.w >> (2u * a)) & 3i;\n}"
+helper _w_wrapc "fn _w_wrapc(i: i32, n: i32, m: i32) -> i32 {\n  switch m {\n    case 1: { return clamp(i, 0i, n - 1i); }\n    case 4: { return min(select(i, -1i - i, i < 0i), n - 1i); }\n    case 2: { let n2 = 2i * n; let t = ((i % n2) + n2) % n2; return select(n2 - 1i - t, t, t < n); }\n    case 3: { return select(-1i, i, i >= 0i && i < n); }\n    default: { return ((i % n) + n) % n; }\n  }\n}"
+helper _w_cmpf "fn _w_cmpf(r: f32, d: f32, f: i32) -> f32 {\n  var b = true;\n  switch f {\n    case 0: { b = false; }\n    case 1: { b = r < d; }\n    case 2: { b = r == d; }\n    case 3: { b = r <= d; }\n    case 4: { b = r > d; }\n    case 5: { b = r != d; }\n    case 6: { b = r >= d; }\n    default: {}\n  }\n  return select(0.0f, 1.0f, b);\n}"
+helper _w_msmp_2da_f_t "fn _w_msmp_2da_f_t(t: texture_depth_2d_array, i: vec2<i32>, ly: i32, l: i32, rf: f32, st: _WSmpState) -> f32 {\n  let sz = vec2<i32>(textureDimensions(t, l));\n  let w = vec2<i32>(_w_wrapc(i.x, sz.x, _w_wmode(st, 0u)), _w_wrapc(i.y, sz.y, _w_wmode(st, 1u)));\n  if (any(w < vec2<i32>(0i))) { return _w_cmpf(rf, st.border.x, (st.p.w >> 10u) & 7i); }\n  return _w_cmpf(rf, textureLoad(t, w, clamp(ly, 0i, i32(textureNumLayers(t)) - 1i), l), (st.p.w >> 10u) & 7i);\n}"
+helper _w_msmp_2da_f_l "fn _w_msmp_2da_f_l(t: texture_depth_2d_array, uv: vec2<f32>, ly: i32, l: i32, lin: bool, off: vec2<i32>, rf: f32, st0: _WSmpState) -> f32 {\n  var st = st0;\n  let sz = vec2<f32>(vec2<i32>(textureDimensions(t, l)));\n  var u = uv * sz + vec2<f32>(off);\n  for (var a = 0u; a < 2u; a++) {\n    if ((st.p.y & (16i << a)) != 0i) {\n      u[a] = clamp(u[a], 0.0f, sz[a]);\n      if (lin) { st.p.w = st.p.w | (3i << (2u * a)); }\n    }\n  }\n  if (!lin) { return _w_msmp_2da_f_t(t, vec2<i32>(floor(u)), ly, l, rf, st); }\n  let b = u - vec2<f32>(0.5f);\n  let i0 = vec2<i32>(floor(b));\n  let f = b - floor(b);\n  return mix(mix(_w_msmp_2da_f_t(t, i0 + vec2<i32>(0i, 0i), ly, l, rf, st), _w_msmp_2da_f_t(t, i0 + vec2<i32>(1i, 0i), ly, l, rf, st), f.x), mix(_w_msmp_2da_f_t(t, i0 + vec2<i32>(0i, 1i), ly, l, rf, st), _w_msmp_2da_f_t(t, i0 + vec2<i32>(1i, 1i), ly, l, rf, st), f.x), f.y);\n}"
+helper _w_msmp_2da_f "fn _w_msmp_2da_f(t: texture_depth_2d_array, uv: vec2<f32>, layer: i32, lambda: f32, off: vec2<i32>, rf: f32, st: _WSmpState) -> f32 {\n  let ly = clamp(layer, 0i, i32(textureNumLayers(t)) - 1i);\n  let nl = i32(textureNumLevels(t));\n  let mip = (st.p.w >> 8u) & 3i;\n  let magLin = (st.p.w & 64i) != 0i;\n  let minLin = (st.p.w & 128i) != 0i;\n  let lam = clamp(lambda, st.l.x, st.l.y);\n  let c = select(0.0f, 0.5f, magLin && mip == 1i);\n  if (lam <= c || mip == 0i || nl <= 1i) { return _w_msmp_2da_f_l(t, uv, ly, 0i, select(magLin, minLin, lam > c), off, rf, st); }\n  let q = f32(nl - 1i);\n  if (mip == 1i) { return _w_msmp_2da_f_l(t, uv, ly, i32(clamp(ceil(lam + 0.5f) - 1.0f, 0.0f, q)), minLin, off, rf, st); }\n  let lc = min(lam, q);\n  let d0 = i32(floor(lc));\n  let a = _w_msmp_2da_f_l(t, uv, ly, d0, minLin, off, rf, st);\n  if (lc == floor(lc)) { return a; }\n  return mix(a, _w_msmp_2da_f_l(t, uv, ly, min(d0 + 1i, nl - 1i), minLin, off, rf, st), lc - floor(lc));\n}"
+=== mulext_s
+ret "_w_imulext"
+helper _w_umulext "fn _w_umulext(a: u32, b: u32, hi: ptr<function, u32>, lo: ptr<function, u32>) {\n  let a0 = a & 0xffffu; let a1 = a >> 16u;\n  let b0 = b & 0xffffu; let b1 = b >> 16u;\n  let p00 = a0 * b0; let p01 = a0 * b1; let p10 = a1 * b0; let p11 = a1 * b1;\n  let mid = (p00 >> 16u) + (p01 & 0xffffu) + (p10 & 0xffffu);\n  *lo = (mid << 16u) | (p00 & 0xffffu);\n  *hi = p11 + (p01 >> 16u) + (p10 >> 16u) + (mid >> 16u);\n}"
+helper _w_imulext "fn _w_imulext(a: i32, b: i32, hi: ptr<function, i32>, lo: ptr<function, i32>) {\n  var h: u32; var l: u32;\n  _w_umulext(bitcast<u32>(a), bitcast<u32>(b), &h, &l);\n  var hs = bitcast<i32>(h);\n  if (a < 0i) { hs = hs - b; }\n  if (b < 0i) { hs = hs - a; }\n  *hi = hs;\n  *lo = bitcast<i32>(l);\n}"
+=== mulext_u
+ret "_w_umulext"
+helper _w_umulext "fn _w_umulext(a: u32, b: u32, hi: ptr<function, u32>, lo: ptr<function, u32>) {\n  let a0 = a & 0xffffu; let a1 = a >> 16u;\n  let b0 = b & 0xffffu; let b1 = b >> 16u;\n  let p00 = a0 * b0; let p01 = a0 * b1; let p10 = a1 * b0; let p11 = a1 * b1;\n  let mid = (p00 >> 16u) + (p01 & 0xffffu) + (p10 & 0xffffu);\n  *lo = (mid << 16u) | (p00 & 0xffffu);\n  *hi = p11 + (p01 >> 16u) + (p10 >> 16u) + (mid >> 16u);\n}"
+=== d_add_d_d
+code "_d_add(a, b)" "double"  
+helper _u64_shl lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _u64_sub lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_add lib
+=== d_mul_dv3_d
+code "array<vec2<u32>, 3>(_d_mul(a[0], b), _d_mul(a[1], b), _d_mul(a[2], b))" "dvec3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+=== d_sub_dv2_dv2
+code "array<vec2<u32>, 2>(_d_sub(a[0], b[0]), _d_sub(a[1], b[1]))" "dvec2"  
+helper _u64_shl lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _u64_sub lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_add lib
+helper _d_sub lib
+=== d_div_d_dv3
+code "array<vec2<u32>, 3>(_d_div(a, b[0]), _d_div(a, b[1]), _d_div(a, b[2]))" "dvec3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u64_sub lib
+helper _u64_lt lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_div lib
+=== d_mul_dm3_dm3
+code "_dmm333(a, b)" "dmat3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _dmm333 "fn _dmm333(a: array<array<vec2<u32>, 3>, 3>, b: array<array<vec2<u32>, 3>, 3>) -> array<array<vec2<u32>, 3>, 3> {\n  var r: array<array<vec2<u32>, 3>, 3>;\n  for (var i = 0u; i < 3u; i = i + 1u) {\n    for (var j = 0u; j < 3u; j = j + 1u) {\n      var s = _d_mul(a[0][j], b[i][0]);\n      for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k][j], b[i][k])); }\n      r[i][j] = s;\n    }\n  }\n  return r;\n}"
+=== d_mul_dm2x3_dm4x2
+code "_dmm234(a, b)" "dmat4x3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _dmm234 "fn _dmm234(a: array<array<vec2<u32>, 3>, 2>, b: array<array<vec2<u32>, 2>, 4>) -> array<array<vec2<u32>, 3>, 4> {\n  var r: array<array<vec2<u32>, 3>, 4>;\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    for (var j = 0u; j < 3u; j = j + 1u) {\n      var s = _d_mul(a[0][j], b[i][0]);\n      for (var k = 1u; k < 2u; k = k + 1u) { s = _d_add(s, _d_mul(a[k][j], b[i][k])); }\n      r[i][j] = s;\n    }\n  }\n  return r;\n}"
+=== d_mul_dm2x3_dv2
+code "_dmv23(a, b)" "dvec3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _dmv23 "fn _dmv23(a: array<array<vec2<u32>, 3>, 2>, v: array<vec2<u32>, 2>) -> array<vec2<u32>, 3> {\n  var r: array<vec2<u32>, 3>;\n  for (var j = 0u; j < 3u; j = j + 1u) {\n    var s = _d_mul(a[0][j], v[0]);\n    for (var k = 1u; k < 2u; k = k + 1u) { s = _d_add(s, _d_mul(a[k][j], v[k])); }\n    r[j] = s;\n  }\n  return r;\n}"
+=== d_mul_dv3_dm2x3
+code "_dvm32(a, b)" "dvec2"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _dvm32 "fn _dvm32(v: array<vec2<u32>, 3>, a: array<array<vec2<u32>, 3>, 2>) -> array<vec2<u32>, 2> {\n  var r: array<vec2<u32>, 2>;\n  for (var i = 0u; i < 2u; i = i + 1u) { r[i] = _ddot3(v, a[i]); }\n  return r;\n}"
+=== d_mul_dm4_dm4
+code "_dmm444(a, b)" "dmat4"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _dmm444 "fn _dmm444(a: array<array<vec2<u32>, 4>, 4>, b: array<array<vec2<u32>, 4>, 4>) -> array<array<vec2<u32>, 4>, 4> {\n  var r: array<array<vec2<u32>, 4>, 4>;\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    for (var j = 0u; j < 4u; j = j + 1u) {\n      var s = _d_mul(a[0][j], b[i][0]);\n      for (var k = 1u; k < 4u; k = k + 1u) { s = _d_add(s, _d_mul(a[k][j], b[i][k])); }\n      r[i][j] = s;\n    }\n  }\n  return r;\n}"
+=== d_lt_d_d
+code "_d_lt(a, b)" "bool"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+=== d_ge_d_d
+code "_d_le(b, a)" "bool"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_le lib
+=== d_add_dm2_dm2
+code "array<array<vec2<u32>, 2>, 2>(array<vec2<u32>, 2>(_d_add(a[0][0], b[0][0]), _d_add(a[0][1], b[0][1])), array<vec2<u32>, 2>(_d_add(a[1][0], b[1][0]), _d_add(a[1][1], b[1][1])))" "dmat2"  
+helper _u64_shl lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _u64_sub lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_add lib
+=== dneg_dv3
+code "array<vec2<u32>, 3>((a[0] ^ vec2<u32>(0u, 0x80000000u)), (a[1] ^ vec2<u32>(0u, 0x80000000u)), (a[2] ^ vec2<u32>(0u, 0x80000000u)))" "dvec3"  
+=== dneg_dm2
+code "array<array<vec2<u32>, 2>, 2>(array<vec2<u32>, 2>((a[0][0] ^ vec2<u32>(0u, 0x80000000u)), (a[0][1] ^ vec2<u32>(0u, 0x80000000u))), array<vec2<u32>, 2>((a[1][0] ^ vec2<u32>(0u, 0x80000000u)), (a[1][1] ^ vec2<u32>(0u, 0x80000000u))))" "dmat2"  
+=== dconvert_v3_dv3
+code "_dcv_vec3_dvec3(a)" "dvec3"  
+helper _d_from_f32 lib
+helper _dcv_vec3_dvec3 "fn _dcv_vec3_dvec3(v: vec3<f32>) -> array<vec2<u32>, 3> {\n  return array<vec2<u32>, 3>(_d_from_f32(v.x), _d_from_f32(v.y), _d_from_f32(v.z));\n}"
+=== dconvert_dv2_iv2
+code "_dcv_dvec2_ivec2(a)" "ivec2"  
+helper _u64_shr lib
+helper _d_trunc_mag32 lib
+helper _d_isnan lib
+helper _d_to_i32 lib
+helper _dcv_dvec2_ivec2 "fn _dcv_dvec2_ivec2(v: array<vec2<u32>, 2>) -> vec2<i32> {\n  return vec2<i32>(_d_to_i32(v[0]), _d_to_i32(v[1]));\n}"
+=== dconvert_d_f
+code "_d_to_f32(a)" "float"  
+helper _d_to_f32 lib
+=== dconvert_dm2_m2
+code "_dcv_dmat2_mat2(a)" "mat2"  
+helper _d_to_f32 lib
+helper _dcv_dmat2_mat2 "fn _dcv_dmat2_mat2(v: array<array<vec2<u32>, 2>, 2>) -> mat2x2<f32> {\n  return mat2x2<f32>(_d_to_f32(v[0][0]), _d_to_f32(v[0][1]), _d_to_f32(v[1][0]), _d_to_f32(v[1][1]));\n}"
+=== dconvert_u64v2_dv2
+code "_dcv_u64vec2_dvec2(a)" "dvec2"  
+helper _u64_shr lib
+helper _u64_shl lib
+helper _u64_shrj lib
+helper _u64_clz lib
+helper _u64_add lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_nrpack lib
+helper _u64_to_d_s lib
+helper _u64_to_d lib
+helper _dcv_u64vec2_dvec2 "fn _dcv_u64vec2_dvec2(v: array<vec2<u32>, 2>) -> array<vec2<u32>, 2> {\n  return array<vec2<u32>, 2>(_u64_to_d(v[0]), _u64_to_d(v[1]));\n}"
+=== convscalar_all
+pre "float->float: x"
+pre "float->int: i32(x)"
+pre "float->uint: u32(x)"
+pre "float->bool: bool(x)"
+pre "float->double: _d_from_f32(x)"
+pre "float->int64: _f_to_l(x)"
+pre "float->uint64: _f_to_u64(x)"
+pre "int->float: f32(x)"
+pre "int->int: x"
+pre "int->uint: u32(x)"
+pre "int->bool: bool(x)"
+pre "int->double: _d_from_i32(x)"
+pre "int->int64: _l_from_i32(x)"
+pre "int->uint64: _l_from_i32(x)"
+pre "uint->float: f32(x)"
+pre "uint->int: i32(x)"
+pre "uint->uint: x"
+pre "uint->bool: bool(x)"
+pre "uint->double: _d_from_u32(x)"
+pre "uint->int64: vec2<u32>(x, 0u)"
+pre "uint->uint64: vec2<u32>(x, 0u)"
+pre "bool->float: f32(x)"
+pre "bool->int: i32(x)"
+pre "bool->uint: u32(x)"
+pre "bool->bool: x"
+pre "bool->double: select(vec2<u32>(0u, 0u), vec2<u32>(0u, 1072693248u), x)"
+pre "bool->int64: vec2<u32>(select(0u, 1u, x), 0u)"
+pre "bool->uint64: vec2<u32>(select(0u, 1u, x), 0u)"
+pre "double->float: _d_to_f32(x)"
+pre "double->int: _d_to_i32(x)"
+pre "double->uint: _d_to_u32(x)"
+pre "double->bool: !_d_eq(x, vec2<u32>(0u, 0u))"
+pre "double->double: x"
+pre "double->int64: _d_to_l(x)"
+pre "double->uint64: _d_to_u64(x)"
+pre "int64->float: _l_to_f32(x)"
+pre "int64->int: bitcast<i32>((x).x)"
+pre "int64->uint: (x).x"
+pre "int64->bool: any(x != vec2<u32>(0u, 0u))"
+pre "int64->double: _l_to_d(x)"
+pre "int64->int64: x"
+pre "int64->uint64: x"
+pre "uint64->float: _u64_to_f32(x)"
+pre "uint64->int: bitcast<i32>((x).x)"
+pre "uint64->uint: (x).x"
+pre "uint64->bool: any(x != vec2<u32>(0u, 0u))"
+pre "uint64->double: _u64_to_d(x)"
+pre "uint64->int64: x"
+pre "uint64->uint64: x"
+pre "float16->float: f32(x)"
+pre "float16->int: i32(f32(x))"
+pre "float16->uint: u32(f32(x))"
+pre "float16->bool: bool(f32(x))"
+pre "float16->double: _d_from_f32(f32(x))"
+pre "float16->int64: _f_to_l(f32(x))"
+pre "float16->uint64: _f_to_u64(f32(x))"
+helper _d_from_f32 lib
+helper _u64_shl lib
+helper _u64_shr lib
+helper _d_trunc_mag64 lib
+helper _d_isnan lib
+helper _l_neg lib
+helper _d_to_l lib
+helper _f_to_l lib
+helper _d_to_u64 lib
+helper _f_to_u64 lib
+helper _d_from_u32 lib
+helper _d_from_i32 lib
+helper _l_from_i32 lib
+helper _d_to_f32 lib
+helper _d_trunc_mag32 lib
+helper _d_to_i32 lib
+helper _d_to_u32 lib
+helper _d_eq lib
+helper _u64_clz lib
+helper _u64_to_f_s lib
+helper _l_abs lib
+helper _l_to_f32 lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_nrpack lib
+helper _u64_to_d_s lib
+helper _l_to_d lib
+helper _u64_to_f32 lib
+helper _u64_to_d lib
+=== dconstruct_dv3_d_dv2
+code "array<vec2<u32>, 3>(a0, a1[0], a1[1])" "dvec3"  
+=== dconstruct_dv2_f
+code "array<vec2<u32>, 2>(_wt0, _wt0)" "dvec2"  
+pre "let _wt0 = _d_from_f32(a0);"
+helper _d_from_f32 lib
+=== dconstruct_dm2_d
+code "array<array<vec2<u32>, 2>, 2>(array<vec2<u32>, 2>(_wt0, vec2<u32>(0u, 0u)), array<vec2<u32>, 2>(vec2<u32>(0u, 0u), _wt0))" "dmat2"  
+pre "let _wt0 = a0;"
+=== dconstruct_dm3_dm2
+code "array<array<vec2<u32>, 3>, 3>(array<vec2<u32>, 3>(a0[0][0], a0[0][1], vec2<u32>(0u, 0u)), array<vec2<u32>, 3>(a0[1][0], a0[1][1], vec2<u32>(0u, 0u)), array<vec2<u32>, 3>(vec2<u32>(0u, 0u), vec2<u32>(0u, 0u), vec2<u32>(0u, 1072693248u)))" "dmat3"  
+=== dconstruct_dm2_dv2_dv2
+code "array<array<vec2<u32>, 2>, 2>(array<vec2<u32>, 2>(a0[0], a0[1]), array<vec2<u32>, 2>(a1[0], a1[1]))" "dmat2"  
+=== dconstruct_d_i
+code "_d_from_i32(a0)" "double"  
+helper _u64_shl lib
+helper _d_from_u32 lib
+helper _d_from_i32 lib
+=== dconstruct_dv4_v2_f_i
+code "array<vec2<u32>, 4>(_d_from_f32(a0.x), _d_from_f32(a0.y), _d_from_f32(a1), _d_from_i32(a2))" "dvec4"  
+helper _d_from_f32 lib
+helper _u64_shl lib
+helper _d_from_u32 lib
+helper _d_from_i32 lib
+=== dconstruct_v3_dv3
+code "vec3<f32>(_d_to_f32(a0[0]), _d_to_f32(a0[1]), _d_to_f32(a0[2]))" "vec3"  
+helper _d_to_f32 lib
+=== dconstruct_m2_dm2
+code "mat2x2<f32>(_d_to_f32(a0[0][0]), _d_to_f32(a0[0][1]), _d_to_f32(a0[1][0]), _d_to_f32(a0[1][1]))" "mat2"  
+helper _d_to_f32 lib
+=== dequality_dm2
+pre "_d_eq(a[0][0], b[0][0])"
+pre "_d_eq(a[0][1], b[0][1])"
+pre "_d_eq(a[1][0], b[1][0])"
+pre "_d_eq(a[1][1], b[1][1])"
+helper _d_isnan lib
+helper _d_eq lib
+=== dequality_dv3
+pre "_d_eq(a[0], b[0])"
+pre "_d_eq(a[1], b[1])"
+pre "_d_eq(a[2], b[2])"
+helper _d_isnan lib
+helper _d_eq lib
+=== db_abs_dv2
+code "array<vec2<u32>, 2>(_d_abs(a0[0]), _d_abs(a0[1]))" "dvec2"  
+helper _d_abs lib
+=== db_sqrt_d
+code "_d_sqrt(a0)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u64_shr lib
+helper _u64_sub lib
+helper _u64_lt lib
+helper _u64_add lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_sqrt lib
+=== db_mod_dv3_d
+code "array<vec2<u32>, 3>(_d_mod(a0[0], a1), _d_mod(a0[1], a1), _d_mod(a0[2], a1))" "dvec3"  
+helper _u64_shl lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _u64_sub lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_add lib
+helper _d_sub lib
+helper _u64_clz lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _d_mul lib
+helper _d_trunc lib
+helper _d_incmag lib
+helper _d_floor lib
+helper _u64_lt lib
+helper _d_div lib
+helper _d_mod lib
+=== db_min_dv2
+code "array<vec2<u32>, 2>(_d_min(a0[0], a1[0]), _d_min(a0[1], a1[1]))" "dvec2"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+helper _d_min lib
+=== db_clamp_dv2_d
+code "array<vec2<u32>, 2>(_d_clamp(a0[0], a1, a2), _d_clamp(a0[1], a1, a2))" "dvec2"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+helper _d_min lib
+helper _d_max lib
+helper _d_clamp lib
+=== db_mix_dv2_b
+code "array<vec2<u32>, 2>(select(a0[0], a1[0], a2.x), select(a0[1], a1[1], a2.y))" "dvec2"  
+=== db_mix_dv2_d
+code "array<vec2<u32>, 2>(_d_mix(a0[0], a1[0], a2), _d_mix(a0[1], a1[1], a2))" "dvec2"  
+helper _u64_shl lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _u64_sub lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_add lib
+helper _d_sub lib
+helper _u64_clz lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _d_mul lib
+helper _d_mix lib
+=== db_step_d_dv3
+code "array<vec2<u32>, 3>(_d_step(a0, a1[0]), _d_step(a0, a1[1]), _d_step(a0, a1[2]))" "dvec3"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+helper _d_step lib
+=== db_smoothstep_d_d_dv3
+code "array<vec2<u32>, 3>(_d_smoothstep(a0, a1, a2[0]), _d_smoothstep(a0, a1, a2[1]), _d_smoothstep(a0, a1, a2[2]))" "dvec3"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+helper _d_min lib
+helper _d_max lib
+helper _d_clamp lib
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u64_sub lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_nan2 lib
+helper _d_div lib
+helper _d_add lib
+helper _d_sub lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _d_mul lib
+helper _d_smoothstep lib
+=== db_isnan_dv2
+code "vec2<bool>(_d_isnan(a0[0]), _d_isnan(a0[1]))" "bvec2"  
+helper _d_isnan lib
+=== db_lt_dv3
+code "vec3<bool>(_d_lt(a0[0], a1[0]), _d_lt(a0[1], a1[1]), _d_lt(a0[2], a1[2]))" "bvec3"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+=== db_gt_dv3
+code "vec3<bool>(_d_lt(a1[0], a0[0]), _d_lt(a1[1], a0[1]), _d_lt(a1[2], a0[2]))" "bvec3"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_lt lib
+=== db_ge_dv2
+code "vec2<bool>(_d_le(a1[0], a0[0]), _d_le(a1[1], a0[1]))" "bvec2"  
+helper _d_isnan lib
+helper _u64_lt lib
+helper _d_le lib
+=== db_eq_dv3
+code "vec3<bool>(_d_eq(a0[0], a1[0]), _d_eq(a0[1], a1[1]), _d_eq(a0[2], a1[2]))" "bvec3"  
+helper _d_isnan lib
+helper _d_eq lib
+=== db_ne_dv3
+code "vec3<bool>(!_d_eq(a0[0], a1[0]), !_d_eq(a0[1], a1[1]), !_d_eq(a0[2], a1[2]))" "bvec3"  
+helper _d_isnan lib
+helper _d_eq lib
+=== db_ldexp_dv2
+code "array<vec2<u32>, 2>(_d_ldexp(a0[0], a1.x), _d_ldexp(a0[1], a1.y))" "dvec2"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_ldexp lib
+=== db_fma_d
+code "_d_fma(a0, a1, a2)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_fma lib
+=== db_pack
+code "a0" "double"  
+=== db_unpack
+code "a0" "uvec2"  
+=== db_length_dv3
+code "_d_sqrt(_ddot3(a0, a0))" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _u64_lt lib
+helper _d_sqrt lib
+=== db_distance_dv2
+code "_d_sqrt(_ddot2(_wt0, _wt0))" "double"  
+pre "let _wt0 = array<vec2<u32>, 2>(_d_sub(a0[0], a1[0]), _d_sub(a0[1], a1[1]));"
+helper _u64_shl lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _u64_add lib
+helper _u64_sub lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_add lib
+helper _d_sub lib
+helper _u64_clz lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _d_mul lib
+helper _ddot2 "fn _ddot2(a: array<vec2<u32>, 2>, b: array<vec2<u32>, 2>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 2u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _u64_lt lib
+helper _d_sqrt lib
+=== db_dot_dv3
+code "_ddot3(a0, a1)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+=== db_dot_d
+code "_d_mul(a0, a1)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+=== db_cross
+code "array<vec2<u32>, 3>(_d_sub(_d_mul(a0[1], a1[2]), _d_mul(a1[1], a0[2])), _d_sub(_d_mul(a0[2], a1[0]), _d_mul(a1[2], a0[0])), _d_sub(_d_mul(a0[0], a1[1]), _d_mul(a1[0], a0[1])))" "dvec3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _d_sub lib
+=== db_normalize_dv3
+code "array<vec2<u32>, 3>(_d_div(a0[0], _wt0), _d_div(a0[1], _wt0), _d_div(a0[2], _wt0))" "dvec3"  
+pre "let _wt0 = _d_sqrt(_ddot3(a0, a0));"
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _u64_lt lib
+helper _d_sqrt lib
+helper _d_div lib
+=== db_faceforward_dv3
+code "_wt1" "dvec3"  simple
+pre "let _wt0 = array<vec2<u32>, 3>((a0[0] ^ vec2<u32>(0u, 0x80000000u)), (a0[1] ^ vec2<u32>(0u, 0x80000000u)), (a0[2] ^ vec2<u32>(0u, 0x80000000u)));"
+pre "var _wt1 = _wt0;"
+pre "if (_d_lt(_ddot3(a2, a1), vec2<u32>(0u, 0u))) { _wt1 = a0; }"
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _u64_lt lib
+helper _d_lt lib
+=== db_reflect_dv3
+code "array<vec2<u32>, 3>(_d_sub(a0[0], _wt2[0]), _d_sub(a0[1], _wt2[1]), _d_sub(a0[2], _wt2[2]))" "dvec3"  
+pre "let _wt0 = _ddot3(a1, a0);"
+pre "let _wt1 = _d_mul(vec2<u32>(0u, 1073741824u), _wt0);"
+pre "let _wt2 = array<vec2<u32>, 3>(_d_mul(_wt1, a1[0]), _d_mul(_wt1, a1[1]), _d_mul(_wt1, a1[2]));"
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _d_sub lib
+=== db_refract_dv3
+code "_wt5" "dvec3"  simple
+pre "let _wt0 = _ddot3(a1, a0);"
+pre "let _wt1 = _d_sub(vec2<u32>(0u, 1072693248u), _d_mul(_d_mul(a2, a2), _d_sub(vec2<u32>(0u, 1072693248u), _d_mul(_wt0, _wt0))));"
+pre "let _wt2 = _d_add(_d_mul(a2, _wt0), _d_sqrt(_wt1));"
+pre "let _wt3 = array<vec2<u32>, 3>(_d_mul(_wt2, a1[0]), _d_mul(_wt2, a1[1]), _d_mul(_wt2, a1[2]));"
+pre "let _wt4 = array<vec2<u32>, 3>(_d_mul(a2, a0[0]), _d_mul(a2, a0[1]), _d_mul(a2, a0[2]));"
+pre "var _wt5: array<vec2<u32>, 3>;"
+pre "if (!_d_lt(_wt1, vec2<u32>(0u, 0u))) { _wt5 = array<vec2<u32>, 3>(_d_sub(_wt4[0], _wt3[0]), _d_sub(_wt4[1], _wt3[1]), _d_sub(_wt4[2], _wt3[2])); }"
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddot3 "fn _ddot3(a: array<vec2<u32>, 3>, b: array<vec2<u32>, 3>) -> vec2<u32> {\n  var s = _d_mul(a[0], b[0]);\n  for (var k = 1u; k < 3u; k = k + 1u) { s = _d_add(s, _d_mul(a[k], b[k])); }\n  return s;\n}"
+helper _u64_lt lib
+helper _d_sqrt lib
+helper _d_lt lib
+=== db_outer
+code "array<array<vec2<u32>, 3>, 2>(array<vec2<u32>, 3>(_d_mul(a0[0], a1[0]), _d_mul(a0[1], a1[0]), _d_mul(a0[2], a1[0])), array<vec2<u32>, 3>(_d_mul(a0[0], a1[1]), _d_mul(a0[1], a1[1]), _d_mul(a0[2], a1[1])))" "dmat2x3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+=== db_transpose_dm2x3
+code "array<array<vec2<u32>, 2>, 3>(array<vec2<u32>, 2>(a0[0][0], a0[1][0]), array<vec2<u32>, 2>(a0[0][1], a0[1][1]), array<vec2<u32>, 2>(a0[0][2], a0[1][2]))" "dmat3x2"  
+=== db_det_dm2
+code "_ddet2(a0)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddet2 "fn _ddet2(m: array<array<vec2<u32>, 2>, 2>) -> vec2<u32> {\n  return _d_sub(_d_mul(m[0][0], m[1][1]), _d_mul(m[0][1], m[1][0]));\n}"
+=== db_det_dm3
+code "_ddet3(a0)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddet3 "fn _ddet3(m: array<array<vec2<u32>, 3>, 3>) -> vec2<u32> {\n  return _d_add(_d_sub(_d_mul(m[0][0], _d_sub(_d_mul(m[1][1], m[2][2]), _d_mul(m[1][2], m[2][1]))), _d_mul(m[1][0], _d_sub(_d_mul(m[0][1], m[2][2]), _d_mul(m[0][2], m[2][1])))), _d_mul(m[2][0], _d_sub(_d_mul(m[0][1], m[1][2]), _d_mul(m[0][2], m[1][1]))));\n}"
+=== db_det_dm4
+code "_ddet4(a0)" "double"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddet4 "fn _ddet4(m: array<array<vec2<u32>, 4>, 4>) -> vec2<u32> {\n  return _d_sub(_d_add(_d_sub(_d_mul(m[0][0], _d_add(_d_sub(_d_mul(m[1][1], _d_sub(_d_mul(m[2][2], m[3][3]), _d_mul(m[2][3], m[3][2]))), _d_mul(m[2][1], _d_sub(_d_mul(m[1][2], m[3][3]), _d_mul(m[1][3], m[3][2])))), _d_mul(m[3][1], _d_sub(_d_mul(m[1][2], m[2][3]), _d_mul(m[1][3], m[2][2]))))), _d_mul(m[1][0], _d_add(_d_sub(_d_mul(m[0][1], _d_sub(_d_mul(m[2][2], m[3][3]), _d_mul(m[2][3], m[3][2]))), _d_mul(m[2][1], _d_sub(_d_mul(m[0][2], m[3][3]), _d_mul(m[0][3], m[3][2])))), _d_mul(m[3][1], _d_sub(_d_mul(m[0][2], m[2][3]), _d_mul(m[0][3], m[2][2])))))), _d_mul(m[2][0], _d_add(_d_sub(_d_mul(m[0][1], _d_sub(_d_mul(m[1][2], m[3][3]), _d_mul(m[1][3], m[3][2]))), _d_mul(m[1][1], _d_sub(_d_mul(m[0][2], m[3][3]), _d_mul(m[0][3], m[3][2])))), _d_mul(m[3][1], _d_sub(_d_mul(m[0][2], m[1][3]), _d_mul(m[0][3], m[1][2])))))), _d_mul(m[3][0], _d_add(_d_sub(_d_mul(m[0][1], _d_sub(_d_mul(m[1][2], m[2][3]), _d_mul(m[1][3], m[2][2]))), _d_mul(m[1][1], _d_sub(_d_mul(m[0][2], m[2][3]), _d_mul(m[0][3], m[2][2])))), _d_mul(m[2][1], _d_sub(_d_mul(m[0][2], m[1][3]), _d_mul(m[0][3], m[1][2]))))));\n}"
+=== db_inv_dm2
+code "_dinv2(a0)" "dmat2"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _u64_lt lib
+helper _d_div lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddet2 "fn _ddet2(m: array<array<vec2<u32>, 2>, 2>) -> vec2<u32> {\n  return _d_sub(_d_mul(m[0][0], m[1][1]), _d_mul(m[0][1], m[1][0]));\n}"
+helper _dinv2 "fn _dinv2(m: array<array<vec2<u32>, 2>, 2>) -> array<array<vec2<u32>, 2>, 2> {\n  let id = _d_div(vec2<u32>(0u, 1072693248u), _ddet2(m));\n  return array<array<vec2<u32>, 2>, 2>(array<vec2<u32>, 2>(_d_mul(m[1][1], id), _d_mul((m[0][1] ^ vec2<u32>(0u, 0x80000000u)), id)), array<vec2<u32>, 2>(_d_mul((m[1][0] ^ vec2<u32>(0u, 0x80000000u)), id), _d_mul(m[0][0], id)));\n}"
+=== db_inv_dm3
+code "_dinv3(a0)" "dmat3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _u64_lt lib
+helper _d_div lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddet3 "fn _ddet3(m: array<array<vec2<u32>, 3>, 3>) -> vec2<u32> {\n  return _d_add(_d_sub(_d_mul(m[0][0], _d_sub(_d_mul(m[1][1], m[2][2]), _d_mul(m[1][2], m[2][1]))), _d_mul(m[1][0], _d_sub(_d_mul(m[0][1], m[2][2]), _d_mul(m[0][2], m[2][1])))), _d_mul(m[2][0], _d_sub(_d_mul(m[0][1], m[1][2]), _d_mul(m[0][2], m[1][1]))));\n}"
+helper _dinv3 "fn _dinv3(m: array<array<vec2<u32>, 3>, 3>) -> array<array<vec2<u32>, 3>, 3> {\n  let id = _d_div(vec2<u32>(0u, 1072693248u), _ddet3(m));\n  return array<array<vec2<u32>, 3>, 3>(array<vec2<u32>, 3>(_d_mul(_d_sub(_d_mul(m[1][1], m[2][2]), _d_mul(m[1][2], m[2][1])), id), _d_mul((_d_sub(_d_mul(m[0][1], m[2][2]), _d_mul(m[0][2], m[2][1])) ^ vec2<u32>(0u, 0x80000000u)), id), _d_mul(_d_sub(_d_mul(m[0][1], m[1][2]), _d_mul(m[0][2], m[1][1])), id)), array<vec2<u32>, 3>(_d_mul((_d_sub(_d_mul(m[1][0], m[2][2]), _d_mul(m[1][2], m[2][0])) ^ vec2<u32>(0u, 0x80000000u)), id), _d_mul(_d_sub(_d_mul(m[0][0], m[2][2]), _d_mul(m[0][2], m[2][0])), id), _d_mul((_d_sub(_d_mul(m[0][0], m[1][2]), _d_mul(m[0][2], m[1][0])) ^ vec2<u32>(0u, 0x80000000u)), id)), array<vec2<u32>, 3>(_d_mul(_d_sub(_d_mul(m[1][0], m[2][1]), _d_mul(m[1][1], m[2][0])), id), _d_mul((_d_sub(_d_mul(m[0][0], m[2][1]), _d_mul(m[0][1], m[2][0])) ^ vec2<u32>(0u, 0x80000000u)), id), _d_mul(_d_sub(_d_mul(m[0][0], m[1][1]), _d_mul(m[0][1], m[1][0])), id)));\n}"
+=== db_inv_dm4
+code "_dinv4(a0)" "dmat4"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+helper _u64_sub lib
+helper _u64_lt lib
+helper _d_div lib
+helper _d_add lib
+helper _d_sub lib
+helper _ddet3 "fn _ddet3(m: array<array<vec2<u32>, 3>, 3>) -> vec2<u32> {\n  return _d_add(_d_sub(_d_mul(m[0][0], _d_sub(_d_mul(m[1][1], m[2][2]), _d_mul(m[1][2], m[2][1]))), _d_mul(m[1][0], _d_sub(_d_mul(m[0][1], m[2][2]), _d_mul(m[0][2], m[2][1])))), _d_mul(m[2][0], _d_sub(_d_mul(m[0][1], m[1][2]), _d_mul(m[0][2], m[1][1]))));\n}"
+helper _dinv4 "fn _dinv4(m: array<array<vec2<u32>, 4>, 4>) -> array<array<vec2<u32>, 4>, 4> {\n  var r: array<array<vec2<u32>, 4>, 4>;\n  for (var k = 0u; k < 16u; k = k + 1u) {\n    let c = k / 4u;\n    let w = k % 4u;\n    var s: array<array<vec2<u32>, 3>, 3>;\n    for (var cc = 0u; cc < 3u; cc = cc + 1u) {\n      for (var rr = 0u; rr < 3u; rr = rr + 1u) {\n        s[cc][rr] = m[cc + select(0u, 1u, cc >= w)][rr + select(0u, 1u, rr >= c)];\n      }\n    }\n    var cf = _ddet3(s);\n    if (((c + w) & 1u) == 1u) { cf = cf ^ vec2<u32>(0u, 0x80000000u); }\n    r[c][w] = cf;\n  }\n  var det = _d_mul(m[0][0], r[0][0]);\n  for (var w = 1u; w < 4u; w = w + 1u) { det = _d_add(det, _d_mul(m[w][0], r[0][w])); }\n  let id = _d_div(vec2<u32>(0u, 1072693248u), det);\n  for (var k = 0u; k < 16u; k = k + 1u) { r[k / 4u][k % 4u] = _d_mul(r[k / 4u][k % 4u], id); }\n  return r;\n}"
+=== db_mcm_dm3
+code "array<array<vec2<u32>, 3>, 3>(array<vec2<u32>, 3>(_d_mul(a0[0][0], a1[0][0]), _d_mul(a0[0][1], a1[0][1]), _d_mul(a0[0][2], a1[0][2])), array<vec2<u32>, 3>(_d_mul(a0[1][0], a1[1][0]), _d_mul(a0[1][1], a1[1][1]), _d_mul(a0[1][2], a1[1][2])), array<vec2<u32>, 3>(_d_mul(a0[2][0], a1[2][0]), _d_mul(a0[2][1], a1[2][1]), _d_mul(a0[2][2], a1[2][2])))" "dmat3"  
+helper _u64_clz lib
+helper _u64_shl lib
+helper _d_norm lib
+helper _u32_mul64 lib
+helper _u64_mul128 lib
+helper _u64_add lib
+helper _u64_shr lib
+helper _u64_shrj lib
+helper _d_pack lib
+helper _d_rpack lib
+helper _d_isnan lib
+helper _d_nan2 lib
+helper _d_mul lib
+=== l_add_i64_i64
+code "_u64_add(a, b)" "int64_t"  
+helper _u64_add lib
+=== l_add_iv2_iv2
+code "array<vec2<u32>, 2>(_u64_add(a[0], b[0]), _u64_add(a[1], b[1]))" "i64vec2"  
+helper _u64_add lib
+=== l_mul_uv3_u64
+code "array<vec2<u32>, 3>(_l_mul(a[0], b), _l_mul(a[1], b), _l_mul(a[2], b))" "u64vec3"  
+helper _u32_mul64 lib
+helper _l_mul lib
+=== l_div_iv2_iv2
+code "array<vec2<u32>, 2>(_l_div(a[0], b[0]), _l_div(a[1], b[1]))" "i64vec2"  
+helper _u64_clz lib
+helper _u64_lt lib
+helper _u64_sub lib
+helper _u64_divmod lib
+helper _l_neg lib
+helper _l_abs lib
+helper _l_div lib
+=== l_div_uv2_uv2
+code "array<vec2<u32>, 2>(_u64_div(a[0], b[0]), _u64_div(a[1], b[1]))" "u64vec2"  
+helper _u64_clz lib
+helper _u64_lt lib
+helper _u64_sub lib
+helper _u64_divmod lib
+helper _u64_div lib
+=== l_mod_i64
+code "_l_mod(a, b)" "int64_t"  
+helper _u64_clz lib
+helper _u64_lt lib
+helper _u64_sub lib
+helper _u64_divmod lib
+helper _l_neg lib
+helper _l_abs lib
+helper _l_mod lib
+=== l_lt_i64
+code "_l_lt(a, b)" "bool"  
+helper _l_lt lib
+=== l_gt_u64
+code "_u64_lt(b, a)" "bool"  
+helper _u64_lt lib
+=== l_ge_i64
+code "_l_le(b, a)" "bool"  
+helper _l_lt lib
+helper _l_le lib
+=== l_and_uv2
+code "array<vec2<u32>, 2>((a[0] & b[0]), (a[1] & b[1]))" "u64vec2"  
+=== l_xor_iv3_i64
+code "array<vec2<u32>, 3>((a[0] ^ b), (a[1] ^ b), (a[2] ^ b))" "i64vec3"  
+=== lshift_i64_i
+code "_l_shl(a, bitcast<u32>(b))" "int64_t"  
+helper _l_shl lib
+=== lshift_u64_u
+code "_u64_ushr(a, b)" "uint64_t"  
+helper _u64_ushr lib
+=== lshift_i64_i_sar
+code "_l_sar(a, bitcast<u32>(b))" "int64_t"  
+helper _l_sar lib
+=== lshift_uv2_uv2
+code "array<vec2<u32>, 2>(_u64_ushr(a[0], b.x), _u64_ushr(a[1], b.y))" "u64vec2"  
+helper _u64_ushr lib
+=== lshift_uv2_u64v2
+code "array<vec2<u32>, 2>(_l_shl(a[0], (b[0]).x), _l_shl(a[1], (b[1]).x))" "u64vec2"  
+helper _l_shl lib
+=== lshift_i_i64
+code "(a << (b).x)" "int"  
+=== lshift_uv3_u64v3
+code "(a << vec3<u32>((b[0]).x, (b[1]).x, (b[2]).x))" "uvec3"  
+=== lshift_iv3_u64
+code "(a >> vec3<u32>((b).x, (b).x, (b).x))" "ivec3"  
+=== lunary_neg
+code "array<vec2<u32>, 2>(_l_neg(a[0]), _l_neg(a[1]))" "i64vec2"  
+helper _l_neg lib
+=== lunary_not
+code "array<vec2<u32>, 2>((a[0] ^ vec2<u32>(0xffffffffu, 0xffffffffu)), (a[1] ^ vec2<u32>(0xffffffffu, 0xffffffffu)))" "u64vec2"  
+=== lequality
+pre "all(a[0] == b[0])"
+pre "all(a[1] == b[1])"
+pre "all(a[2] == b[2])"
+pre "all(a == b)"
+=== ib_abs
+code "array<vec2<u32>, 2>(_l_abs(a0[0]), _l_abs(a0[1]))" "i64vec2"  
+helper _l_neg lib
+helper _l_abs lib
+=== ib_abs_u
+ret null
+=== ib_min_i
+code "array<vec2<u32>, 2>(_l_min(a0[0], a1[0]), _l_min(a0[1], a1[1]))" "i64vec2"  
+helper _l_lt lib
+helper _l_min lib
+=== ib_max_u
+code "array<vec2<u32>, 2>(_u64_max(a0[0], a1[0]), _u64_max(a0[1], a1[1]))" "u64vec2"  
+helper _u64_lt lib
+helper _u64_max lib
+=== ib_clamp_i
+code "array<vec2<u32>, 2>(_l_clamp(a0[0], a1[0], a2[0]), _l_clamp(a0[1], a1[1], a2[1]))" "i64vec2"  
+helper _l_lt lib
+helper _l_min lib
+helper _l_max lib
+helper _l_clamp lib
+=== ib_mix
+code "array<vec2<u32>, 2>(select(a0[0], a1[0], a2.x), select(a0[1], a1[1], a2.y))" "i64vec2"  
+=== ib_lt_u
+code "vec2<bool>(_u64_lt(a0[0], a1[0]), _u64_lt(a0[1], a1[1]))" "bvec2"  
+helper _u64_lt lib
+=== ib_gt_i
+code "vec2<bool>(_l_lt(a1[0], a0[0]), _l_lt(a1[1], a0[1]))" "bvec2"  
+helper _l_lt lib
+=== ib_ge_u
+code "vec2<bool>(_u64_le(a1[0], a0[0]), _u64_le(a1[1], a0[1]))" "bvec2"  
+helper _u64_lt lib
+helper _u64_le lib
+=== ib_average
+code "array<vec2<u32>, 2>(_l_avg(a0[0], a1[0], 0u), _l_avg(a0[1], a1[1], 0u))" "i64vec2"  
+helper _u64_add lib
+helper _l_sar lib
+helper _l_avg lib
+=== ib_averageRounded
+code "array<vec2<u32>, 2>(_u64_avg(a0[0], a1[0], 1u), _u64_avg(a0[1], a1[1], 1u))" "u64vec2"  
+helper _u64_add lib
+helper _u64_ushr lib
+helper _u64_avg lib
+=== ib_equal
+code "vec2<bool>(all(a0[0] == a1[0]), all(a0[1] == a1[1]))" "bvec2"  
+=== ib_notEqual
+code "vec2<bool>(any(a0[0] != a1[0]), any(a0[1] != a1[1]))" "bvec2"  
+=== ib_pack
+code "bitcast<vec2<u32>>(a0)" "int64_t"  
+=== ib_unpack
+code "a0" "uvec2"  
+=== ib_addsat
+code "array<vec2<u32>, 2>(_l_addsat(a0[0], a1[0]), _l_addsat(a0[1], a1[1]))" "i64vec2"  
+helper _u64_add lib
+helper _l_addsat lib
+=== ib_dbl2i
+code "a0" "int64_t"  
+=== ib_none
+ret null
+=== sgmask_gl_SubgroupEqMask
+ret "(_w_sgmask(inv + 1u) ^ _w_sgmask(inv))"
+helper _w_sgmask "fn _w_sgmask(n: u32) -> vec4<u32> {\n  var r = vec4<u32>(0u);\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    let b = min(n, 32u * (i + 1u)) - min(n, 32u * i);\n    r[i] = select((1u << b) - 1u, 0xffffffffu, b == 32u);\n  }\n  return r;\n}"
+=== sgmask_gl_SubgroupGeMask
+ret "(_w_sgmask(size) & ~_w_sgmask(inv))"
+helper _w_sgmask "fn _w_sgmask(n: u32) -> vec4<u32> {\n  var r = vec4<u32>(0u);\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    let b = min(n, 32u * (i + 1u)) - min(n, 32u * i);\n    r[i] = select((1u << b) - 1u, 0xffffffffu, b == 32u);\n  }\n  return r;\n}"
+=== sgmask_gl_SubgroupGtMask
+ret "(_w_sgmask(size) & ~_w_sgmask(inv + 1u))"
+helper _w_sgmask "fn _w_sgmask(n: u32) -> vec4<u32> {\n  var r = vec4<u32>(0u);\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    let b = min(n, 32u * (i + 1u)) - min(n, 32u * i);\n    r[i] = select((1u << b) - 1u, 0xffffffffu, b == 32u);\n  }\n  return r;\n}"
+=== sgmask_gl_SubgroupLeMask
+ret "_w_sgmask(inv + 1u)"
+helper _w_sgmask "fn _w_sgmask(n: u32) -> vec4<u32> {\n  var r = vec4<u32>(0u);\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    let b = min(n, 32u * (i + 1u)) - min(n, 32u * i);\n    r[i] = select((1u << b) - 1u, 0xffffffffu, b == 32u);\n  }\n  return r;\n}"
+=== sgmask_gl_SubgroupLtMask
+ret "_w_sgmask(inv)"
+helper _w_sgmask "fn _w_sgmask(n: u32) -> vec4<u32> {\n  var r = vec4<u32>(0u);\n  for (var i = 0u; i < 4u; i = i + 1u) {\n    let b = min(n, 32u * (i + 1u)) - min(n, 32u * i);\n    r[i] = select((1u << b) - 1u, 0xffffffffu, b == 32u);\n  }\n  return r;\n}"

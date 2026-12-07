@@ -1,0 +1,87 @@
+{
+  "name": "@worldeditaxe/twilight-web",
+  "version": "0.4.6",
+  "description": "OpenGL 4.6, OpenGL ES 3.2 and Vulkan in the browser over WebGPU (Twilight platform-web), with TypeScript types",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./gl": {
+      "types": "./dist/gl-enums.d.ts",
+      "default": "./dist/gl-enums.js"
+    },
+    "./vulkan": {
+      "types": "./dist/vulkan.d.ts",
+      "default": "./dist/vulkan.js"
+    },
+    "./canvas": {
+      "types": "./dist/canvas-entry.d.ts",
+      "default": "./dist/canvas-entry.js"
+    },
+    "./gl-utils": {
+      "types": "./dist/gl-utils.d.ts",
+      "default": "./dist/gl-utils.js"
+    },
+    "./vk": {
+      "types": "./dist/vk.d.ts",
+      "default": "./dist/vk.js"
+    },
+    "./stage": {
+      "types": "./dist/stage.d.ts",
+      "default": "./dist/stage.js"
+    },
+    "./math": {
+      "types": "./dist/math.d.ts",
+      "default": "./dist/math.js"
+    },
+    "./glslang": {
+      "types": "./dist/glslang.d.ts",
+      "default": "./dist/glslang.js"
+    },
+    "./gpu-present": {
+      "types": "./dist/gpu-present.d.ts",
+      "default": "./dist/gpu-present.js"
+    },
+    "./platform_web.wasm": "./dist/platform_web.wasm",
+    "./glslang.wasm": "./dist/glslang/glslang.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "node scripts/build.mjs",
+    "test": "node test/run.mjs",
+    "gen:vk": "node scripts/gen-vk.mjs",
+    "gen:gl": "node scripts/gen-gl.mjs"
+  },
+  "keywords": [
+    "opengl",
+    "gles",
+    "vulkan",
+    "webgpu",
+    "wasm",
+    "twilight"
+  ],
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/WorldEditAxe/twilight.git",
+    "directory": "packages/web"
+  },
+  "dependencies": {
+    "@webgpu/types": "^0.1.74"
+  },
+  "devDependencies": {
+    "@webgpu/types": "^0.1.74",
+    "typescript": "^5.9.0",
+    "@webgpu/glslang": "0.0.15"
+  }
+}

@@ -1,0 +1,3 @@
+{ "id": "stuntrally3", "title": "Stunt Rally 3.3 (Ogre-Next, OpenGL 4.5 core; the release has no Vulkan plugin)", "apis": ["gl"], "size": [1280, 720],
+  "frames": { "warmup": 50, "measure": 300 }, "timeout": 1000, "shot": 200,
+  "bytes": 2347819784, "license": "GPL-3.0" }

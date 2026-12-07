@@ -1,0 +1,42 @@
+; A double converted to a half rounding toward zero (OpFConvert decorated with FPRoundingMode RTZ), stored as 16 bits.
+               OpCapability Shader
+               OpCapability Float64
+               OpCapability Float16
+               OpCapability StorageBuffer16BitAccess
+               OpCapability UniformAndStorageBuffer16BitAccess
+               OpExtension "SPV_KHR_16bit_storage"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %In Block
+               OpMemberDecorate %In 0 Offset 0
+               OpDecorate %inv DescriptorSet 0
+               OpDecorate %inv Binding 0
+               OpDecorate %Out Block
+               OpMemberDecorate %Out 0 Offset 0
+               OpDecorate %outv DescriptorSet 0
+               OpDecorate %outv Binding 1
+               OpDecorate %h FPRoundingMode RTZ
+       %void = OpTypeVoid
+    %fn_void = OpTypeFunction %void
+     %double = OpTypeFloat 64
+       %half = OpTypeFloat 16
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+         %In = OpTypeStruct %double
+        %Out = OpTypeStruct %half
+      %pIn_sb = OpTypePointer StorageBuffer %In
+     %pOut_sb = OpTypePointer StorageBuffer %Out
+  %pdouble_sb = OpTypePointer StorageBuffer %double
+    %phalf_sb = OpTypePointer StorageBuffer %half
+        %inv = OpVariable %pIn_sb StorageBuffer
+       %outv = OpVariable %pOut_sb StorageBuffer
+       %main = OpFunction %void None %fn_void
+      %entry = OpLabel
+         %pd = OpAccessChain %pdouble_sb %inv %int_0
+          %d = OpLoad %double %pd
+          %h = OpFConvert %half %d
+         %ph = OpAccessChain %phalf_sb %outv %int_0
+               OpStore %ph %h
+               OpReturn
+               OpFunctionEnd

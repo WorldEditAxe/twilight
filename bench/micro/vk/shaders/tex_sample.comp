@@ -1,0 +1,16 @@
+#version 450
+// 8 filtered texture fetches per output element, at texel centres
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(binding = 0) uniform sampler2D tex;
+layout(std430, binding = 1) writeonly buffer Out { float outv[]; };
+layout(push_constant) uniform P { uint w; uint h; } p;
+void main() {
+  uint x = gl_GlobalInvocationID.x, y = gl_GlobalInvocationID.y;
+  if (x >= p.w || y >= p.h) return;
+  float s = 0.0;
+  for (uint k = 0u; k < 8u; k++) {
+    uint tx = (x * 3u + k * 5u) % p.w, ty = (y * 7u + k * 3u) % p.h;
+    s += textureLod(tex, (vec2(tx, ty) + 0.5) / vec2(p.w, p.h), 0.0).r;
+  }
+  outv[y * p.w + x] = s;
+}

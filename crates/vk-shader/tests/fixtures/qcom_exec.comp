@@ -1,0 +1,18 @@
+#version 450
+#extension GL_QCOM_image_processing : require
+#extension GL_QCOM_image_processing2 : require
+// The block matching operations of VK_QCOM_image_processing2 on R8 images, run by the dawn tests against a model of the specification.
+layout(local_size_x = 1) in;
+layout(set = 0, binding = 0) uniform texture2D target;
+layout(set = 0, binding = 1) uniform texture2D reference;
+layout(set = 0, binding = 2) uniform sampler smp;
+layout(set = 0, binding = 3) writeonly buffer Out { vec4 res[6]; } o;
+layout(push_constant, std430) uniform PushConstants { uvec2 targetCoord; uvec2 referenceCoord; uvec2 blockSize; } pc;
+void main() {
+    o.res[0] = textureBlockMatchWindowSADQCOM(sampler2D(target, smp), pc.targetCoord, sampler2D(reference, smp), pc.referenceCoord, pc.blockSize);
+    o.res[1] = textureBlockMatchWindowSSDQCOM(sampler2D(target, smp), pc.targetCoord, sampler2D(reference, smp), pc.referenceCoord, pc.blockSize);
+    o.res[2] = textureBlockMatchGatherSADQCOM(sampler2D(target, smp), pc.targetCoord, sampler2D(reference, smp), pc.referenceCoord, pc.blockSize);
+    o.res[3] = textureBlockMatchGatherSSDQCOM(sampler2D(target, smp), pc.targetCoord, sampler2D(reference, smp), pc.referenceCoord, pc.blockSize);
+    o.res[4] = textureBlockMatchSADQCOM(sampler2D(target, smp), pc.targetCoord, sampler2D(reference, smp), pc.referenceCoord, pc.blockSize);
+    o.res[5] = textureBlockMatchSSDQCOM(sampler2D(target, smp), pc.targetCoord, sampler2D(reference, smp), pc.referenceCoord, pc.blockSize);
+}

@@ -1,0 +1,38 @@
+#version 460 core
+#extension GL_EXT_shader_explicit_arithmetic_types : enable
+#extension GL_EXT_buffer_reference : enable
+#extension GL_NV_cooperative_vector : enable
+layout(local_size_x = 8, local_size_y = 1, local_size_z = 1) in;
+layout(set=0, binding=0) readonly buffer InputA { int8_t x[]; } inputA;
+layout(set=0, binding=1) readonly buffer InputB { uint32_t x[]; } inputB;
+layout(set=0, binding=2) readonly buffer InputC { uint32_t x[]; } inputC;
+layout(set=0, binding=3) buffer Output { int32_t x[]; } outputO;
+layout(set=0, binding=4) buffer Out8 { float16_t x[]; } out8;
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer Ref { uint32_t x[]; };
+layout(push_constant) uniform PC { Ref ref; } pc;
+shared uint32_t packedIn[64];
+void main()
+{
+   uint gi = gl_GlobalInvocationID.x;
+   // Non-packed signed 8-bit input, signed 8-bit matrix, 32-bit integer result with a 32-bit bias.
+   coopvecNV<int8_t, 16> a;
+   coopVecLoadNV(a, inputA.x, gi * 16);
+   coopvecNV<int32_t, 4> o;
+   coopVecMatMulAddNV(o, a, gl_ComponentTypeSignedInt8NV, inputB.x, 0, gl_ComponentTypeSignedInt8NV, inputC.x, 0, gl_ComponentTypeSignedInt32NV, 4, 16, gl_CooperativeVectorMatrixLayoutRowMajorNV, false, 16);
+   coopVecStoreNV(o, outputO.x, gi * 16);
+   // Packed input: four 8-bit values in each 32-bit component, from the Workgroup array and from a device address.
+   coopvecNV<uint32_t, 4> p;
+   coopVecLoadNV(p, packedIn, gi * 16);
+   coopvecNV<uint32_t, 4> q;
+   coopVecLoadNV(q, pc.ref.x, 0);
+   coopvecNV<int32_t, 4> r;
+   coopVecMatMulNV(r, p + q, gl_ComponentTypeSignedInt8PackedNV, inputB.x, 64, gl_ComponentTypeSignedInt8NV, 4, 16, gl_CooperativeVectorMatrixLayoutColumnMajorNV, true, 16);
+   coopVecStoreNV(r, outputO.x, 64 + gi * 16);
+   // A float8 matrix with a 16-bit float input and result.
+   coopvecNV<float16_t, 16> f;
+   coopVecLoadNV(f, out8.x, gi * 32);
+   coopvecNV<float16_t, 4> fo;
+   coopVecMatMulNV(fo, f, gl_ComponentTypeFloat16NV, inputB.x, 0, gl_ComponentTypeFloatE4M3NV, 4, 16, gl_CooperativeVectorMatrixLayoutInferencingOptimalNV, false, 0);
+   coopVecStoreNV(fo, out8.x, gi * 8);
+   coopVecReduceSumAccumulateNV(o, outputO.x, 0);
+}

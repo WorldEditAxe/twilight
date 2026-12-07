@@ -1,0 +1,41 @@
+; Debug information as DXC writes it: the end of a debug scope follows the terminator of the last block of a function (the CTS's
+; `spirv_assembly.instruction.compute.relaxed_with_forward_reference.static_method_shader`), one of them in a function that
+; returns a structure with no members.
+               OpCapability Shader
+               OpExtension "SPV_KHR_non_semantic_info"
+          %1 = OpExtInstImport "NonSemantic.Shader.DebugInfo.100"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %float
+        %ptr = OpTypePointer StorageBuffer %block
+%p_float = OpTypePointer StorageBuffer %float
+        %buf = OpVariable %ptr StorageBuffer
+         %c0 = OpConstant %int 0
+        %one = OpConstant %float 1
+          %A = OpTypeStruct
+       %fn_A = OpTypeFunction %A
+    %p_fn_A = OpTypePointer Function %A
+    %a_method = OpFunction %A None %fn_A
+ %a_entry = OpLabel
+          %a = OpVariable %p_fn_A Function
+        %val = OpLoad %A %a
+               OpReturnValue %val
+         %90 = OpExtInst %void %1 DebugNoScope
+               OpFunctionEnd
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+        %got = OpFunctionCall %A %a_method
+        %dst = OpAccessChain %p_float %buf %c0
+               OpStore %dst %one
+               OpReturn
+         %91 = OpExtInst %void %1 DebugNoScope
+               OpFunctionEnd

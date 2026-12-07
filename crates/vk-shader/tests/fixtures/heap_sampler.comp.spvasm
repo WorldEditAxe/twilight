@@ -1,0 +1,56 @@
+; Copied from the Vulkan CTS (vktBindingDescriptorHeapTests.cpp, SpirvTestType::SimpleSamplerHeap)
+               OpCapability Shader
+               OpCapability UntypedPointersKHR
+               OpCapability DescriptorHeapEXT
+               OpCapability Sampled1D
+               OpExtension "SPV_KHR_untyped_pointers"
+               OpExtension "SPV_EXT_descriptor_heap"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %1 "main" %2 %3
+               OpExecutionMode %1 LocalSize 1 1 1
+               OpDecorate %4 SpecId 0
+               OpDecorate %5 SpecId 1
+               OpDecorate %6 SpecId 2
+               OpDecorate %2 BuiltIn ResourceHeapEXT
+               OpDecorate %3 BuiltIn SamplerHeapEXT
+               OpMemberDecorateIdEXT %7 0 OffsetIdEXT %4
+               OpMemberDecorateIdEXT %7 1 OffsetIdEXT %5
+               OpMemberDecorateIdEXT %8 0 OffsetIdEXT %6
+               OpMemberDecorate %9 0 Offset 0
+         %10 = OpTypeVoid
+         %11 = OpTypeFunction %10
+         %12 = OpTypeInt 32 0
+         %13 = OpTypeVector %12 4
+         %14 = OpTypeFloat 32
+         %15 = OpConstant %12 0
+         %16 = OpConstant %12 1
+         %17 = OpConstant %14 0
+         %18 = OpConstant %14 1
+          %4 = OpSpecConstant %12 0
+          %6 = OpSpecConstant %12 0
+          %5 = OpSpecConstant %12 0
+         %19 = OpTypeImage %12 1D 0 0 0 1 Unknown
+         %20 = OpTypeBufferEXT StorageBuffer
+         %21 = OpTypeSampler
+         %22 = OpTypeSampledImage %19
+          %7 = OpTypeStruct %19 %20
+          %8 = OpTypeStruct %21
+          %9 = OpTypeStruct %12
+         %23 = OpTypePointer StorageBuffer %12
+         %24 = OpTypeUntypedPointerKHR UniformConstant
+          %2 = OpUntypedVariableKHR %24 UniformConstant
+          %3 = OpUntypedVariableKHR %24 UniformConstant
+          %1 = OpFunction %10 None %11
+         %25 = OpLabel
+         %26 = OpUntypedAccessChainKHR %24 %7 %2 %15
+         %27 = OpLoad %19 %26
+         %28 = OpUntypedAccessChainKHR %24 %8 %3 %15
+         %29 = OpLoad %21 %28
+         %30 = OpSampledImage %22 %27 %29
+         %31 = OpImageSampleExplicitLod %13 %30 %18 Lod %17
+         %32 = OpCompositeExtract %12 %31 0
+         %33 = OpUntypedAccessChainKHR %24 %7 %2 %16
+         %34 = OpBufferPointerEXT %23 %33
+               OpStore %34 %32
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,9 @@
+#version 450
+#extension GL_EXT_shader_image_load_formatted : require
+layout(local_size_x=1) in;
+layout(set=0,binding=0) uniform readonly image2D src;
+layout(set=0,binding=1) uniform writeonly uimage2D dst;
+void main() {
+  vec4 c = imageLoad(src, ivec2(gl_GlobalInvocationID.xy));
+  imageStore(dst, ivec2(gl_GlobalInvocationID.xy), uvec4(c * 255.0));
+}
