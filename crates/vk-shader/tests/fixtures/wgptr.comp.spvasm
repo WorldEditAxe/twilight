@@ -1,0 +1,53 @@
+; Variable pointers into workgroup memory: a pointer to one of two arrays selected by the invocation, stored to and
+; read back through the same pointer.
+               OpCapability Shader
+               OpCapability VariablePointers
+               OpExtension "SPV_KHR_variable_pointers"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gid %wa %wb %o
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %gid BuiltIn GlobalInvocationId
+               OpDecorate %rtarr ArrayStride 4
+               OpDecorate %blk Block
+               OpMemberDecorate %blk 0 Offset 0
+               OpDecorate %o DescriptorSet 0
+               OpDecorate %o Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+       %bool = OpTypeBool
+     %uint_4 = OpConstant %uint 4
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_9 = OpConstant %uint 9
+      %arr4 = OpTypeArray %uint %uint_4
+      %rtarr = OpTypeRuntimeArray %uint
+        %blk = OpTypeStruct %rtarr
+    %ptr_blk = OpTypePointer StorageBuffer %blk
+    %ptr_su = OpTypePointer StorageBuffer %uint
+          %o = OpVariable %ptr_blk StorageBuffer
+   %ptr_w_arr = OpTypePointer Workgroup %arr4
+    %ptr_w_u = OpTypePointer Workgroup %uint
+         %wa = OpVariable %ptr_w_arr Workgroup
+         %wb = OpVariable %ptr_w_arr Workgroup
+     %v3uint = OpTypeVector %uint 3
+  %ptr_in_v3 = OpTypePointer Input %v3uint
+  %ptr_in_u  = OpTypePointer Input %uint
+        %gid = OpVariable %ptr_in_v3 Input
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+       %gx_p = OpAccessChain %ptr_in_u %gid %uint_0
+         %gx = OpLoad %uint %gx_p
+        %odd = OpBitwiseAnd %uint %gx %uint_1
+          %c = OpIEqual %bool %odd %uint_1
+        %pwa = OpAccessChain %ptr_w_u %wa %gx
+        %pwb = OpAccessChain %ptr_w_u %wb %gx
+        %sel = OpSelect %ptr_w_u %c %pwa %pwb
+               OpStore %sel %uint_9
+               OpControlBarrier %uint_2 %uint_2 %uint_0
+        %got = OpLoad %uint %sel
+        %out = OpAccessChain %ptr_su %o %uint_0 %gx
+               OpStore %out %got
+               OpReturn
+               OpFunctionEnd

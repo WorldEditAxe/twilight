@@ -1,0 +1,41 @@
+; The inputs legal_mismatch.vert's outputs feed: a float at location 0 (the output has three components), a flat ivec2 at location 1
+; (four), and a vec4 at location 2 (four, the same).
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %a %b %c %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %a Location 0
+               OpDecorate %b Location 1
+               OpDecorate %b Flat
+               OpDecorate %c Location 2
+               OpDecorate %color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+        %int = OpTypeInt 32 1
+      %v2int = OpTypeVector %int 2
+%_ptr_in_f = OpTypePointer Input %float
+%_ptr_in_i2 = OpTypePointer Input %v2int
+%_ptr_in_v4 = OpTypePointer Input %v4float
+%_ptr_out_v4 = OpTypePointer Output %v4float
+          %a = OpVariable %_ptr_in_f Input
+          %b = OpVariable %_ptr_in_i2 Input
+          %c = OpVariable %_ptr_in_v4 Input
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %va = OpLoad %float %a
+         %vb = OpLoad %v2int %b
+         %vc = OpLoad %v4float %c
+         %bx = OpCompositeExtract %int %vb 0
+         %by = OpCompositeExtract %int %vb 1
+         %fx = OpConvertSToF %float %bx
+         %fy = OpConvertSToF %float %by
+         %s = OpFAdd %float %va %fx
+         %t = OpFAdd %float %s %fy
+         %sum = OpCompositeConstruct %v4float %t %t %t %t
+         %r = OpFAdd %v4float %sum %vc
+               OpStore %color %r
+               OpReturn
+               OpFunctionEnd

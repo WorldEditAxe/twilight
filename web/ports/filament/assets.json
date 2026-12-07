@@ -1,0 +1,49 @@
+{
+  "models": [
+    {
+      "id": "damaged-helmet", "name": "Damaged Helmet", "src": "Models/DamagedHelmet/glTF-Binary/DamagedHelmet.glb",
+      "credit": "theblueturtle_ (model, 2016); glTF conversion by ctxwing (2018)",
+      "license": "CC BY 4.0 (conversion) / CC BY-NC 4.0 (original model), as listed by Khronos",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/DamagedHelmet"
+    },
+    {
+      "id": "flight-helmet", "name": "Flight Helmet", "src": "Models/FlightHelmet/glTF/FlightHelmet.gltf",
+      "credit": "Khronos glTF Sample Assets (2018)", "license": "CC0 1.0",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/FlightHelmet"
+    },
+    {
+      "id": "toy-car", "name": "Toy Car", "src": "Models/ToyCar/glTF-Binary/ToyCar.glb",
+      "credit": "Khronos glTF Sample Assets (2020)", "license": "CC0 1.0",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/ToyCar"
+    },
+    {
+      "id": "sheen-chair", "name": "Sheen Chair", "src": "Models/SheenChair/glTF-Binary/SheenChair.glb",
+      "credit": "Wayfair, LLC (2020)", "license": "CC0 1.0",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair"
+    },
+    {
+      "id": "lantern", "name": "Lantern", "src": "Models/Lantern/glTF-Binary/Lantern.glb",
+      "credit": "Microsoft (2017), Frank Galligan (2018)", "license": "CC0 1.0",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/Lantern"
+    }
+  ],
+  "ibls": [
+    {
+      "id": "venice-sunset", "name": "Venice Sunset", "polyhaven": "venice_sunset", "intensity": 30000,
+      "credit": "Greg Zaal, Poly Haven", "license": "CC0 1.0", "url": "https://polyhaven.com/a/venice_sunset"
+    },
+    {
+      "id": "spruit-sunrise", "name": "Spruit Sunrise", "polyhaven": "spruit_sunrise", "intensity": 20000,
+      "credit": "Greg Zaal, Poly Haven", "license": "CC0 1.0", "url": "https://polyhaven.com/a/spruit_sunrise"
+    },
+    {
+      "id": "studio-small-08", "name": "Studio", "polyhaven": "studio_small_08", "intensity": 40000,
+      "credit": "Sergej Majboroda, Poly Haven", "license": "CC0 1.0", "url": "https://polyhaven.com/a/studio_small_08"
+    },
+    {
+      "id": "kloofendal-sky", "name": "Kloofendal Sky", "polyhaven": "kloofendal_48d_partly_cloudy_puresky", "intensity": 20000,
+      "credit": "Greg Zaal (original), Jarod Guest (sky edits), Poly Haven", "license": "CC0 1.0",
+      "url": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky"
+    }
+  ]
+}

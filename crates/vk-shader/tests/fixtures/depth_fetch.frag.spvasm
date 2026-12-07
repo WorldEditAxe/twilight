@@ -1,0 +1,36 @@
+; A fragment shader that fetches the texel under its fragment from a float image (of depths, when a depth image is bound) through a combined image sampler and writes it as its color.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %color %coord %tex
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %color Location 0
+               OpDecorate %coord BuiltIn FragCoord
+               OpDecorate %tex Binding 0
+               OpDecorate %tex DescriptorSet 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+    %v4float = OpTypeVector %float 4
+        %int = OpTypeInt 32 1
+      %v2int = OpTypeVector %int 2
+%_ptr_out_v4 = OpTypePointer Output %v4float
+ %_ptr_in_v4 = OpTypePointer Input %v4float
+      %color = OpVariable %_ptr_out_v4 Output
+      %coord = OpVariable %_ptr_in_v4 Input
+      %image = OpTypeImage %float 2D 0 0 0 1 Unknown
+    %sampled = OpTypeSampledImage %image
+ %_ptr_uc_si = OpTypePointer UniformConstant %sampled
+        %tex = OpVariable %_ptr_uc_si UniformConstant
+      %int_0 = OpConstant %int 0
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %c4 = OpLoad %v4float %coord
+         %c2 = OpVectorShuffle %v2float %c4 %c4 0 1
+         %ic = OpConvertFToS %v2int %c2
+         %si = OpLoad %sampled %tex
+         %im = OpImage %image %si
+          %t = OpImageFetch %v4float %im %ic Lod %int_0
+               OpStore %color %t
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,42 @@
+diff --git a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleTests.cpp b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleTests.cpp
+index ef28c18..8d06756 100644
+--- a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleTests.cpp
++++ b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleTests.cpp
+@@ -3817,20 +3817,33 @@ tcu::TestStatus SampleMaskWithDepthTestInstance::verifyImage(const tcu::ConstPix
+                     expectedPixel = expectedPixel * tcu::Vec4(0.5f);
+                 }
+ 
++                // (With FSR and post-depth coverage the mask is the covered pixel's samples plus those of the two partially
++                // covered pixels that pass the depth test, each within m_refCoverageAfterDepthTest as below: with the standard
++                // 8-sample locations two samples of each lie on the depth isoline, so the count is 18 of 32, not half.)
++                tcu::Vec4 lowPixel  = expectedPixel * (1.0f - threshold);
++                tcu::Vec4 highPixel = expectedPixel * (1.0f + threshold);
++                if (m_useFragmentShadingRate && m_enablePostDepthCoverage)
++                {
++                    const float samples = (float)m_rasterizationSamples;
++                    const float low  = (samples + 2.0f * (float)m_refCoverageAfterDepthTest[m_rasterizationSamples].min) / (4.0f * samples);
++                    const float high = (samples + 2.0f * (float)m_refCoverageAfterDepthTest[m_rasterizationSamples].max) / (4.0f * samples);
++                    lowPixel  = m_renderColor * tcu::Vec4(low) * (1.0f - threshold);
++                    highPixel = m_renderColor * tcu::Vec4(high) * (1.0f + threshold);
++                }
++
+                 bool localPass = true;
+                 for (uint32_t componentNdx = 0u; componentNdx < m_renderColor.SIZE; ++componentNdx)
+                 {
+                     if (m_renderColor[componentNdx] != 0.0f &&
+-                        (resultPixel[componentNdx] <= expectedPixel[componentNdx] * (1.0f - threshold) ||
+-                         resultPixel[componentNdx] >= expectedPixel[componentNdx] * (1.0f + threshold)))
++                        (resultPixel[componentNdx] <= lowPixel[componentNdx] ||
++                         resultPixel[componentNdx] >= highPixel[componentNdx]))
+                         localPass = false;
+                 }
+ 
+                 if (!localPass)
+                 {
+                     log << tcu::TestLog::Message << "x: " << x << " y: " << y << " Result: " << resultPixel
+-                        << " Reference range ( " << expectedPixel * (1.0f - threshold) << " ; "
+-                        << expectedPixel * (1.0f + threshold) << " )" << tcu::TestLog::EndMessage;
++                        << " Reference range ( " << lowPixel << " ; " << highPixel << " )" << tcu::TestLog::EndMessage;
+                     pass = false;
+                 }
+             }

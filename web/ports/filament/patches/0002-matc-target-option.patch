@@ -1,0 +1,16 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fcc3f612..175a1ac5 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -716,7 +716,10 @@ endif()
+ # ==================================================================================================
+ 
+ # Target system.
+-if (IS_MOBILE_TARGET)
++if (FILAMENT_MATC_TARGET)
++    # Twilight (WASM + Vulkan): the Vulkan driver reports the desktop shader model.
++    set(MATC_TARGET ${FILAMENT_MATC_TARGET})
++elseif (IS_MOBILE_TARGET)
+     set(MATC_TARGET mobile)
+ else()
+     set(MATC_TARGET desktop)

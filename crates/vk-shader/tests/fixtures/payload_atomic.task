@@ -1,0 +1,15 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+layout(local_size_x = 8) in;
+struct Data { int total; int slots[4]; };
+taskPayloadSharedEXT Data payload;
+void main() {
+    if (gl_LocalInvocationIndex == 0u) {
+        payload.total = 0;
+        payload.slots[0] = 1;
+    }
+    barrier();
+    atomicAdd(payload.total, int(gl_LocalInvocationIndex));
+    atomicAdd(payload.slots[gl_LocalInvocationIndex & 3u], 2);
+    EmitMeshTasksEXT(1, 1, 1);
+}

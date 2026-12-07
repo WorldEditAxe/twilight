@@ -1,0 +1,61 @@
+; The saturating accumulating dot products with a result of 8 and 16 bits saturate at the width of the result
+; (the CTS's `spirv_assembly.instruction.compute.opsdotaccsatkhr.*_out8`, `.._out16`), not at 32 bits.
+               OpCapability Shader
+               OpCapability Int8
+               OpCapability Int16
+               OpCapability DotProductKHR
+               OpCapability DotProductInput4x8BitPackedKHR
+               OpExtension "SPV_KHR_integer_dot_product"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 12
+               OpMemberDecorate %block 4 Offset 16
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+       %char = OpTypeInt 8 1
+      %uchar = OpTypeInt 8 0
+      %short = OpTypeInt 16 1
+      %block = OpTypeStruct %uint %uint %uint %uint %uint
+        %ptr = OpTypePointer StorageBuffer %block
+       %pu32 = OpTypePointer StorageBuffer %uint
+        %buf = OpVariable %ptr StorageBuffer
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pa = OpAccessChain %pu32 %buf %c0
+          %a = OpLoad %uint %pa
+         %pb = OpAccessChain %pu32 %buf %c1
+          %b = OpLoad %uint %pb
+         %pc = OpAccessChain %pu32 %buf %c2
+          %c = OpLoad %uint %pc
+       %acc8 = OpSConvert %char %c
+       %acc16 = OpSConvert %short %c
+       %uacc8 = OpUConvert %uchar %c
+        %s8 = OpSDotAccSatKHR %char %a %b %acc8 PackedVectorFormat4x8BitKHR
+        %s16 = OpSDotAccSatKHR %short %a %b %acc16 PackedVectorFormat4x8BitKHR
+        %u8 = OpUDotAccSatKHR %uchar %a %b %uacc8 PackedVectorFormat4x8BitKHR
+       %s8w = OpSConvert %int %s8
+      %s16w = OpSConvert %int %s16
+       %u8w = OpUConvert %uint %u8
+         %p3 = OpAccessChain %pu32 %buf %c3
+         %p4 = OpAccessChain %pu32 %buf %c4
+               OpStore %p3 %u8w
+         %s8u = OpBitcast %uint %s8w
+         %s16u = OpBitcast %uint %s16w
+               OpStore %p4 %s8u
+               OpStore %pa %s16u
+               OpReturn
+               OpFunctionEnd

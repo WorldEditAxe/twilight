@@ -1,0 +1,36 @@
+; `shared uvec4 wg_mem[num_elems] = {}` (VK_KHR_zero_initialize_workgroup_memory) with the length a specialization constant: the
+; variable's initializer is the null constant of the array, which WGSL has no place for on a workgroup variable.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %wg %out
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %num_elems SpecId 3
+               OpDecorate %arr_stride ArrayStride 4
+               OpDecorate %buffer Block
+               OpMemberDecorate %buffer 0 Offset 0
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+     %uint_0 = OpConstant %uint 0
+      %v4uint = OpTypeVector %uint 4
+  %num_elems = OpSpecConstant %uint 1024
+        %arr = OpTypeArray %v4uint %num_elems
+       %null = OpConstantNull %arr
+ %ptr_wg_arr = OpTypePointer Workgroup %arr
+         %wg = OpVariable %ptr_wg_arr Workgroup %null
+%ptr_wg_uint = OpTypePointer Workgroup %uint
+ %arr_stride = OpTypeRuntimeArray %uint
+     %buffer = OpTypeStruct %arr_stride
+ %ptr_buffer = OpTypePointer StorageBuffer %buffer
+%ptr_sb_uint = OpTypePointer StorageBuffer %uint
+        %out = OpVariable %ptr_buffer StorageBuffer
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %p = OpAccessChain %ptr_wg_uint %wg %uint_0 %uint_0
+         %v = OpLoad %uint %p
+         %q = OpAccessChain %ptr_sb_uint %out %uint_0 %uint_0
+               OpStore %q %v
+               OpReturn
+               OpFunctionEnd

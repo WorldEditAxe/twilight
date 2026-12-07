@@ -1,0 +1,50 @@
+; NoContraction on the product of a multiply and add, on the sum, and on neither (the CTS's
+; `spirv_assembly.instruction.compute.nocontraction`): a decorated operation is not fused with the one next to it.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 12
+               OpMemberDecorate %block 4 Offset 16
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+               OpDecorate %mul_a NoContraction
+               OpDecorate %add_b NoContraction
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %float %float %float %float %float
+        %ptr = OpTypePointer StorageBuffer %block
+    %p_float = OpTypePointer StorageBuffer %float
+        %buf = OpVariable %ptr StorageBuffer
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+         %m1 = OpConstant %float -1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pa = OpAccessChain %p_float %buf %c0
+          %a = OpLoad %float %pa
+         %pb = OpAccessChain %p_float %buf %c1
+          %b = OpLoad %float %pb
+      %mul_a = OpFMul %float %a %b
+      %add_a = OpFAdd %float %mul_a %m1
+         %p2 = OpAccessChain %p_float %buf %c2
+               OpStore %p2 %add_a
+      %mul_b = OpFMul %float %a %b
+      %add_b = OpFAdd %float %mul_b %m1
+         %p3 = OpAccessChain %p_float %buf %c3
+               OpStore %p3 %add_b
+      %mul_c = OpFMul %float %a %b
+      %add_c = OpFAdd %float %mul_c %m1
+         %p4 = OpAccessChain %p_float %buf %c4
+               OpStore %p4 %add_c
+               OpReturn
+               OpFunctionEnd

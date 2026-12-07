@@ -1,0 +1,4 @@
+{ "file_format_version": "1.2.0", "layer": { "name": "VK_LAYER_TWB_probe", "type": "GLOBAL",
+  "library_path": "./libVkLayer_twb_probe.so", "api_version": "1.3.0", "implementation_version": "1",
+  "description": "twb frame probe (frame times, picture, headless surfaces)",
+  "functions": { "vkNegotiateLoaderLayerInterfaceVersion": "vkNegotiateLoaderLayerInterfaceVersion" } } }

@@ -1,0 +1,40 @@
+; SPV_KHR_abort: a function that aborts with two words, called by the entry point, which stores to a buffer after the call
+; (the caller returns with the callee). Assembled with OpAbortKHR as the placeholder OpMemoryBarrier that the build of the fixture
+; patches to OpAbortKHR (5121).
+               OpCapability Shader
+               OpCapability AbortKHR
+               OpExtension "SPV_KHR_abort"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpMemberDecorate %Msg 0 Offset 0
+               OpMemberDecorate %Msg 1 Offset 4
+               OpDecorate %OutBuf BufferBlock
+               OpMemberDecorate %OutBuf 0 Offset 0
+               OpDecorate %out Binding 0
+               OpDecorate %out DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+     %uint_1 = OpConstant %uint 1
+     %uint_7 = OpConstant %uint 7
+     %uint_9 = OpConstant %uint 9
+        %Msg = OpTypeStruct %uint %uint
+     %OutBuf = OpTypeStruct %uint
+    %ptr_out = OpTypePointer Uniform %OutBuf
+    %ptr_u32 = OpTypePointer Uniform %uint
+        %out = OpVariable %ptr_out Uniform
+  %void_func = OpTypeFunction %void
+       %fail = OpFunction %void None %void_func
+    %fail_in = OpLabel
+        %msg = OpCompositeConstruct %Msg %uint_7 %uint_9
+               OpAbortKHR %Msg %msg
+               OpFunctionEnd
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+       %call = OpFunctionCall %void %fail
+        %dst = OpAccessChain %ptr_u32 %out %int_0
+               OpStore %dst %uint_1
+               OpReturn
+               OpFunctionEnd

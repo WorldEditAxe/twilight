@@ -1,0 +1,18 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#extension GL_EXT_shader_atomic_float2 : enable
+#extension GL_NV_shader_atomic_fp16_vector : require
+layout(local_size_x = 8) in;
+struct Data { f16vec2 pair; float16_t half_value; int count; };
+taskPayloadSharedEXT Data payload;
+void main() {
+    if (gl_LocalInvocationIndex == 0u) {
+        payload.pair = f16vec2(0.0hf);
+        payload.half_value = 3.0hf;
+        payload.count = 7;
+    }
+    barrier();
+    atomicAdd(payload.pair, f16vec2(1.0hf, 2.0hf));
+    EmitMeshTasksEXT(1, 1, 1);
+}

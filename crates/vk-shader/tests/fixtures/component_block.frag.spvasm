@@ -1,0 +1,37 @@
+; The input block of the CTS case interface_matching.decoration_mismatch.out_none_in_component0_member_of_block: a vec2 at location 0
+; and a vec4 at location 1 with `component = 0`, which makes every member of the block a member of a location group.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %blk %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %Blk Block
+               OpMemberDecorate %Blk 0 Location 0
+               OpMemberDecorate %Blk 1 Location 1
+               OpMemberDecorate %Blk 1 Component 0
+               OpDecorate %color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+    %v4float = OpTypeVector %float 4
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+        %Blk = OpTypeStruct %v2float %v4float
+%_ptr_in_Blk = OpTypePointer Input %Blk
+%_ptr_in_v2 = OpTypePointer Input %v2float
+%_ptr_in_v4 = OpTypePointer Input %v4float
+%_ptr_out_v4 = OpTypePointer Output %v4float
+        %blk = OpVariable %_ptr_in_Blk Input
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pa = OpAccessChain %_ptr_in_v2 %blk %int_0
+         %pb = OpAccessChain %_ptr_in_v4 %blk %int_1
+         %va = OpLoad %v2float %pa
+         %vb = OpLoad %v4float %pb
+         %wa = OpVectorShuffle %v4float %va %va 0 1 0 1
+          %r = OpFAdd %v4float %wa %vb
+               OpStore %color %r
+               OpReturn
+               OpFunctionEnd

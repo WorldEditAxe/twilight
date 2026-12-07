@@ -1,0 +1,35 @@
+; A constant array of 70000 items (more than WGSL allows an array type to have) stored whole to a block of 8-bit items: the
+; frontend declares it in chunks and stores it chunk by chunk. (The longest of the CTS's `spirv_assembly.constant_data` has 262128.)
+               OpCapability Shader
+               OpCapability Int8
+               OpCapability StorageBuffer8BitAccess
+               OpExtension "SPV_KHR_8bit_storage"
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %ssbo
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %strided_array_type ArrayStride 1
+               OpDecorate %SSBO_Block Block
+               OpMemberDecorate %SSBO_Block 0 Offset 0
+               OpDecorate %ssbo Binding 0
+               OpDecorate %ssbo DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+     %int8_t = OpTypeInt 8 1
+  %void_func = OpTypeFunction %void
+ %item_count = OpConstant %uint 70000
+     %uint_0 = OpConstant %uint 0
+%data_array_type = OpTypeArray %int8_t %item_count
+%strided_array_type = OpTypeArray %int8_t %item_count
+       %data = OpConstantNull %data_array_type
+%SSBO_Block = OpTypeStruct %strided_array_type
+%ssbo_ptr_type = OpTypePointer StorageBuffer %SSBO_Block
+%ssbo_array_ptr_type = OpTypePointer StorageBuffer %strided_array_type
+       %ssbo = OpVariable %ssbo_ptr_type StorageBuffer
+       %main = OpFunction %void None %void_func
+ %main_label = OpLabel
+%strided_data = OpCopyLogical %strided_array_type %data
+%ssbo_array_ptr = OpAccessChain %ssbo_array_ptr_type %ssbo %uint_0
+               OpStore %ssbo_array_ptr %strided_data
+               OpReturn
+               OpFunctionEnd

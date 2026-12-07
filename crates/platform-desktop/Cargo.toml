@@ -1,0 +1,28 @@
+[package]
+name = "platform-desktop"
+description = "The desktop libGL.so.1: every GL entry point of gl-api over Dawn, plus the headless twilight_* embedding API"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[lib]
+name = "GL"
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = ["gpu-process"]
+# Desktop Dawn: the GPU work in a process of its own (twilight-gpu).
+gpu-process = ["dep:gpu-remote"]
+# The guest's /dev/webgpu (libwebgpu.so.1 of webgpu-browser) in place of Dawn: build with --no-default-features.
+browser = ["gpu-dawn/browser"]
+
+[dependencies]
+gpu.workspace = true
+gl-core.workspace = true
+gl-api.workspace = true
+gpu-dawn.workspace = true
+gpu-remote = { workspace = true, optional = true }
+
+[lints]
+workspace = true

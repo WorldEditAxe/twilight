@@ -1,0 +1,25 @@
+diff --git a/external/vulkancts/modules/vulkan/pipeline/vktPipelineVertexInputTests.cpp b/external/vulkancts/modules/vulkan/pipeline/vktPipelineVertexInputTests.cpp
+index 0093d65..e29fbbe 100644
+--- a/external/vulkancts/modules/vulkan/pipeline/vktPipelineVertexInputTests.cpp
++++ b/external/vulkancts/modules/vulkan/pipeline/vktPipelineVertexInputTests.cpp
+@@ -1026,6 +1026,20 @@ std::string VertexInputTest::getGlslAttributeConditions(const AttributeInfo &att
+                                  << "clamp((" << representableDiff << " * (" << totalComponentCount << ".0 * float("
+                                  << indexId << ") + " << componentIndex << ".0)), 0.0, 1.0)) < " << threshold[orderNdx]
+                                  << ")\n";
++                    else if (isVertexFormatSRGB(attributeInfo.vkType) && rowNdx < 3)
++                    {
++                        // The color channels of an sRGB vertex format may be converted to linear (VK_KHR_maintenance10
++                        // requires it when the feature is enabled, and pipeline.*.vertex_input.srgb_vertex_formats passes
++                        // a linearized read): accept the raw unorm value or its sRGB-to-linear conversion. Alpha is raw.
++                        std::ostringstream e;
++                        e << std::fixed << "(" << representableDiff << " * (" << totalComponentCount << ".0 * float("
++                          << indexId << ") + " << componentIndex << ".0))";
++                        const std::string lin = "(" + e.str() + " <= 0.04045 ? " + e.str() + " / 12.92 : pow((" +
++                                                e.str() + " + 0.055) / 1.055, 2.4))";
++                        glslCode << indentStr << "if (abs(" << accessStr << " - " << e.str() << ") < "
++                                 << threshold[rowNdx] << " || abs(" << accessStr << " - " << lin << ") < "
++                                 << threshold[rowNdx] << ")\n";
++                    }
+                     else
+                         glslCode << indentStr << "if (abs(" << accessStr << " - "
+                                  << "(" << representableDiff << " * (" << totalComponentCount << ".0 * float("

@@ -1,0 +1,13 @@
+[package]
+name = "vk-inline-guard"
+description = "A Vulkan layer that keeps the driver from inlining exponential call graphs (SPIR-V DontInline)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "twilight_vklayer"
+crate-type = ["cdylib"]
+
+[lints]
+workspace = true

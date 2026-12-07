@@ -1,0 +1,136 @@
+; SPV_EXT_long_vector: the GLSL.std.450 instructions that need more than one scalar instruction per component (Reflect, FaceForward,
+; Refract, the Modf / Frexp pair of forms), the integer and logical component-wise ones, a 1-component vector, and a vector
+; of 16 components.
+               OpCapability Shader
+               OpCapability LongVectorEXT
+               OpExtension "SPV_EXT_long_vector"
+        %ext = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 32
+               OpMemberDecorate %B 2 Offset 64
+               OpDecorate %bvar DescriptorSet 0
+               OpDecorate %bvar Binding 0
+               OpDecorate %O Block
+               OpMemberDecorate %O 0 Offset 0
+               OpMemberDecorate %O 1 Offset 32
+               OpMemberDecorate %O 2 Offset 64
+               OpMemberDecorate %O 3 Offset 96
+               OpMemberDecorate %O 4 Offset 128
+               OpMemberDecorate %O 5 Offset 160
+               OpMemberDecorate %O 6 Offset 192
+               OpMemberDecorate %O 7 Offset 224
+               OpMemberDecorate %O 8 Offset 256
+               OpMemberDecorate %O 9 Offset 288
+               OpMemberDecorate %O 10 Offset 352
+               OpMemberDecorate %O 11 Offset 356
+               OpDecorate %ovar DescriptorSet 0
+               OpDecorate %ovar Binding 1
+        %void = OpTypeVoid
+     %fn_void = OpTypeFunction %void
+       %float = OpTypeFloat 32
+        %uint = OpTypeInt 32 0
+         %int = OpTypeInt 32 1
+        %bool = OpTypeBool
+      %uint_0 = OpConstant %uint 0
+      %uint_1 = OpConstant %uint 1
+      %uint_2 = OpConstant %uint 2
+      %uint_3 = OpConstant %uint 3
+      %uint_4 = OpConstant %uint 4
+      %uint_5 = OpConstant %uint 5
+      %uint_6 = OpConstant %uint 6
+      %uint_7 = OpConstant %uint 7
+      %uint_8 = OpConstant %uint 8
+      %uint_9 = OpConstant %uint 9
+     %uint_10 = OpConstant %uint 10
+     %uint_11 = OpConstant %uint 11
+     %uint_16 = OpConstant %uint 16
+      %uint_5c = OpConstant %uint 5
+         %v8f = OpTypeVector %float 8
+         %v8i = OpTypeVector %int 8
+         %v8u = OpTypeVector %uint 8
+         %v8b = OpTypeVector %bool 8
+        %v16f = OpTypeVector %float 16
+         %v1f = OpTypeVector %float 1
+           %B = OpTypeStruct %v8f %v8f %float
+           %O = OpTypeStruct %v8f %v8f %v8f %v8f %v8f %v8f %v8u %v8f %v8i %v16f %float %v1f
+   %modf_t = OpTypeStruct %v8f %v8f
+  %frexp_t = OpTypeStruct %v8f %v8i
+ %ptr_sb_B = OpTypePointer StorageBuffer %B
+ %ptr_sb_O = OpTypePointer StorageBuffer %O
+ %ptr_sb_v8f = OpTypePointer StorageBuffer %v8f
+ %ptr_sb_v8u = OpTypePointer StorageBuffer %v8u
+ %ptr_sb_v8i = OpTypePointer StorageBuffer %v8i
+ %ptr_sb_v16f = OpTypePointer StorageBuffer %v16f
+ %ptr_sb_v1f = OpTypePointer StorageBuffer %v1f
+ %ptr_sb_float = OpTypePointer StorageBuffer %float
+ %ptr_fn_v8f = OpTypePointer Function %v8f
+ %ptr_fn_v8i = OpTypePointer Function %v8i
+        %bvar = OpVariable %ptr_sb_B StorageBuffer
+        %ovar = OpVariable %ptr_sb_O StorageBuffer
+        %main = OpFunction %void None %fn_void
+       %entry = OpLabel
+      %whole = OpVariable %ptr_fn_v8f Function
+        %expo = OpVariable %ptr_fn_v8i Function
+         %p_a = OpAccessChain %ptr_sb_v8f %bvar %uint_0
+           %a = OpLoad %v8f %p_a
+         %p_b = OpAccessChain %ptr_sb_v8f %bvar %uint_1
+           %b = OpLoad %v8f %p_b
+         %p_e = OpAccessChain %ptr_sb_float %bvar %uint_2
+         %eta = OpLoad %float %p_e
+        %refl = OpExtInst %v8f %ext Reflect %a %b
+         %ff = OpExtInst %v8f %ext FaceForward %a %b %a
+        %refr = OpExtInst %v8f %ext Refract %a %b %eta
+        %frac = OpExtInst %v8f %ext Modf %a %whole
+       %whole_l = OpLoad %v8f %whole
+        %msr = OpExtInst %modf_t %ext ModfStruct %b
+        %msf = OpCompositeExtract %v8f %msr 1
+        %fsig = OpExtInst %v8f %ext Frexp %a %expo
+        %expo_l = OpLoad %v8i %expo
+        %fsr = OpExtInst %frexp_t %ext FrexpStruct %b
+        %fse = OpCompositeExtract %v8i %fsr 1
+         %mix = OpExtInst %v8f %ext FMix %a %b %refl
+         %fma = OpExtInst %v8f %ext Fma %a %b %mix
+         %pw = OpExtInst %v8f %ext Pow %a %b
+        %abits = OpBitcast %v8u %a
+        %shl = OpShiftLeftLogical %v8u %abits %abits
+        %cnt = OpBitCount %v8u %shl
+        %ai = OpBitcast %v8i %a
+        %smax = OpExtInst %v8i %ext SMax %ai %fse
+        %cmp = OpFOrdLessThan %v8b %a %b
+        %ncmp = OpLogicalNot %v8b %cmp
+        %sel = OpSelect %v8u %ncmp %cnt %abits
+        %wide = OpCompositeConstruct %v16f %a %b
+        %wide2 = OpFMul %v16f %wide %wide
+        %one = OpCompositeConstruct %v1f %eta
+         %o0 = OpAccessChain %ptr_sb_v8f %ovar %uint_0
+               OpStore %o0 %refl
+         %o1 = OpAccessChain %ptr_sb_v8f %ovar %uint_1
+               OpStore %o1 %ff
+         %o2 = OpAccessChain %ptr_sb_v8f %ovar %uint_2
+               OpStore %o2 %refr
+         %o3 = OpAccessChain %ptr_sb_v8f %ovar %uint_3
+               OpStore %o3 %frac
+         %o4 = OpAccessChain %ptr_sb_v8f %ovar %uint_4
+               OpStore %o4 %whole_l
+         %o5 = OpAccessChain %ptr_sb_v8f %ovar %uint_5
+               OpStore %o5 %msf
+         %o6 = OpAccessChain %ptr_sb_v8u %ovar %uint_6
+               OpStore %o6 %sel
+         %o7 = OpAccessChain %ptr_sb_v8f %ovar %uint_7
+               OpStore %o7 %fma
+         %o8 = OpAccessChain %ptr_sb_v8i %ovar %uint_8
+               OpStore %o8 %smax
+         %o9 = OpAccessChain %ptr_sb_v16f %ovar %uint_9
+               OpStore %o9 %wide2
+        %o10 = OpAccessChain %ptr_sb_float %ovar %uint_10
+        %pw0 = OpCompositeExtract %float %pw 0
+               OpStore %o10 %pw0
+        %o11 = OpAccessChain %ptr_sb_v1f %ovar %uint_11
+               OpStore %o11 %one
+        %ex0 = OpCompositeExtract %int %expo_l 0
+               OpReturn
+               OpFunctionEnd

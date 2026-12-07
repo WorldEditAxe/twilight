@@ -1,0 +1,35 @@
+diff --git a/Quake/snd_mem.c b/Quake/snd_mem.c
+index 11c5f56..b0f1e5a 100644
+--- a/Quake/snd_mem.c
++++ b/Quake/snd_mem.c
+@@ -35,7 +35,7 @@ static void ResampleSfx (sfx_t *sfx, int inrate, int inwidth, byte *data)
+ 	int	  srcsample;
+ 	float stepscale;
+ 	int	  i;
+-	int	  sample, fracstep;
++	int	  sample;
+ 
+ 	sfxcache_t *sc = sfx->cache;
+ 
+@@ -63,14 +63,15 @@ static void ResampleSfx (sfx_t *sfx, int inrate, int inwidth, byte *data)
+ 	}
+ 	else
+ 	{
+-		// general case
+-		// samplefrac can overflow 2**31 with very big sounds, see below.
+-		int64_t samplefrac = 0;
+-		fracstep = (int)(stepscale * 256);
++		// general case: the step through the source in 32.32 fixed point. With 8 bits of fraction (upstream) the step is
++		// truncated: 11025 Hz to 48 kHz steps 58/256 instead of 58.8/256, which plays every sound 1.4 % (a quarter tone)
++		// flat and drops its end; 32 bits keep any pair of rates exact to well under a cent.
++		int64_t		  samplefrac = 0;
++		const int64_t fracstep64 = (int64_t)((double)inrate / shm->speed * 4294967296.0);
+ 		for (i = 0; i < outcount; i++)
+ 		{
+-			srcsample = (int)(samplefrac >> 8);
+-			samplefrac += fracstep; // need int64_t here to prevent overflow...
++			srcsample = (int)(samplefrac >> 32);
++			samplefrac += fracstep64;
+ 			if (inwidth == 2)
+ 				sample = LittleShort (((short *)data)[srcsample]);
+ 			else

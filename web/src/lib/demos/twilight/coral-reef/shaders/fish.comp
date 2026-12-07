@@ -1,0 +1,121 @@
+#version 450
+// The schools, one step forward: a compute shader moves every fish each frame.
+//
+// Each fish follows three rules of flocking (keep apart, match the neighbours' heading, stay with the school), with a
+// twist that keeps it cheap: instead of searching for its neighbours it asks a dozen random schoolmates each frame.
+// Over a few frames that is as good as knowing them all. On top: follow the school's wandering target, stay off the
+// reef and out of the air, and get out of the diver's way.
+#include "common.glsl"
+#include "fish.glsl"
+
+layout(local_size_x = 64) in;
+
+layout(set = 0, binding = 1) buffer Fishes { Fish fish[]; };
+layout(set = 0, binding = 2) uniform sampler2D uTerrain;
+layout(set = 0, binding = 3) buffer Counts { uint counts[]; };        // fish in each list (zeroed before this pass)
+layout(set = 0, binding = 4) writeonly buffer Lists { uint lists[]; };   // list k starts at k * count
+
+const float EXTENT = 56.0;
+
+float ground(vec2 xz) {
+	return textureLod(uTerrain, xz / (2.0 * EXTENT) + 0.5, 0.0).r;
+}
+
+void main() {
+	uint index = gl_GlobalInvocationID.x;
+	uint count = uint(G.counts.x);
+	if (index >= count) return;
+	float dt = min(G.surge.w, 0.05);
+	Fish me = fish[index];
+	vec3 p = me.position.xyz, v = me.velocity.xyz;
+	float size = sizeOf(index, count);
+	uint school = schoolOf(index, count);
+	vec3 random = hash31(float(index) * 1.37 + G.lens.w * 0.731);
+
+	vec3 force = vec3(0.0);
+
+	// The school's target: no pull inside its radius, a firm one outside.
+	vec4 target = G.schools[school];
+	vec3 toTarget = target.xyz - p;
+	float away = length(toTarget);
+	force += toTarget / max(away, 0.01) * smoothstep(0.35 * target.w, 1.6 * target.w, away) * 2.2;
+
+	// Twelve schoolmates picked at random.
+	float personal = size * 2.2;
+	vec3 heading = vec3(0.0), centre = vec3(0.0);
+	float seen = 0.0;
+	for (int k = 0; k < 12; k++) {
+		uint other = mateOf(school, count, hash11(float(index) * 0.731 + float(k) * 17.13 + G.lens.w * 1.618));
+		if (other == index || other >= count) continue;
+		vec3 d = fish[other].position.xyz - p;
+		float dist = length(d);
+		if (dist < personal) force -= d / max(dist, 0.001) * (personal - dist) / personal * 9.0;
+		float w = 1.0 / (1.0 + dist * dist * 0.6);
+		heading += fish[other].velocity.xyz * w;
+		centre += d * w;
+		seen += w;
+	}
+	if (seen > 0.0) {
+		force += (heading / seen - v) * 1.4;
+		force += centre / seen * 0.35;
+	}
+
+	// The reef ahead: climb over it. The surface: stay under it.
+	vec2 ahead = p.xz + v.xz * 0.9;
+	float floorY = max(ground(p.xz), ground(ahead)) + 0.55 + size * 2.0;
+	force.y += max(floorY - p.y, 0.0) * 14.0;
+	vec2 uphill = vec2(ground(ahead + vec2(0.7, 0.0)) - ground(ahead - vec2(0.7, 0.0)), ground(ahead + vec2(0.0, 0.7)) - ground(ahead - vec2(0.0, 0.7)));
+	force.xz -= uphill * smoothstep(1.5, 0.2, p.y - floorY) * 1.5;
+	force.y -= max(p.y + 1.4, 0.0) * 10.0;
+
+	// The diver.
+	vec3 fromEye = p - G.camera.xyz;
+	float eye = length(fromEye);
+	force += fromEye / max(eye, 0.01) * smoothstep(1.6, 0.4, eye) * 16.0;
+
+	// A restless wander, different for every fish, and a twitch now and then.
+	float t = TIME * 0.6 + float(index) * 0.37;
+	force += vec3(sin(t * 1.3 + p.z * 0.8), 0.35 * sin(t * 1.9 + p.x), cos(t * 1.1 + p.x * 0.8)) * 0.55;
+	force += (random - 0.5) * vec3(1.0, 0.3, 1.0) * step(0.985, random.y) * 40.0;
+
+	v += force * dt;
+	// Fish swim level: vertical speed dies away. And each kind has its cruising speed.
+	v.y *= 1.0 - 1.6 * dt;
+	// Each kind has its cruising speed, each fish its own, and it idles and spurts.
+	float cruise = (0.5 + 3.2 * size + 0.5 * hash11(float(index) * 3.7)) * (0.8 + 0.4 * sin(TIME * 0.7 + float(index) * 2.1));
+	float speed = length(v);
+	speed = mix(speed, clamp(speed, cruise * 0.7, cruise * 2.4), 0.2);
+	v = normalize(v + vec3(1e-5, 0.0, 0.0)) * speed;
+	// Nose up or down by a quarter turn at most: fish do not swim on end.
+	float level = length(v.xz);
+	v.y = clamp(v.y, -0.4 * level, 0.4 * level);
+	p += v * dt;
+
+	// The tail beats faster the faster the fish swims.
+	float beat = me.position.w + dt * (5.0 + 9.0 * speed / max(size * 6.0, 0.3)) * (0.8 + 0.4 * traitsOf(index).z);
+	// The close-up (?reef-fishcam): the first fish of one kind keeps station a metre before the lens, turning slowly
+	// between side-on and three-quarter view. It swims as it would; the dive carries the camera along with it.
+	uint posed = uint(G.planes.w) - 1u;
+	if (G.planes.w > 0.5 && index == schoolStart(posed, count)) {
+		vec4 ahead = G.invViewProj * vec4(0.0, 0.0, 0.5, 1.0);
+		vec3 forward = normalize(ahead.xyz / ahead.w - G.camera.xyz);
+		vec3 side = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
+		float a = 0.75 * sin(TIME * 0.35);
+		v = (side * cos(a) + forward * sin(a)) * cruise;
+		p = G.camera.xyz + forward * (0.12 + 1.5 * size) + side * 0.25 * size * sin(TIME * 0.5) - vec3(0.0, 0.02, 0.0);
+	}
+	// Is it in view, and how close? A fish outside the frustum is not drawn at all; one within a few metres gets the
+	// fine mesh. Each joins its list with an atomic counter, as many threads do this at once.
+	vec4 clip = G.viewProj * vec4(p, 1.0);
+	float margin = size * 1.2;
+	if (clip.w > -margin && all(lessThan(abs(clip.xy), vec2(clip.w + margin * 2.5))) && clip.w < 46.0) {
+		uint list = school * 2u + (clip.w < FISH_FINE_WITHIN ? 0u : 1u);
+		uint slot = atomicAdd(counts[list], 1u);
+		lists[list * count + slot] = index;
+	}
+	fish[index].position = vec4(p, mod(beat, 2.0 * PI));
+	// Turning, a fish rolls into the turn, as a bird or an aeroplane does; a shoal that wheels shows its flanks.
+	vec3 right = normalize(cross(v, vec3(0.0, 1.0, 0.0)) + vec3(0.0, 0.0, 1e-5));
+	float bank = mix(me.velocity.w, clamp(dot(force, right) * 0.14, -0.75, 0.75), min(1.0, 5.0 * dt));
+	fish[index].velocity = vec4(v, bank);
+}

@@ -1,0 +1,8 @@
+#version 450
+#extension GL_NV_mesh_shader : require
+layout(local_size_x = 2) in;
+taskNV out Task { vec4 payload[2]; } td;
+void main() {
+    td.payload[gl_LocalInvocationIndex] = vec4(gl_WorkGroupID, float(gl_LocalInvocationIndex));
+    gl_TaskCountNV = 2;
+}

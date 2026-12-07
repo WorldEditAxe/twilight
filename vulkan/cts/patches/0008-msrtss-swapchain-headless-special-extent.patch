@@ -1,0 +1,17 @@
+diff --git a/external/vulkancts/modules/vulkan/wsi/vktWsiMultisampledRenderToSwapchainTests.cpp b/external/vulkancts/modules/vulkan/wsi/vktWsiMultisampledRenderToSwapchainTests.cpp
+index 6f6be7d..5fca639 100644
+--- a/external/vulkancts/modules/vulkan/wsi/vktWsiMultisampledRenderToSwapchainTests.cpp
++++ b/external/vulkancts/modules/vulkan/wsi/vktWsiMultisampledRenderToSwapchainTests.cpp
+@@ -279,7 +279,11 @@ vk::VkSwapchainCreateInfoKHR getBasicSwapchainParameters(const vk::InstanceInter
+                                                      capabilities.minImageCount,
+                                                      formats[formatNdx].format,
+                                                      formats[formatNdx].colorSpace,
+-                                                     capabilities.currentExtent,
++                                                     // A headless surface (and any surface whose size the swapchain decides) has the special
++                                                     // currentExtent (0xFFFFFFFF, 0xFFFFFFFF): the swapchain then takes the size the window was made with.
++                                                     capabilities.currentExtent.width == 0xFFFFFFFFu ?
++                                                         vk::makeExtent2D(256u, 256u) :
++                                                         capabilities.currentExtent,
+                                                      1u,
+                                                      vk::VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | commonImageUsageFlags,
+                                                      vk::VK_SHARING_MODE_EXCLUSIVE,

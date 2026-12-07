@@ -1,0 +1,18 @@
+#version 450
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#extension GL_NV_shader_atomic_fp16_vector : enable
+layout(local_size_x = 4) in;
+layout(std430, binding = 0) buffer B { f16vec2 a[4]; f16vec4 b[4]; } buf;
+shared f16vec2 sh;
+void main() {
+    uint i = gl_LocalInvocationID.x;
+    f16vec2 o1 = atomicAdd(buf.a[i], f16vec2(1.0hf, 2.0hf));
+    f16vec4 o2 = atomicAdd(buf.b[i], f16vec4(1.0hf));
+    f16vec4 o3 = atomicMin(buf.b[i], f16vec4(1.5hf));
+    f16vec4 o4 = atomicMax(buf.b[i], f16vec4(0.5hf));
+    f16vec4 o5 = atomicExchange(buf.b[i], f16vec4(7.0hf));
+    if (i == 0) sh = f16vec2(0.0hf);
+    barrier();
+    f16vec2 o6 = atomicAdd(sh, f16vec2(1.0hf));
+    buf.a[i] = o1 + o6 + f16vec2(o2.x + o3.y + o4.z + o5.w);
+}

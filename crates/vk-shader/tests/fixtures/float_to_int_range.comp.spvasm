@@ -1,0 +1,56 @@
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 16
+               OpMemberDecorate %block 2 Offset 32
+               OpMemberDecorate %block 3 Offset 48
+               OpMemberDecorate %block 4 Offset 52
+               OpMemberDecorate %block 5 Offset 56
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+    %v4float = OpTypeVector %float 4
+      %v4int = OpTypeVector %int 4
+     %v4uint = OpTypeVector %uint 4
+      %block = OpTypeStruct %v4float %v4int %v4uint %float %int %uint
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+   %p_v4float = OpTypePointer StorageBuffer %v4float
+     %p_v4int = OpTypePointer StorageBuffer %v4int
+    %p_v4uint = OpTypePointer StorageBuffer %v4uint
+    %p_float = OpTypePointer StorageBuffer %float
+      %p_int = OpTypePointer StorageBuffer %int
+     %p_uint = OpTypePointer StorageBuffer %uint
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+         %c5 = OpConstant %int 5
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pf = OpAccessChain %p_v4float %buf %c0
+          %f = OpLoad %v4float %pf
+          %i = OpConvertFToS %v4int %f
+         %pi = OpAccessChain %p_v4int %buf %c1
+               OpStore %pi %i
+          %u = OpConvertFToU %v4uint %f
+         %pu = OpAccessChain %p_v4uint %buf %c2
+               OpStore %pu %u
+         %ps = OpAccessChain %p_float %buf %c3
+          %s = OpLoad %float %ps
+         %si = OpConvertFToS %int %s
+        %psi = OpAccessChain %p_int %buf %c4
+               OpStore %psi %si
+         %su = OpConvertFToU %uint %s
+        %psu = OpAccessChain %p_uint %buf %c5
+               OpStore %psu %su
+               OpReturn
+               OpFunctionEnd

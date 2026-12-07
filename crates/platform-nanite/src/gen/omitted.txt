@@ -1,0 +1,1 @@
+glDrawTextureNV: more floating point arguments than registers

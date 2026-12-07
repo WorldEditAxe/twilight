@@ -1,0 +1,21 @@
+{
+  "suites": {
+    "vk": {
+      "api": "vk",
+      "title": "vkbench: real-world Vulkan workloads (compute, graphics, call overhead)",
+      "dir": "vk",
+      "build": ["make"],
+      "bin": "build/vkbench",
+      "groups": {"A": "gpu", "B": "mixed", "C": "cpu"}
+    },
+    "gl": {
+      "api": "gl",
+      "title": "glbench: real-world OpenGL 4.6 workloads (compute, graphics, call overhead)",
+      "dir": "gl",
+      "build": ["make", "build/glbench"],
+      "bin": "build/glbench",
+      "groups": {"A": "gpu", "B": "mixed", "C": "cpu"},
+      "drawcalls": {"bin": "../../../examples/drawcalls/drawcalls-gl", "build": ["make", "-C", "../../../examples/drawcalls", "gl"], "bound": "cpu"}
+    }
+  }
+}

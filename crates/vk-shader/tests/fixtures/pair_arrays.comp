@@ -1,0 +1,7 @@
+#version 450
+layout(local_size_x=1) in;
+layout(push_constant) uniform P { uint a; uint b; };
+layout(set=0, binding=0) uniform texture2D texs[4];
+layout(set=0, binding=1) uniform sampler smps[3];
+layout(set=0, binding=2) buffer O { vec4 data[]; } o;
+void main() { o.data[0] = texture(sampler2D(texs[a], smps[b]), vec2(0.5)); }

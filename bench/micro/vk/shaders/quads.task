@@ -1,0 +1,11 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+// one task workgroup per group of 16 rectangles: culls three quarters of the groups, forwards the others to one mesh workgroup
+layout(local_size_x = 1) in;
+struct Payload { uint group; };
+taskPayloadSharedEXT Payload payload;
+void main() {
+  uint g = gl_WorkGroupID.x;
+  payload.group = g;
+  EmitMeshTasksEXT((((g * 2654435761u) >> 13) & 3u) != 0u ? 1u : 0u, 1u, 1u);
+}

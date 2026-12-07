@@ -1,0 +1,59 @@
+; 64-bit atomics on two blocks that are raw arrays of words (they have a 16-bit member): two descriptors may bind one memory at
+; different offsets, so the words of the two have no common address.
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability Int64Atomics
+               OpCapability Int16
+               OpCapability Float64
+               OpCapability AtomicFloat64AddEXT
+               OpCapability StorageBuffer16BitAccess
+               OpExtension "SPV_KHR_16bit_storage"
+               OpExtension "SPV_EXT_shader_atomic_float_add"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %lidx
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %lidx BuiltIn LocalInvocationIndex
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 8
+               OpMemberDecorate %B 2 Offset 16
+               OpMemberDecorate %B 3 Offset 24
+               OpDecorate %b Binding 0
+               OpDecorate %c Binding 1
+               OpDecorate %c DescriptorSet 0
+               OpDecorate %b DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+     %ushort = OpTypeInt 16 0
+      %ulong = OpTypeInt 64 0
+     %double = OpTypeFloat 64
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+    %ulong_0 = OpConstant %ulong 0
+          %B = OpTypeStruct %ushort %ulong %ulong %double
+     %ptr_b = OpTypePointer StorageBuffer %B
+  %ptr_b_ul = OpTypePointer StorageBuffer %ulong
+   %ptr_b_d = OpTypePointer StorageBuffer %double
+  %ptr_in_u = OpTypePointer Input %uint
+          %b = OpVariable %ptr_b StorageBuffer
+          %c = OpVariable %ptr_b StorageBuffer
+       %lidx = OpVariable %ptr_in_u Input
+  %void_func = OpTypeFunction %void
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+        %lid = OpLoad %uint %lidx
+          %v = OpUConvert %ulong %lid
+         %dv = OpConvertUToF %double %lid
+         %p1 = OpAccessChain %ptr_b_ul %b %int_1
+         %r1 = OpAtomicIAdd %ulong %p1 %uint_1 %uint_0 %v
+         %p2 = OpAccessChain %ptr_b_ul %c %int_2
+         %r2 = OpAtomicUMin %ulong %p2 %uint_1 %uint_0 %v
+               OpAtomicStore %p1 %uint_1 %uint_0 %r2
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,16 @@
+diff --git a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleShaderFragmentMaskTests.cpp b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleShaderFragmentMaskTests.cpp
+index cf75d4e..c9dd7e9 100644
+--- a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleShaderFragmentMaskTests.cpp
++++ b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleShaderFragmentMaskTests.cpp
+@@ -334,6 +334,11 @@ void checkRequirements(Context &context, TestParams params)
+     if (!isExtensionStructSupported(supportedExtensions, RequiredExtension("VK_AMD_shader_fragment_mask")))
+         TCU_THROW(NotSupportedError, "VK_AMD_shader_fragment_mask not supported");
+ 
++    // The fragment mask is one 32-bit word of 4 bits per sample: it describes at most 8 samples, and the shaders' shift of
++    // 4 * sampleNdx goes past the word (undefined) for samples 8 to 15.
++    if (params.numColorSamples > VK_SAMPLE_COUNT_8_BIT)
++        TCU_THROW(NotSupportedError, "A 32-bit fragment mask holds at most 8 samples");
++
+     const auto &limits = context.getDeviceProperties().limits;
+ 
+     if ((limits.framebufferColorSampleCounts & params.numColorSamples) == 0u)

@@ -1,0 +1,20 @@
+#version 450
+// one Stockham radix-2 stage (ns = 1, 2, 4, ...), forward transform, natural order output
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer In { vec2 xin[]; };
+layout(std430, binding = 1) writeonly buffer Out { vec2 xout[]; };
+layout(push_constant) uniform P { uint n; uint ns; } p;
+void main() {
+  uint j = gl_GlobalInvocationID.x;
+  uint half_n = p.n / 2u;
+  if (j >= half_n) return;
+  uint k = j & (p.ns - 1u);
+  float ang = -3.14159265358979323846 * float(k) / float(p.ns);
+  vec2 tw = vec2(cos(ang), sin(ang));
+  vec2 a = xin[j];
+  vec2 b = xin[j + half_n];
+  vec2 bt = vec2(b.x * tw.x - b.y * tw.y, b.x * tw.y + b.y * tw.x);
+  uint o0 = (j / p.ns) * 2u * p.ns + k;
+  xout[o0] = a + bt;
+  xout[o0 + p.ns] = a - bt;
+}

@@ -1,0 +1,62 @@
+; Two pointer parameters that are one variable (the CTS pointer_parameter.param_to_param test): func(&a, &a) stores 5 through
+; the second and 2 through the first and loads the second, which is 2 when they alias, and func(&a, &b) loads 5.
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_GlobalInvocationID
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %_arr_float_uint_128 ArrayStride 4
+               OpMemberDecorate %Output 0 Offset 0
+               OpDecorate %Output BufferBlock
+               OpDecorate %dataOutput DescriptorSet 0
+               OpDecorate %dataOutput Binding 0
+               OpDecorate %f Aliased
+               OpDecorate %g Aliased
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+       %void = OpTypeVoid
+  %void_func = OpTypeFunction %void
+      %float = OpTypeFloat 32
+%_ptr_Function_float = OpTypePointer Function %float
+ %func_decl = OpTypeFunction %float %_ptr_Function_float %_ptr_Function_float
+    %float_0 = OpConstant %float 0
+    %float_5 = OpConstant %float 5
+    %float_2 = OpConstant %float 2
+       %uint = OpTypeInt 32 0
+   %uint_128 = OpConstant %uint 128
+%_arr_float_uint_128 = OpTypeArray %float %uint_128
+     %Output = OpTypeStruct %_arr_float_uint_128
+%_ptr_Uniform_Output = OpTypePointer Uniform %Output
+ %dataOutput = OpVariable %_ptr_Uniform_Output Uniform
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+     %uint_0 = OpConstant %uint 0
+%_ptr_Input_uint = OpTypePointer Input %uint
+%_ptr_Uniform_float = OpTypePointer Uniform %float
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+          %a = OpVariable %_ptr_Function_float Function %float_0
+          %b = OpVariable %_ptr_Function_float Function %float_0
+          %o = OpVariable %_ptr_Function_float Function %float_0
+       %ret0 = OpFunctionCall %float %func %a %a
+               OpStore %o %ret0
+       %ret1 = OpFunctionCall %float %func %a %b
+      %o_val = OpLoad %float %o
+        %sum = OpFAdd %float %o_val %ret1
+ %inv_id_ptr = OpAccessChain %_ptr_Input_uint %gl_GlobalInvocationID %uint_0
+     %inv_id = OpLoad %uint %inv_id_ptr
+    %out_ptr = OpAccessChain %_ptr_Uniform_float %dataOutput %int_0 %inv_id
+               OpStore %out_ptr %sum
+               OpReturn
+               OpFunctionEnd
+       %func = OpFunction %float None %func_decl
+          %f = OpFunctionParameter %_ptr_Function_float
+          %g = OpFunctionParameter %_ptr_Function_float
+ %func_entry = OpLabel
+               OpStore %g %float_5
+               OpStore %f %float_2
+  %func_ret = OpLoad %float %g
+               OpReturnValue %func_ret
+               OpFunctionEnd

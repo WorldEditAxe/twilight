@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emscripten + OpenGL 4.6 on Twilight</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: dark; --bg: #0b0d12; --fg: #e6e9ee; --muted: #9aa3b2; --panel: #13161d; --line: #262b35; --error: #ff8a80; }
+  html, body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  p.lead { margin: 0 0 16px; color: var(--muted); }
+  canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line); border-radius: 6px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 10px 0; color: var(--muted); font-size: 0.9rem; }
+  pre { margin: 0; padding: 12px; overflow: auto; max-height: 220px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; }
+  pre .error { color: var(--error); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Emscripten + OpenGL 4.6 on Twilight</h1>
+  <p class="lead">A C program built with Emscripten against desktop OpenGL 4.6 core: 32768 particles moved by a compute shader and drawn with one
+    <code>glMultiDrawElementsIndirectCount</code> per frame (<code>gl_DrawID</code>, <code>gl_BaseInstance</code>), over an anisotropically filtered floor.
+    Its GL calls go straight into Twilight, which renders them with WebGPU. No WebGL.</p>
+  <canvas id="canvas"></canvas>
+  <div class="bar"><span id="status">Loading…</span><span id="fps"></span></div>
+  <pre id="log" aria-live="polite"></pre>
+</main>
+<script type="module" src="main.mjs"></script>
+</body>
+</html>

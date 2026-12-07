@@ -1,0 +1,25 @@
+#version 450
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer Data { uint words[]; };
+layout(std430, binding = 1) buffer Hist { uint bins[256]; };
+layout(push_constant) uniform P { uint n_words; uint per_group; } p;   // words per workgroup
+shared uint local[256];
+void main() {
+  uint t = gl_LocalInvocationID.x;
+  local[t] = 0u;
+  barrier();
+  uint base = gl_WorkGroupID.x * p.per_group;
+  for (uint k = t; k < p.per_group; k += 256u) {
+    uint idx = base + k;
+    if (idx < p.n_words) {
+      uint w = words[idx];
+      atomicAdd(local[w & 255u], 1u);
+      atomicAdd(local[(w >> 8) & 255u], 1u);
+      atomicAdd(local[(w >> 16) & 255u], 1u);
+      atomicAdd(local[w >> 24], 1u);
+    }
+  }
+  barrier();
+  uint v = local[t];
+  if (v != 0u) atomicAdd(bins[t], v);
+}

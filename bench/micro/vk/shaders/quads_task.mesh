@@ -1,0 +1,7 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+#extension GL_GOOGLE_include_directive : require
+struct Payload { uint group; };
+taskPayloadSharedEXT Payload payload;
+#define GROUP_INDEX payload.group
+#include "quads_body.glsl"

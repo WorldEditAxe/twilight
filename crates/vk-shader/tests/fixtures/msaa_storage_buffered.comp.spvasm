@@ -1,0 +1,86 @@
+; Multisampled storage images in a format WebGPU can not read and write natively (copied into buffers): the plain and the arrayed one, by sample
+               OpCapability Shader
+               OpCapability StorageImageMultisample
+               OpCapability ImageQuery
+               OpCapability ImageMSArray
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gid
+               OpExecutionMode %main LocalSize 8 8 1
+               OpDecorate %gid BuiltIn GlobalInvocationId
+               OpDecorate %img DescriptorSet 0
+               OpDecorate %img Binding 0
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 1
+               OpDecorate %imga DescriptorSet 0
+               OpDecorate %imga Binding 2
+               OpDecorate %words ArrayStride 4
+               OpMemberDecorate %block 0 Offset 0
+               OpDecorate %block Block
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %v2int = OpTypeVector %int 2
+      %v3int = OpTypeVector %int 3
+     %v3uint = OpTypeVector %uint 3
+    %v4float = OpTypeVector %float 4
+     %image2 = OpTypeImage %float 2D 0 0 1 2 Rgba8
+    %image2a = OpTypeImage %float 2D 0 1 1 2 Rgba8
+  %ptr_image2 = OpTypePointer UniformConstant %image2
+ %ptr_image2a = OpTypePointer UniformConstant %image2a
+        %img = OpVariable %ptr_image2 UniformConstant
+       %imga = OpVariable %ptr_image2a UniformConstant
+      %words = OpTypeRuntimeArray %uint
+      %block = OpTypeStruct %words
+  %ptr_block = OpTypePointer StorageBuffer %block
+        %out = OpVariable %ptr_block StorageBuffer
+    %ptr_in3 = OpTypePointer Input %v3uint
+        %gid = OpVariable %ptr_in3 Input
+  %ptr_out_u = OpTypePointer StorageBuffer %uint
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_3 = OpConstant %uint 3
+    %float_1 = OpConstant %float 1
+       %one4 = OpConstantComposite %v4float %float_1 %float_1 %float_1 %float_1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %g = OpLoad %v3uint %gid
+         %gx = OpCompositeExtract %uint %g 0
+         %gy = OpCompositeExtract %uint %g 1
+        %gxi = OpBitcast %int %gx
+        %gyi = OpBitcast %int %gy
+          %p = OpCompositeConstruct %v2int %gxi %gyi
+         %pa = OpCompositeConstruct %v3int %gxi %gyi %int_1
+         %im = OpLoad %image2 %img
+          %v = OpImageRead %v4float %im %p Sample %int_1
+          %w = OpFAdd %v4float %v %one4
+               OpImageWrite %im %p %w Sample %int_2
+        %ima = OpLoad %image2a %imga
+         %va = OpImageRead %v4float %ima %pa Sample %int_3
+               OpImageWrite %ima %pa %va Sample %int_0
+         %sz = OpImageQuerySize %v2int %im
+        %szx = OpCompositeExtract %int %sz 0
+         %ns = OpImageQuerySamples %int %im
+        %nsa = OpImageQuerySamples %int %ima
+        %sza = OpImageQuerySize %v3int %ima
+       %szaz = OpCompositeExtract %int %sza 2
+        %u0 = OpBitcast %uint %ns
+        %u1 = OpBitcast %uint %nsa
+        %u2 = OpBitcast %uint %szx
+        %u3 = OpBitcast %uint %szaz
+        %o0 = OpAccessChain %ptr_out_u %out %int_0 %uint_0
+               OpStore %o0 %u0
+        %o1 = OpAccessChain %ptr_out_u %out %int_0 %uint_1
+               OpStore %o1 %u1
+        %o2 = OpAccessChain %ptr_out_u %out %int_0 %uint_2
+               OpStore %o2 %u2
+        %o3 = OpAccessChain %ptr_out_u %out %int_0 %uint_3
+               OpStore %o3 %u3
+               OpReturn
+               OpFunctionEnd

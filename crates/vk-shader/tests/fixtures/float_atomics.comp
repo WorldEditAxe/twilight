@@ -1,0 +1,20 @@
+#version 450
+#extension GL_EXT_shader_atomic_float : require
+#extension GL_EXT_shader_atomic_float2 : require
+layout(local_size_x = 4) in;
+layout(set = 0, binding = 0) buffer B { float sum; float lo; float hi; float swap; } b;
+layout(set = 0, binding = 1, r32f) uniform image2D img;
+shared float s;
+void main() {
+    float v = float(gl_LocalInvocationID.x);
+    atomicAdd(b.sum, v);
+    atomicMin(b.lo, v);
+    atomicMax(b.hi, v);
+    float old = atomicExchange(b.swap, v);
+    atomicAdd(s, old);
+    barrier();
+    b.swap = s;
+    imageAtomicAdd(img, ivec2(0), v);
+    imageAtomicMin(img, ivec2(1), v);
+    imageAtomicMax(img, ivec2(2), v);
+}

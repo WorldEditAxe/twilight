@@ -1,0 +1,31 @@
+; A constant array of 40000 32-bit items (more scalar elements than Tint allows in an array constructor) stored whole to a block: the
+; frontend declares it in chunks and stores it chunk by chunk.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %ssbo
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %strided_array_type ArrayStride 4
+               OpDecorate %SSBO_Block Block
+               OpMemberDecorate %SSBO_Block 0 Offset 0
+               OpDecorate %ssbo Binding 0
+               OpDecorate %ssbo DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+       %item = OpTypeInt 32 0
+  %void_func = OpTypeFunction %void
+ %item_count = OpConstant %uint 40000
+     %uint_0 = OpConstant %uint 0
+%data_array_type = OpTypeArray %item %item_count
+%strided_array_type = OpTypeArray %item %item_count
+       %data = OpConstantNull %data_array_type
+%SSBO_Block = OpTypeStruct %strided_array_type
+%ssbo_ptr_type = OpTypePointer StorageBuffer %SSBO_Block
+%ssbo_array_ptr_type = OpTypePointer StorageBuffer %strided_array_type
+       %ssbo = OpVariable %ssbo_ptr_type StorageBuffer
+       %main = OpFunction %void None %void_func
+ %main_label = OpLabel
+%strided_data = OpCopyLogical %strided_array_type %data
+%ssbo_array_ptr = OpAccessChain %ssbo_array_ptr_type %ssbo %uint_0
+               OpStore %ssbo_array_ptr %strided_data
+               OpReturn
+               OpFunctionEnd

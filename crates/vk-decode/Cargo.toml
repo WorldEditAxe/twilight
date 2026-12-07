@@ -1,0 +1,11 @@
+[package]
+name = "vk-decode"
+description = "CPU decoders for the block-compressed texture formats (BC, ETC2/EAC, ASTC) of the Vulkan emulator"
+version.workspace = true
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"

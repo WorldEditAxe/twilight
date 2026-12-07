@@ -1,0 +1,14 @@
+// The ground under the model: transparent, darkened where the sun's shadow falls (as gltf_viewer's ground plane).
+material {
+    name : groundShadow,
+    shadingModel : unlit,
+    blending : transparent,
+    shadowMultiplier : true
+}
+
+fragment {
+    void material(inout MaterialInputs material) {
+        prepareMaterial(material);
+        material.baseColor = vec4(0.0, 0.0, 0.0, 0.75);
+    }
+}

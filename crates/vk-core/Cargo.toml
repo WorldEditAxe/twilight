@@ -1,0 +1,18 @@
+[package]
+name = "vk-core"
+description = "The Vulkan engine: Vulkan objects and commands over the gpu::GraphicsAdapter (WebGPU) interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gpu = { workspace = true }
+vk-types = { workspace = true }
+vk-shader = { workspace = true }
+vk-decode = { workspace = true }
+
+[dev-dependencies]
+gpu = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

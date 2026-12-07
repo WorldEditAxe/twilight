@@ -1,0 +1,39 @@
+#version 450
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_ballot : require
+// radix sort pass, step 3: stable scatter; the position is the scanned count of (digit, block) plus the rank inside the block
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer In { uint keys_in[]; };
+layout(std430, binding = 1) writeonly buffer Out { uint keys_out[]; };
+layout(std430, binding = 2) readonly buffer Incl { uint incl[]; };
+layout(std430, binding = 3) readonly buffer Counts { uint counts[]; };
+layout(push_constant) uniform P { uint n; uint shift; uint nblocks; } p;
+shared uint cnt[64][16];
+shared uint pre[64][16];
+void main() {
+  uint t = gl_LocalInvocationID.x;
+  uint key = keys_in[gl_GlobalInvocationID.x];
+  uint d = (key >> p.shift) & 15u;
+  for (uint k = t; k < 1024u; k += 256u) cnt[k / 16u][k % 16u] = 0u;
+  barrier();
+  uint rank = 0u;
+  for (uint v = 0u; v < 16u; v++) {
+    uvec4 m = subgroupBallot(d == v);
+    uint c = subgroupBallotBitCount(m);
+    if (d == v) rank = subgroupBallotExclusiveBitCount(m);
+    if (subgroupElect()) cnt[gl_SubgroupID][v] = c;
+  }
+  barrier();
+  if (t < 16u) {
+    uint a = 0u;
+    for (uint s = 0u; s < gl_NumSubgroups; s++) {
+      uint x = cnt[s][t];
+      pre[s][t] = a;
+      a += x;
+    }
+  }
+  barrier();
+  uint slot = d * p.nblocks + gl_WorkGroupID.x;
+  uint base = incl[slot] - counts[slot];
+  keys_out[base + pre[gl_SubgroupID][d] + rank] = key;
+}

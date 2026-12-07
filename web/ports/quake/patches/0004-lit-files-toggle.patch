@@ -1,0 +1,37 @@
+diff --git a/Quake/gl_model.c b/Quake/gl_model.c
+index 1a0d6d7..cf5ef7d 100644
+--- a/Quake/gl_model.c
++++ b/Quake/gl_model.c
+@@ -36,6 +36,10 @@ static void		 Mod_FreeModelMemory (qmodel_t *mod);
+ 
+ cvar_t external_ents = {"external_ents", "1", CVAR_ARCHIVE_GAME};
+ cvar_t external_vis = {"external_vis", "1", CVAR_ARCHIVE_GAME};
++#ifdef __wasm__
++// The web build: 0 ignores .lit files (white light, as the original game), from the next map load.
++cvar_t r_litfiles = {"r_litfiles", "1", CVAR_ARCHIVE};
++#endif
+ 
+ // wad_external_textures = 1 enable loading of external WAD textures, 0 to forbid it for debug purposes.
+ cvar_t wad_external_textures = {"wad_external_textures", "1", CVAR_NONE};
+@@ -153,6 +157,9 @@ void Mod_Init (void)
+ {
+ 	Cvar_RegisterVariable (&external_vis);
+ 	Cvar_RegisterVariable (&external_ents);
++#ifdef __wasm__
++	Cvar_RegisterVariable (&r_litfiles);
++#endif
+ 	Cvar_RegisterVariable (&wad_external_textures);
+ 	Cvar_RegisterVariable (&mdl_external_textures);
+ 	Cvar_RegisterVariable (&r_allow_replacement_md5models);
+@@ -1369,7 +1376,11 @@ static void Mod_LoadLighting (qmodel_t *mod, byte *mod_base, lump_t *l)
+ 	q_strlcpy (litfilename, mod->name, sizeof (litfilename));
+ 	COM_StripExtension (litfilename, litfilename, sizeof (litfilename));
+ 	q_strlcat (litfilename, ".lit", sizeof (litfilename));
++#ifdef __wasm__
++	data = r_litfiles.value ? (byte *)COM_LoadFile (litfilename, &path_id) : NULL;
++#else
+ 	data = (byte *)COM_LoadFile (litfilename, &path_id);
++#endif
+ 	if (data)
+ 	{
+ 		// use lit file only from the same gamedir as the map

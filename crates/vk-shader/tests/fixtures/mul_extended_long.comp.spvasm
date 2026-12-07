@@ -1,0 +1,66 @@
+; The extended multiplication of vectors of five components (SPV_EXT_long_vector; the CTS's `glsl.builtin.function.integer.imulextended.ivec5_highp_compute`): the
+; vectors are arrays, so each component has its own multiplication, and the two halves are put together again.
+               OpCapability Shader
+               OpCapability LongVectorEXT
+               OpExtension "SPV_EXT_long_vector"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 32
+               OpMemberDecorate %block 2 Offset 64
+               OpMemberDecorate %block 3 Offset 96
+               OpMemberDecorate %block 4 Offset 128
+               OpMemberDecorate %block 5 Offset 160
+               OpMemberDecorate %block 6 Offset 192
+               OpMemberDecorate %block 7 Offset 224
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %v5int = OpTypeVector %int 5
+     %v5uint = OpTypeVector %uint 5
+    %res_int = OpTypeStruct %v5int %v5int
+   %res_uint = OpTypeStruct %v5uint %v5uint
+      %block = OpTypeStruct %v5int %v5int %v5int %v5int %v5uint %v5uint %v5uint %v5uint
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+   %p_v5int = OpTypePointer StorageBuffer %v5int
+  %p_v5uint = OpTypePointer StorageBuffer %v5uint
+         %i0 = OpConstant %int 0
+         %i1 = OpConstant %int 1
+         %i2 = OpConstant %int 2
+         %i3 = OpConstant %int 3
+         %i4 = OpConstant %int 4
+         %i5 = OpConstant %int 5
+         %i6 = OpConstant %int 6
+         %i7 = OpConstant %int 7
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %px = OpAccessChain %p_v5int %buf %i0
+          %x = OpLoad %v5int %px
+         %py = OpAccessChain %p_v5int %buf %i1
+          %y = OpLoad %v5int %py
+          %r = OpSMulExtended %res_int %x %y
+         %lo = OpCompositeExtract %v5int %r 0
+         %hi = OpCompositeExtract %v5int %r 1
+         %pl = OpAccessChain %p_v5int %buf %i2
+               OpStore %pl %lo
+         %ph = OpAccessChain %p_v5int %buf %i3
+               OpStore %ph %hi
+        %pux = OpAccessChain %p_v5uint %buf %i4
+         %ux = OpLoad %v5uint %pux
+        %puy = OpAccessChain %p_v5uint %buf %i5
+         %uy = OpLoad %v5uint %puy
+         %ur = OpUMulExtended %res_uint %ux %uy
+        %ulo = OpCompositeExtract %v5uint %ur 0
+        %uhi = OpCompositeExtract %v5uint %ur 1
+        %pul = OpAccessChain %p_v5uint %buf %i6
+               OpStore %pul %ulo
+        %puh = OpAccessChain %p_v5uint %buf %i7
+               OpStore %puh %uhi
+               OpReturn
+               OpFunctionEnd

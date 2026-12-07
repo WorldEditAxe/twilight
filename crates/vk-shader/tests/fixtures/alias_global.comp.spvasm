@@ -1,0 +1,73 @@
+; A pointer parameter that is a module-scope variable the function also names (the CTS pointer_parameter.param_to_global test):
+; func0(&a) stores 5 to a and 2 through the parameter and loads a, which is 2 when they alias. The second function is of a
+; Function variable, which is 5.
+               OpCapability Shader
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_GlobalInvocationID
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %_arr_float_uint_128 ArrayStride 4
+               OpMemberDecorate %Output 0 Offset 0
+               OpDecorate %Output BufferBlock
+               OpDecorate %dataOutput DescriptorSet 0
+               OpDecorate %dataOutput Binding 0
+               OpDecorate %f0 Aliased
+               OpDecorate %f1 Aliased
+               OpDecorate %a Aliased
+               OpDecorate %gl_GlobalInvocationID BuiltIn GlobalInvocationId
+       %void = OpTypeVoid
+  %void_func = OpTypeFunction %void
+      %float = OpTypeFloat 32
+%_ptr_Function_float = OpTypePointer Function %float
+%_ptr_Private_float = OpTypePointer Private %float
+ %func0_decl = OpTypeFunction %float %_ptr_Private_float
+ %func1_decl = OpTypeFunction %float %_ptr_Function_float
+    %float_0 = OpConstant %float 0
+    %float_5 = OpConstant %float 5
+    %float_2 = OpConstant %float 2
+       %uint = OpTypeInt 32 0
+   %uint_128 = OpConstant %uint 128
+%_arr_float_uint_128 = OpTypeArray %float %uint_128
+     %Output = OpTypeStruct %_arr_float_uint_128
+%_ptr_Uniform_Output = OpTypePointer Uniform %Output
+ %dataOutput = OpVariable %_ptr_Uniform_Output Uniform
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+     %v3uint = OpTypeVector %uint 3
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%gl_GlobalInvocationID = OpVariable %_ptr_Input_v3uint Input
+     %uint_0 = OpConstant %uint 0
+%_ptr_Input_uint = OpTypePointer Input %uint
+%_ptr_Uniform_float = OpTypePointer Uniform %float
+          %a = OpVariable %_ptr_Private_float Private %float_0
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+          %b = OpVariable %_ptr_Function_float Function %float_0
+          %o = OpVariable %_ptr_Function_float Function %float_0
+       %ret0 = OpFunctionCall %float %func0 %a
+               OpStore %o %ret0
+       %ret1 = OpFunctionCall %float %func1 %b
+      %o_val = OpLoad %float %o
+        %sum = OpFAdd %float %o_val %ret1
+ %inv_id_ptr = OpAccessChain %_ptr_Input_uint %gl_GlobalInvocationID %uint_0
+     %inv_id = OpLoad %uint %inv_id_ptr
+    %out_ptr = OpAccessChain %_ptr_Uniform_float %dataOutput %int_0 %inv_id
+               OpStore %out_ptr %sum
+               OpReturn
+               OpFunctionEnd
+      %func0 = OpFunction %float None %func0_decl
+         %f0 = OpFunctionParameter %_ptr_Private_float
+%func0_entry = OpLabel
+               OpStore %a %float_5
+               OpStore %f0 %float_2
+ %func0_ret = OpLoad %float %a
+               OpReturnValue %func0_ret
+               OpFunctionEnd
+      %func1 = OpFunction %float None %func1_decl
+         %f1 = OpFunctionParameter %_ptr_Function_float
+%func1_entry = OpLabel
+               OpStore %a %float_5
+               OpStore %f1 %float_2
+ %func1_ret = OpLoad %float %a
+               OpReturnValue %func1_ret
+               OpFunctionEnd

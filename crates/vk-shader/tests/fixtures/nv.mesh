@@ -1,0 +1,27 @@
+#version 450
+#extension GL_NV_mesh_shader : require
+layout(local_size_x = 8) in;
+layout(triangles, max_vertices = 4, max_primitives = 2) out;
+layout(location = 0) out vec4 color[];
+layout(location = 1) out perprimitiveNV vec4 tint[];
+taskNV in Task { vec4 payload[2]; } td;
+void main() {
+    uint i = gl_LocalInvocationIndex;
+    if (i < 4) {
+        gl_MeshVerticesNV[i].gl_Position = vec4(float(i & 1u) * 2.0 - 1.0, float(i >> 1u) * 2.0 - 1.0, 0.0, 1.0);
+        color[i] = td.payload[i & 1u] + vec4(gl_WorkGroupID, 1.0);
+    }
+    if (i < 2) {
+        tint[i] = vec4(float(i));
+        gl_MeshPrimitivesNV[i].gl_Layer = int(i);
+    }
+    if (i == 0) {
+        gl_PrimitiveCountNV = 2;
+        gl_PrimitiveIndicesNV[0] = 0;
+        gl_PrimitiveIndicesNV[1] = 1;
+        gl_PrimitiveIndicesNV[2] = 2;
+        gl_PrimitiveIndicesNV[3] = 2;
+        gl_PrimitiveIndicesNV[4] = 1;
+        gl_PrimitiveIndicesNV[5] = 3;
+    }
+}

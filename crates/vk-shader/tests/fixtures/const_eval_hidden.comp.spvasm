@@ -1,0 +1,69 @@
+; Calls and operations on constants that SPIR-V leaves undefined or that give an infinity or a NaN (the graphicsfuzz cases
+; `cosh-return-inf-unused`, `cov-const-folding-pow-large-exp`, `cov-fract-smoothstep-undefined`, `cov-apfloat-mix-nan`,
+; `cov-fold-shift-gte32` and `cov-bitfieldExtract-undefined`): WGSL evaluates them when the module is created and refuses the
+; module, so the constants go through the call that hides them (`spvOpq*`).
+               OpCapability Shader
+          %glsl = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 12
+               OpMemberDecorate %block 4 Offset 16
+               OpMemberDecorate %block 5 Offset 20
+               OpMemberDecorate %block 6 Offset 24
+               OpMemberDecorate %block 7 Offset 28
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %block = OpTypeStruct %float %float %float %float %float %uint %uint %uint
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+    %p_float = OpTypePointer StorageBuffer %float
+      %p_uint = OpTypePointer StorageBuffer %uint
+         %i0 = OpConstant %int 0
+         %i1 = OpConstant %int 1
+         %i2 = OpConstant %int 2
+         %i3 = OpConstant %int 3
+         %i4 = OpConstant %int 4
+         %i5 = OpConstant %int 5
+         %i6 = OpConstant %int 6
+         %i7 = OpConstant %int 7
+        %in1 = OpConstant %int -1
+     %i10000 = OpConstant %int 10000
+       %u32 = OpConstant %uint 32
+      %f100 = OpConstant %float 100
+        %f1 = OpConstant %float 1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pi = OpAccessChain %p_float %buf %i0
+         %in = OpLoad %float %pi
+        %piu = OpAccessChain %p_uint %buf %i7
+        %inu = OpLoad %uint %piu
+       %cosh = OpExtInst %float %glsl Cosh %f100
+         %p1 = OpAccessChain %p_float %buf %i1
+               OpStore %p1 %cosh
+        %ldx = OpExtInst %float %glsl Ldexp %in %i10000
+         %p2 = OpAccessChain %p_float %buf %i2
+               OpStore %p2 %ldx
+         %ss = OpExtInst %float %glsl SmoothStep %f1 %f1 %in
+         %p3 = OpAccessChain %p_float %buf %i3
+               OpStore %p3 %ss
+         %bc = OpBitcast %float %in1
+         %p4 = OpAccessChain %p_float %buf %i4
+               OpStore %p4 %bc
+        %shl = OpShiftLeftLogical %uint %inu %u32
+         %p5 = OpAccessChain %p_uint %buf %i5
+               OpStore %p5 %shl
+        %ext = OpBitFieldUExtract %uint %inu %in1 %i1
+         %p6 = OpAccessChain %p_uint %buf %i6
+               OpStore %p6 %ext
+               OpReturn
+               OpFunctionEnd

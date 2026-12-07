@@ -1,0 +1,241 @@
+diff --git a/Quake/gl_rmisc.c b/Quake/gl_rmisc.c
+index 3c890bf..9a83da4 100644
+--- a/Quake/gl_rmisc.c
++++ b/Quake/gl_rmisc.c
+@@ -2063,7 +2063,7 @@ void R_CreatePipelineLayouts ()
+ 
+ 		ZEROED_STRUCT (VkPushConstantRange, push_constant_range);
+ 		push_constant_range.offset = 0;
+-		push_constant_range.size = 3 * sizeof (uint32_t) + 9 * sizeof (float);
++		push_constant_range.size = 3 * sizeof (uint32_t) + 13 * sizeof (float);
+ 		push_constant_range.stageFlags = VK_SHADER_STAGE_COMPUTE_BIT;
+ 
+ 		ZEROED_STRUCT (VkPipelineLayoutCreateInfo, pipeline_layout_create_info);
+diff --git a/Quake/gl_vidsdl.c b/Quake/gl_vidsdl.c
+index 38e6540..52bdc61 100644
+--- a/Quake/gl_vidsdl.c
++++ b/Quake/gl_vidsdl.c
+@@ -115,6 +115,13 @@ static cvar_t vid_maxframelatency = {"vid_maxframelatency", "2", CVAR_ARCHIVE};
+ static cvar_t vid_desktopfullscreen = {"vid_desktopfullscreen", "1", CVAR_ARCHIVE}; // QuakeSpasm
+ static cvar_t vid_borderless = {"vid_borderless", "0", CVAR_ARCHIVE};				// QuakeSpasm
+ cvar_t		  vid_palettize = {"vid_palettize", "0", CVAR_ARCHIVE};
++#ifdef __wasm__
++// The web build's post effects, in the screen effects pass (Shaders/screen_effects.inc): each 0 (off) to 1.
++cvar_t r_bloom = {"r_bloom", "0", CVAR_ARCHIVE};
++cvar_t r_sharpen = {"r_sharpen", "0", CVAR_ARCHIVE};
++cvar_t r_vignette = {"r_vignette", "0", CVAR_ARCHIVE};
++cvar_t r_colorgrade = {"r_colorgrade", "0", CVAR_ARCHIVE};
++#endif
+ cvar_t		  vid_filter = {"vid_filter", "1", CVAR_ARCHIVE};
+ cvar_t		  vid_anisotropic = {"vid_anisotropic", "1", CVAR_ARCHIVE};
+ cvar_t		  vid_fsaa = {"vid_fsaa", "4", CVAR_ARCHIVE};
+@@ -3617,6 +3624,12 @@ task_handle_t GL_EndRendering (qboolean use_tasks, qboolean swapchain)
+ 		.use_mboit = R_UseMBOIT (),
+ 		.render_warp = render_warp,
+ 		.vid_palettize = vid_palettize.value != 0,
++#ifdef __wasm__
++		.bloom = CLAMP (0.0f, r_bloom.value, 1.0f),
++		.sharpen = CLAMP (0.0f, r_sharpen.value, 1.0f),
++		.vignette = CLAMP (0.0f, r_vignette.value, 1.0f),
++		.colorgrade = CLAMP (0.0f, r_colorgrade.value, 1.0f),
++#endif
+ 		.polyblend = gl_polyblend.value != 0,
+ 		.menu = key_dest == key_menu,
+ 		.menu_alpha = 1.0f - M_MenuPreviewFraction (),
+@@ -3988,6 +4001,12 @@ void VID_Init (void)
+ 	Cvar_RegisterVariable (&vid_desktopfullscreen); // QuakeSpasm
+ 	Cvar_RegisterVariable (&vid_borderless);		// QuakeSpasm
+ 	Cvar_RegisterVariable (&vid_palettize);
++#ifdef __wasm__
++	Cvar_RegisterVariable (&r_bloom);
++	Cvar_RegisterVariable (&r_sharpen);
++	Cvar_RegisterVariable (&r_vignette);
++	Cvar_RegisterVariable (&r_colorgrade);
++#endif
+ #if defined(_DEBUG)
+ 	Cvar_RegisterVariable (&r_raydebug);
+ #endif
+diff --git a/Quake/r_passes.c b/Quake/r_passes.c
+index 720cc78..9434e11 100644
+--- a/Quake/r_passes.c
++++ b/Quake/r_passes.c
+@@ -522,6 +522,10 @@ typedef struct screen_effect_constants_s
+ 	float	 poly_blend_b;
+ 	float	 poly_blend_a;
+ 	float	 menu_alpha;
++	float	 bloom;
++	float	 sharpen;
++	float	 vignette;
++	float	 colorgrade;
+ } screen_effect_constants_t;
+ 
+ typedef struct ray_debug_constants_s
+@@ -546,6 +550,12 @@ typedef struct ray_debug_constants_s
+ #define SCREEN_EFFECT_FLAG_WATER_WARP 0x4
+ #define SCREEN_EFFECT_FLAG_PALETTIZE  0x8
+ #define SCREEN_EFFECT_FLAG_MENU		  0x10
++#define SCREEN_EFFECT_FLAG_POST		  0x20
++
++static bool R_PostEffects (const end_rendering_parms_t *parms)
++{
++	return parms->bloom > 0.0f || parms->sharpen > 0.0f || parms->vignette > 0.0f || parms->colorgrade > 0.0f;
++}
+ 
+ /*
+ ===============
+@@ -619,6 +629,8 @@ static void R_ScreenEffects (cb_context_t *cbx, qboolean enabled, end_rendering_
+ 				screen_effect_flags |= SCREEN_EFFECT_FLAG_PALETTIZE;
+ 			if (parms->menu)
+ 				screen_effect_flags |= SCREEN_EFFECT_FLAG_MENU;
++			if (R_PostEffects (parms))
++				screen_effect_flags |= SCREEN_EFFECT_FLAG_POST;
+ 
+ 			const screen_effect_constants_t push_constants = {
+ 				parms->render_width - 1,
+@@ -633,6 +645,10 @@ static void R_ScreenEffects (cb_context_t *cbx, qboolean enabled, end_rendering_
+ 				(float)parms->v_blend[2] / 255.0f,
+ 				(float)parms->v_blend[3] / 255.0f,
+ 				parms->menu_alpha,
++				parms->bloom,
++				parms->sharpen,
++				parms->vignette,
++				parms->colorgrade,
+ 			};
+ 			R_PushConstants (cbx, VK_SHADER_STAGE_COMPUTE_BIT, 0, sizeof (push_constants), &push_constants);
+ 		}
+@@ -767,7 +783,8 @@ uint32_t R_RecordFrame (
+ 	const main_render_pass_variant_t variant = parms->use_mboit ? MAIN_RENDER_PASS_MBOIT : parms->use_oit ? MAIN_RENDER_PASS_OIT : MAIN_RENDER_PASS_STANDARD;
+ 	const frame_desc_t				*frame = &current_layout.variants[variant];
+ 	VkCommandBuffer					 command_buffer = vulkan_globals.primary_cb_contexts[PCBX_RENDER_PASSES].cb;
+-	const bool	 screen_effects = parms->render_warp || parms->vid_palettize || (parms->polyblend && parms->v_blend[3]) || parms->menu || parms->ray_debug;
++	const bool	 screen_effects =
++		parms->render_warp || parms->vid_palettize || (parms->polyblend && parms->v_blend[3]) || parms->menu || parms->ray_debug || R_PostEffects (parms);
+ 	const bool	 msaa = current_layout.samples != VK_SAMPLE_COUNT_1_BIT;
+ 	VkClearValue clear_values[MAX_PASS_ATTACHMENTS] = {0};
+ 	clear_values[0] = parms->color_clear_value;
+diff --git a/Quake/r_passes.h b/Quake/r_passes.h
+index 1a39ee9..04629e6 100644
+--- a/Quake/r_passes.h
++++ b/Quake/r_passes.h
+@@ -78,6 +78,7 @@ typedef struct end_rendering_parms_s
+ 	float		 forward[3];
+ 	float		 right[3];
+ 	float		 down[3];
++	float		 bloom, sharpen, vignette, colorgrade; // the web build's post effects (0 when not built for the web)
+ } end_rendering_parms_t;
+ 
+ typedef struct
+diff --git a/Shaders/screen_effects.inc b/Shaders/screen_effects.inc
+index c4c9381..6e03249 100644
+--- a/Shaders/screen_effects.inc
++++ b/Shaders/screen_effects.inc
+@@ -28,6 +28,10 @@ layout (push_constant) uniform PushConsts
+ 	float poly_blend_b;
+ 	float poly_blend_a;
+ 	float menu_alpha;
++	float bloom;
++	float sharpen;
++	float vignette;
++	float colorgrade;
+ }
+ push_constants;
+ 
+@@ -39,6 +43,75 @@ float blue_noise (ivec2 u)
+ #define SCREEN_EFFECT_FLAG_WATER_WARP 0x4
+ #define SCREEN_EFFECT_FLAG_PALETTIZE  0x8
+ #define SCREEN_EFFECT_FLAG_MENU		  0x10
++#define SCREEN_EFFECT_FLAG_POST		  0x20
++
++// The web build's post effects, each scaled by its push constant (0 to 1). One pass over the scene, with no extra
++// render targets: the scene is in the 10-bit colour buffer (before the gamma and contrast of postprocess.frag), so the
++// highlights are already clipped; these are looks, not tone mapping.
++vec3 PostEffects (vec3 color, vec2 uv, ivec2 pixel)
++{
++	const vec2 texel = push_constants.screen_size_rcp;
++
++	// Sharpen: contrast-adaptive, after AMD's FidelityFX CAS. The four neighbours are subtracted with a weight that
++	// shrinks where the neighbourhood is already contrasty, so edges do not ring and flat areas get no noise.
++	[[branch]] if (push_constants.sharpen > 0.0f)
++	{
++		const vec3 n = textureLod (input_tex, uv + vec2 (0.0f, -texel.y), 0.0f).rgb;
++		const vec3 s = textureLod (input_tex, uv + vec2 (0.0f, texel.y), 0.0f).rgb;
++		const vec3 e = textureLod (input_tex, uv + vec2 (texel.x, 0.0f), 0.0f).rgb;
++		const vec3 w = textureLod (input_tex, uv + vec2 (-texel.x, 0.0f), 0.0f).rgb;
++		const vec3 lo = min (color, min (min (n, s), min (e, w)));
++		const vec3 hi = max (color, max (max (n, s), max (e, w)));
++		const vec3 amp = sqrt (clamp (min (lo, 1.0f - hi) / max (hi, vec3 (1.0f / 1024.0f)), 0.0f, 1.0f));
++		const vec3 weight = -amp / mix (8.0f, 4.5f, push_constants.sharpen);
++		color = clamp ((color + (n + s + e + w) * weight) / (1.0f + 4.0f * weight), 0.0f, 1.0f);
++	}
++
++	// Bloom: the bright parts of a disc around the pixel (6% of the screen's height in radius), sampled on a spiral
++	// whose taps get denser towards the centre, each weighted by a narrow plus a wide Gaussian; the spiral is turned per
++	// pixel by blue noise, so that its pattern becomes a fine grain. Added with a screen blend, which cannot clip.
++	[[branch]] if (push_constants.bloom > 0.0f)
++	{
++		const int	TAPS = 40;
++		const float radius = 0.06f;
++		const vec2	scale = vec2 (radius / push_constants.aspect_ratio, radius);
++		const float turn = blue_noise (pixel) * 6.2831853f;
++		vec3		glow = vec3 (0.0f);
++		float		total = 0.0f;
++		[[loop]] for (int i = 0; i < TAPS; ++i)
++		{
++			const float t = (float (i) + 0.5f) / float (TAPS);
++			const float a = float (i) * 2.3999632f + turn;
++			const vec3	tap = textureLod (input_tex, uv + vec2 (cos (a), sin (a)) * scale * t, 0.0f).rgb;
++			// Linear spacing in radius puts as many taps in each ring: weigh each by its ring's area (t).
++			const float weight = t * (exp (-t * t * 18.0f) + 0.3f * exp (-t * t * 3.5f));
++			const float peak = max (tap.r, max (tap.g, tap.b));
++			glow += tap * smoothstep (0.35f, 0.85f, peak) * weight;
++			total += weight;
++		}
++		glow *= 2.6f * push_constants.bloom / total;
++		color = 1.0f - (1.0f - color) * (1.0f - clamp (glow, 0.0f, 1.0f));
++	}
++
++	// Colour grade: a little more saturation, cool shadows and warm highlights, and a gentle S-curve.
++	[[branch]] if (push_constants.colorgrade > 0.0f)
++	{
++		const float luma = dot (color, vec3 (0.2126f, 0.7152f, 0.0722f));
++		vec3		graded = max (mix (vec3 (luma), color, 1.18f), 0.0f);
++		graded *= mix (vec3 (0.95f, 0.99f, 1.07f), vec3 (1.06f, 1.0f, 0.91f), smoothstep (0.08f, 0.6f, luma));
++		graded = clamp (graded, 0.0f, 1.0f);
++		graded = mix (graded, graded * graded * (3.0f - 2.0f * graded), 0.35f);
++		color = mix (color, graded, push_constants.colorgrade);
++	}
++
++	// Vignette: the corners darkened a little, on the screen's own aspect.
++	[[branch]] if (push_constants.vignette > 0.0f)
++	{
++		const vec2 d = (uv - 0.5f) * vec2 (push_constants.aspect_ratio, 1.0f);
++		color *= 1.0f - push_constants.vignette * 0.7f * smoothstep (0.25f, 0.95f, length (d));
++	}
++	return color;
++}
+ 
+ layout (local_size_x = 8, local_size_y = 8) in;
+ void main ()
+@@ -47,6 +120,7 @@ void main ()
+ 	const uint pos_y = gl_GlobalInvocationID.y;
+ 
+ 	vec4 color = vec4 (0.0f, 0.0f, 0.0f, 0.0f);
++	vec2 uv = (vec2 (pos_x, pos_y) + 0.5f) * push_constants.screen_size_rcp;
+ 
+ 	[[branch]] if ((push_constants.flags & SCREEN_EFFECT_FLAG_WATER_WARP) != 0)
+ 	{
+@@ -62,10 +136,14 @@ void main ()
+ 		const float tex_y = (pos_y_norm + (sin (pos_x_norm * cycle_y + push_constants.time) * amp_y)) * (1.0f - amp_y * 2.0f) + amp_y;
+ 
+ 		color = texture (input_tex, vec2 (tex_x, tex_y));
++		uv = vec2 (tex_x, tex_y);
+ 	}
+ 	else
+ 		color = texelFetch (input_tex, ivec2 (min (push_constants.clamp_size.x, pos_x), min (push_constants.clamp_size.y, pos_y)), 0);
+ 
++	[[branch]] if ((push_constants.flags & SCREEN_EFFECT_FLAG_POST) != 0)
++		color.rgb = PostEffects (color.rgb, uv, ivec2 (pos_x, pos_y));
++
+ 	[[branch]] if ((push_constants.flags & SCREEN_EFFECT_FLAG_PALETTIZE) != 0)
+ 	{
+ 		uvec3 search_color = uvec3 (color.rgb * 255.0f);

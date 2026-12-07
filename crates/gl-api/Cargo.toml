@@ -1,0 +1,16 @@
+[package]
+name = "gl-api"
+description = "The OpenGL C ABI entry points (generated from gl.xml), the context registry and dispatch"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+gl-core.workspace = true
+gpu.workspace = true
+
+[dev-dependencies]
+gpu = { workspace = true, features = ["testing"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,78 @@
+; OpControlBarrier behind conditions that WGSL cannot see are the same for every invocation (the CTS's
+; `spirv_assembly.instruction.graphics.barrier.in_if` and `.in_switch`): a selection and a switch with a barrier in an arm, one
+; with a call of a function that meets a barrier, and a selection whose arms have none.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf %lid
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+               OpDecorate %lid BuiltIn LocalInvocationIndex
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %bool = OpTypeBool
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %uint %uint
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+      %p_uint = OpTypePointer StorageBuffer %uint
+     %p_in = OpTypePointer Input %uint
+        %lid = OpVariable %p_in Input
+         %u0 = OpConstant %uint 0
+         %u1 = OpConstant %uint 1
+         %u2 = OpConstant %uint 2
+         %i0 = OpConstant %int 0
+         %i1 = OpConstant %int 1
+         %i4 = OpConstant %int 4
+         %scope = OpConstant %uint 2
+         %none = OpConstant %uint 0
+    %helper = OpFunction %void None %fn
+ %helper_entry = OpLabel
+               OpControlBarrier %scope %scope %none
+               OpReturn
+               OpFunctionEnd
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+        %in = OpLoad %uint %lid
+     %is_big = OpUGreaterThan %bool %in %u2
+               OpSelectionMerge %if_end None
+               OpBranchConditional %is_big %then %if_end
+       %then = OpLabel
+               OpControlBarrier %scope %scope %none
+               OpBranch %if_end
+     %if_end = OpLabel
+        %sel = OpBitcast %int %in
+               OpSelectionMerge %sw_end None
+               OpSwitch %sel %sw_end 0 %case0 1 %case1
+      %case0 = OpLabel
+               OpControlBarrier %scope %scope %none
+               OpBranch %sw_end
+      %case1 = OpLabel
+               OpBranch %sw_end
+     %sw_end = OpLabel
+     %is_odd = OpBitwiseAnd %uint %in %u1
+     %odd_b = OpINotEqual %bool %is_odd %u0
+               OpSelectionMerge %call_end None
+               OpBranchConditional %odd_b %call_then %call_end
+  %call_then = OpLabel
+         %r = OpFunctionCall %void %helper
+               OpBranch %call_end
+   %call_end = OpLabel
+     %is_two = OpIEqual %bool %in %u2
+               OpSelectionMerge %plain_end None
+               OpBranchConditional %is_two %plain_then %plain_else
+ %plain_then = OpLabel
+         %p0 = OpAccessChain %p_uint %buf %i0
+               OpStore %p0 %u1
+               OpBranch %plain_end
+ %plain_else = OpLabel
+         %p1 = OpAccessChain %p_uint %buf %i1
+               OpStore %p1 %u2
+               OpBranch %plain_end
+ %plain_end = OpLabel
+               OpReturn
+               OpFunctionEnd

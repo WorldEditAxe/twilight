@@ -1,0 +1,42 @@
+; A loop that nothing leaves (its merge block is unreachable; the graphicsfuzz cases `struct-and-unreachable-infinite-loop` and
+; `unreachable-loops-in-switch`): WGSL refuses a loop that does not exit.
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %bool = OpTypeBool
+      %block = OpTypeStruct %int %int
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+      %p_int = OpTypePointer StorageBuffer %int
+         %i0 = OpConstant %int 0
+         %i1 = OpConstant %int 1
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pi = OpAccessChain %p_int %buf %i0
+         %in = OpLoad %int %pi
+       %cond = OpSGreaterThan %bool %in %i0
+               OpSelectionMerge %done None
+               OpBranchConditional %cond %loop %done
+       %loop = OpLabel
+               OpLoopMerge %lmerge %lcont None
+               OpBranch %lbody
+      %lbody = OpLabel
+         %po = OpAccessChain %p_int %buf %i1
+               OpStore %po %i1
+               OpBranch %lcont
+      %lcont = OpLabel
+               OpBranch %loop
+     %lmerge = OpLabel
+               OpUnreachable
+       %done = OpLabel
+               OpReturn
+               OpFunctionEnd

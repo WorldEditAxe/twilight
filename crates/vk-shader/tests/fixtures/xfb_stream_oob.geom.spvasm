@@ -1,0 +1,70 @@
+; The geometry shader of the CTS transform_feedback.simple.query tests for a point list and vertex stream 1 (assembled from the
+; text vktTransformFeedbackSimpleTests.cpp makes). Its loop `for i = 1 .. primSize` reads in0[i], one element past the end of
+; the one-element input array: an access SPIR-V leaves undefined, which WGSL rejects as a constant index out of range.
+               OpCapability Geometry
+               OpCapability TransformFeedback
+               OpCapability GeometryStreams
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Geometry %main "main" %outBlock %in0 %7 %8
+               OpExecutionMode %main Xfb
+               OpExecutionMode %main InputPoints
+               OpExecutionMode %main Invocations 1
+               OpExecutionMode %main OutputPoints
+               OpExecutionMode %main OutputVertices 1
+               OpSource GLSL 450
+               OpSourceExtension "GL_ARB_enhanced_layouts"
+               OpName %main "main"
+               OpName %OutBlock "OutBlock"
+               OpMemberName %OutBlock 0 "out0"
+               OpName %outBlock "outBlock"
+               OpName %in0 "in0"
+               OpMemberDecorate %OutBlock 0 Location 0
+               OpMemberDecorate %OutBlock 0 Offset 0
+               OpMemberDecorate %OutBlock 0 Stream 1
+               OpMemberDecorate %OutBlock 0 XfbBuffer 0
+               OpMemberDecorate %OutBlock 0 XfbStride 16
+               OpDecorate %OutBlock Block
+               OpMemberDecorate %_struct_10 0 BuiltIn Position
+               OpDecorate %_struct_10 Block
+               OpDecorate %in0 Location 0
+       %void = OpTypeVoid
+          %3 = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+   %OutBlock = OpTypeStruct %v4float
+%_ptr_Output_OutBlock = OpTypePointer Output %OutBlock
+   %outBlock = OpVariable %_ptr_Output_OutBlock Output
+        %int = OpTypeInt 32 1
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+       %uint = OpTypeInt 32 0
+     %uint_1 = OpConstant %uint 1
+%_arr_v4float_uint_1 = OpTypeArray %v4float %uint_1
+%_ptr_Input__arr_v4float_uint_1 = OpTypePointer Input %_arr_v4float_uint_1
+        %in0 = OpVariable %_ptr_Input__arr_v4float_uint_1 Input
+%_ptr_Input_v4float = OpTypePointer Input %v4float
+%_ptr_Input_float = OpTypePointer Input %float
+%_ptr_Output_v4float = OpTypePointer Output %v4float
+%_ptr_Output_float = OpTypePointer Output %float
+    %int_1_0 = OpConstant %int 1
+ %_struct_10 = OpTypeStruct %v4float
+%_arr__struct_10_int_1 = OpTypeArray %_struct_10 %int_1
+%_ptr_Input__arr__struct_10_int_1 = OpTypePointer Input %_arr__struct_10_int_1
+          %7 = OpVariable %_ptr_Input__arr__struct_10_int_1 Input
+%_ptr_Output__struct_10 = OpTypePointer Output %_struct_10
+          %8 = OpVariable %_ptr_Output__struct_10 Output
+       %main = OpFunction %void None %3
+          %5 = OpLabel
+         %33 = OpAccessChain %_ptr_Input_v4float %7 %int_0 %int_0
+         %34 = OpLoad %v4float %33
+         %35 = OpAccessChain %_ptr_Output_v4float %8 %int_0
+         %11 = OpAccessChain %_ptr_Input_v4float %in0 %int_1
+         %12 = OpLoad %v4float %11
+         %13 = OpAccessChain %_ptr_Output_v4float %outBlock %int_0
+               OpStore %13 %12
+               OpStore %35 %34
+               OpEmitStreamVertex %int_1_0
+               OpEndStreamPrimitive %int_1_0
+               OpReturn
+               OpFunctionEnd

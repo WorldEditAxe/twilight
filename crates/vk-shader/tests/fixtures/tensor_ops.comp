@@ -1,0 +1,28 @@
+#version 450
+#extension GL_ARM_tensors : require
+#extension GL_EXT_shader_explicit_arithmetic_types : require
+layout(local_size_x = 16, local_size_y = 1, local_size_z = 1) in;
+layout(set=0, binding = 0) uniform readonly tensorARM<uint8_t, 2> t8;
+layout(set=0, binding = 1) uniform tensorARM<bool, 1> tb;
+layout(set=0, binding = 2) uniform tensorARM<float16_t, 2> tf;
+layout(set=0, binding = 3) uniform tensorARM<int64_t, 1> t64;
+layout(set=0, binding = 4) uniform tensorARM<uint, 2> tarr[3];
+layout(set=0, binding = 5, std430) buffer _buff { uint which; uint data[]; };
+void main()
+{
+	uint8_t a;
+	tensorReadARM(t8, uint[](1, 2), a, gl_TensorOperandsOutOfBoundsValueARM, uint8_t(7));
+	bool flag;
+	tensorReadARM(tb, uint[](gl_LocalInvocationID.x), flag);
+	tensorWriteARM(tb, uint[](gl_LocalInvocationID.x), !flag);
+	float16_t h;
+	tensorReadARM(tf, uint[](0, 1), h);
+	tensorWriteARM(tf, uint[](1, 1), h * float16_t(2.0));
+	int64_t big;
+	tensorReadARM(t64, uint[](2), big);
+	uint run[4];
+	tensorReadARM(tarr[which], uint[](3, 1), run);
+	tensorWriteARM(tarr[1], uint[](0, 0), run);
+	data[gl_GlobalInvocationID.x] = uint(a) + (flag ? 1u : 0u) + uint(h) + uint(big) + run[2];
+	data[gl_GlobalInvocationID.x + 16u] = tensorSizeARM(tarr[1], 1);
+}

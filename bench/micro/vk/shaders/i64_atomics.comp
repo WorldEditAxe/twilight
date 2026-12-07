@@ -1,0 +1,14 @@
+#version 450
+#extension GL_EXT_shader_atomic_int64 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) buffer Add { uint64_t sums[4096]; };
+layout(std430, binding = 1) buffer Max { uint64_t maxes[4096]; };
+layout(push_constant) uniform P { uint n; uint salt; } p;
+void main() {
+  uint i = gl_GlobalInvocationID.x;
+  if (i >= p.n) return;
+  uint64_t v = (uint64_t(i) << 21) + uint64_t(i ^ p.salt);
+  atomicAdd(sums[i & 4095u], v);
+  atomicMax(maxes[(i * 7u) & 4095u], v);
+}

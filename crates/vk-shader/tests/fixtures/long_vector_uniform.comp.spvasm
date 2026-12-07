@@ -1,0 +1,66 @@
+; SPV_EXT_long_vector in a uniform block and in the push constants (scalar layout: the 8 floats are packed), a buffer of long
+; vectors indexed at run time, and an array of long vectors in a function.
+               OpCapability Shader
+               OpCapability LongVectorEXT
+               OpExtension "SPV_EXT_long_vector"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %U Block
+               OpMemberDecorate %U 0 Offset 0
+               OpMemberDecorate %U 1 Offset 32
+               OpDecorate %uvar DescriptorSet 0
+               OpDecorate %uvar Binding 0
+               OpDecorate %P Block
+               OpMemberDecorate %P 0 Offset 0
+               OpMemberDecorate %P 1 Offset 32
+               OpDecorate %arr ArrayStride 32
+               OpDecorate %S Block
+               OpMemberDecorate %S 0 Offset 0
+               OpDecorate %svar DescriptorSet 0
+               OpDecorate %svar Binding 1
+        %void = OpTypeVoid
+     %fn_void = OpTypeFunction %void
+       %float = OpTypeFloat 32
+        %uint = OpTypeInt 32 0
+      %uint_0 = OpConstant %uint 0
+      %uint_1 = OpConstant %uint 1
+      %uint_3 = OpConstant %uint 3
+      %uint_8 = OpConstant %uint 8
+         %v8f = OpTypeVector %float 8
+           %U = OpTypeStruct %v8f %float
+           %P = OpTypeStruct %v8f %uint
+         %arr = OpTypeRuntimeArray %v8f
+           %S = OpTypeStruct %arr
+ %ptr_u_U = OpTypePointer Uniform %U
+ %ptr_pc_P = OpTypePointer PushConstant %P
+ %ptr_sb_S = OpTypePointer StorageBuffer %S
+ %ptr_u_v8f = OpTypePointer Uniform %v8f
+ %ptr_pc_v8f = OpTypePointer PushConstant %v8f
+ %ptr_pc_uint = OpTypePointer PushConstant %uint
+ %ptr_sb_v8f = OpTypePointer StorageBuffer %v8f
+ %ptr_fn_v8f = OpTypePointer Function %v8f
+ %ptr_fn_float = OpTypePointer Function %float
+        %uvar = OpVariable %ptr_u_U Uniform
+        %pcvar = OpVariable %ptr_pc_P PushConstant
+        %svar = OpVariable %ptr_sb_S StorageBuffer
+        %main = OpFunction %void None %fn_void
+       %entry = OpLabel
+         %loc = OpVariable %ptr_fn_v8f Function
+         %p_u = OpAccessChain %ptr_u_v8f %uvar %uint_0
+           %u = OpLoad %v8f %p_u
+        %p_pc = OpAccessChain %ptr_pc_v8f %pcvar %uint_0
+          %pc = OpLoad %v8f %p_pc
+        %p_i = OpAccessChain %ptr_pc_uint %pcvar %uint_1
+           %i = OpLoad %uint %p_i
+         %sum = OpFAdd %v8f %u %pc
+               OpStore %loc %sum
+         %p_e = OpAccessChain %ptr_fn_float %loc %uint_3
+           %e = OpLoad %float %p_e
+         %two = OpFAdd %float %e %e
+               OpStore %p_e %two
+         %res = OpLoad %v8f %loc
+         %p_o = OpAccessChain %ptr_sb_v8f %svar %uint_0 %i
+               OpStore %p_o %res
+               OpReturn
+               OpFunctionEnd

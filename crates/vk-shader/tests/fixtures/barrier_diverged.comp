@@ -1,0 +1,29 @@
+#version 310 es
+// The CTS's `compute.pipeline.basic.branch_past_barrier`: the barrier is reached by every invocation of the second workgroup and by
+// none of the first, whose invocations choose between the other two paths by a condition that differs from one to the next.
+layout(local_size_x = 128) in;
+layout(set = 0, binding = 0) buffer B {
+    uint a1[64];
+    uint a2[64];
+    uint x;
+} b;
+layout(set = 0, binding = 1) buffer C {
+    uint y[256];
+} c;
+shared uint s[128];
+void main() {
+    uint l = b.x;
+    uint a_idx = (gl_LocalInvocationIndex & 31u) + 32u * gl_WorkGroupID.x;
+    if (b.a1[a_idx] == 0u) {
+        l = 2u;
+    } else {
+        if (b.a2[a_idx] == 0u) {
+            l = 3u;
+        } else {
+            s[gl_LocalInvocationIndex] = l + b.a2[a_idx];
+            barrier();
+            l = s[127u - gl_LocalInvocationIndex];
+        }
+    }
+    c.y[gl_GlobalInvocationID.x] = l;
+}

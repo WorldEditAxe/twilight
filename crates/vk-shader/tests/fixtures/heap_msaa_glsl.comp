@@ -1,0 +1,16 @@
+#version 450
+#extension GL_EXT_samplerless_texture_functions : require
+#extension GL_EXT_descriptor_heap : require
+layout(local_size_x = 1) in;
+layout(descriptor_heap) uniform utexture2DMS msaaImage[];
+layout(binding = 0) buffer OutputBuffer {
+    uvec4 samples[];
+};
+void main()
+{
+    ivec2 coord = ivec2(0, 0);
+    samples[0] = texelFetch(msaaImage[0], coord, 0);
+    samples[1] = texelFetch(msaaImage[0], coord, 1);
+    samples[2] = texelFetch(msaaImage[0], coord, 2);
+    samples[3] = texelFetch(msaaImage[0], coord, 3);
+}

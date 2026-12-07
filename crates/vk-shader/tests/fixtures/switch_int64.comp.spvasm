@@ -1,0 +1,49 @@
+; A switch on a 64-bit selector: each case literal is two words (WGSL cannot switch on the two-word emulation of the integer).
+               OpCapability Shader
+               OpCapability Int64
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %b
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 8
+               OpDecorate %b Binding 0
+               OpDecorate %b DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %ulong = OpTypeInt 64 0
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+     %uint_3 = OpConstant %uint 3
+     %uint_9 = OpConstant %uint 9
+          %B = OpTypeStruct %ulong %uint
+      %ptr_b = OpTypePointer StorageBuffer %B
+   %ptr_b_ul = OpTypePointer StorageBuffer %ulong
+    %ptr_b_u = OpTypePointer StorageBuffer %uint
+          %b = OpVariable %ptr_b StorageBuffer
+  %void_func = OpTypeFunction %void
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+         %p0 = OpAccessChain %ptr_b_ul %b %int_0
+         %p1 = OpAccessChain %ptr_b_u %b %int_1
+          %v = OpLoad %ulong %p0
+               OpSelectionMerge %merge None
+               OpSwitch %v %other 1 %one 4294967296 %big 18446744073709551615 %all 2 %one
+        %one = OpLabel
+               OpStore %p1 %uint_1
+               OpBranch %merge
+        %big = OpLabel
+               OpStore %p1 %uint_2
+               OpBranch %merge
+        %all = OpLabel
+               OpStore %p1 %uint_3
+               OpBranch %merge
+      %other = OpLabel
+               OpStore %p1 %uint_9
+               OpBranch %merge
+      %merge = OpLabel
+               OpReturn
+               OpFunctionEnd

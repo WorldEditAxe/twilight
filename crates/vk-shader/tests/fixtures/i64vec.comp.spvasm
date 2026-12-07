@@ -1,0 +1,36 @@
+; A 64-bit integer vector member of a storage block (written as an array of 64-bit values): it is no trailing array
+; of the block, so the block keeps its size.
+               OpCapability Shader
+               OpCapability Int64
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main"
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %blk_i Block
+               OpMemberDecorate %blk_i 0 Offset 0
+               OpDecorate %blk_o Block
+               OpMemberDecorate %blk_o 0 Offset 0
+               OpDecorate %i DescriptorSet 0
+               OpDecorate %i Binding 0
+               OpDecorate %o DescriptorSet 0
+               OpDecorate %o Binding 1
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %long = OpTypeInt 64 1
+       %int = OpTypeInt 32 1
+      %lvec2 = OpTypeVector %long 2
+      %blk_i = OpTypeStruct %lvec2
+      %blk_o = OpTypeStruct %lvec2
+    %ptr_bi = OpTypePointer StorageBuffer %blk_i
+    %ptr_bo = OpTypePointer StorageBuffer %blk_o
+    %ptr_v = OpTypePointer StorageBuffer %lvec2
+         %i = OpVariable %ptr_bi StorageBuffer
+         %o = OpVariable %ptr_bo StorageBuffer
+      %zero = OpConstant %int 0
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pi = OpAccessChain %ptr_v %i %zero
+         %po = OpAccessChain %ptr_v %o %zero
+          %v = OpLoad %lvec2 %pi
+               OpStore %po %v
+               OpReturn
+               OpFunctionEnd

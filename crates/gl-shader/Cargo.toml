@@ -1,0 +1,16 @@
+[package]
+name = "gl-shader"
+description = "GLSL / ESSL / SPIR-V / ARB programs / fixed function to WGSL (phase 3 of the port)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+regex = { version = "1", default-features = false, features = ["std", "perf", "unicode-perl"] }
+indexmap = "2"
+
+[dev-dependencies]
+serde_json = { version = "1", features = ["unbounded_depth"] }

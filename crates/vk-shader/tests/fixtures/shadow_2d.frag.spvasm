@@ -1,0 +1,36 @@
+; A comparison of a 2D image at the level of detail of the derivatives (texture of a sampler2DShadow).
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %color %puv %pref
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %color Location 0
+               OpDecorate %puv Location 0
+               OpDecorate %pref Location 1
+               OpDecorate %img Binding 0
+               OpDecorate %img DescriptorSet 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+    %v4float = OpTypeVector %float 4
+    %imgtype = OpTypeImage %float 2D 1 0 0 1 Unknown
+    %sampled = OpTypeSampledImage %imgtype
+%_ptr_uc_si = OpTypePointer UniformConstant %sampled
+%_ptr_in_v2 = OpTypePointer Input %v2float
+ %_ptr_in_f = OpTypePointer Input %float
+%_ptr_out_v4 = OpTypePointer Output %v4float
+       %zero = OpConstant %float 0
+        %img = OpVariable %_ptr_uc_si UniformConstant
+        %puv = OpVariable %_ptr_in_v2 Input
+       %pref = OpVariable %_ptr_in_f Input
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %si = OpLoad %sampled %img
+         %uv = OpLoad %v2float %puv
+        %ref = OpLoad %float %pref
+          %r = OpImageSampleDrefImplicitLod %float %si %uv %ref
+        %out = OpCompositeConstruct %v4float %r %zero %zero %zero
+               OpStore %color %out
+               OpReturn
+               OpFunctionEnd

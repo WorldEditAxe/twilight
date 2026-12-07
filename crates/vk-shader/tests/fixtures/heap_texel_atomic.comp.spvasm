@@ -1,0 +1,33 @@
+; Copied from the Vulkan CTS (vktBindingDescriptorHeapTests.cpp, SpirvTestType::UntypedImageTexelPointer)
+               OpCapability Shader
+               OpCapability UntypedPointersKHR
+               OpCapability DescriptorHeapEXT
+               OpCapability ImageBuffer
+               OpExtension "SPV_KHR_untyped_pointers"
+               OpExtension "SPV_EXT_descriptor_heap"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %1 "main" %2
+               OpExecutionMode %1 LocalSize 1 1 1
+               OpDecorate %2 BuiltIn ResourceHeapEXT
+               OpDecorate %3 SpecId 0
+               OpDecorateId %4 ArrayStrideIdEXT %3
+          %5 = OpTypeVoid
+          %6 = OpTypeFunction %5
+          %7 = OpTypeInt 32 0
+          %8 = OpConstant %7 0
+          %9 = OpConstant %7 1
+         %10 = OpConstant %7 2
+         %11 = OpConstant %7 51966
+          %3 = OpSpecConstant %7 0
+         %12 = OpTypeImage %7 Buffer 0 0 0 2 R32ui
+          %4 = OpTypeRuntimeArray %12
+         %13 = OpTypeUntypedPointerKHR UniformConstant
+         %14 = OpTypeUntypedPointerKHR Image
+          %2 = OpUntypedVariableKHR %13 UniformConstant
+          %1 = OpFunction %5 None %6
+         %15 = OpLabel
+         %16 = OpUntypedAccessChainKHR %13 %4 %2 %10
+         %17 = OpUntypedImageTexelPointerEXT %14 %12 %16 %9 %8
+         %18 = OpAtomicIAdd %7 %17 %9 %8 %11
+               OpReturn
+               OpFunctionEnd

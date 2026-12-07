@@ -1,0 +1,46 @@
+; A fragment shader that reads the color attachment of location 1 (a 2-sample pixel rate read with a sample operand and one
+; without), the depth and the stencil attachments (VK_EXT_shader_tile_image).
+               OpCapability Shader
+               OpCapability TileImageColorReadAccessEXT
+               OpCapability TileImageDepthReadAccessEXT
+               OpCapability TileImageStencilReadAccessEXT
+               OpExtension "SPV_EXT_shader_tile_image"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %out %sample_id
+               OpExecutionMode %main OriginUpperLeft
+               OpExecutionMode %main NonCoherentDepthAttachmentReadEXT
+               OpDecorate %tile Location 1
+               OpDecorate %out Location 0
+               OpDecorate %sample_id BuiltIn SampleId
+               OpDecorate %sample_id Flat
+       %void = OpTypeVoid
+      %float = OpTypeFloat 32
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+     %v4float = OpTypeVector %float 4
+  %fn = OpTypeFunction %void
+      %img_t = OpTypeImage %float TileImageDataEXT 0 0 0 2 Unknown
+  %tile_ptr = OpTypePointer TileImageEXT %img_t
+       %tile = OpVariable %tile_ptr TileImageEXT
+   %out_ptr = OpTypePointer Output %v4float
+        %out = OpVariable %out_ptr Output
+ %int_ptr_in = OpTypePointer Input %int
+  %sample_id = OpVariable %int_ptr_in Input
+      %int_1 = OpConstant %int 1
+       %main = OpFunction %void None %fn
+      %label = OpLabel
+       %img = OpLoad %img_t %tile
+         %a = OpColorAttachmentReadEXT %v4float %img %int_1
+         %s = OpLoad %int %sample_id
+         %b = OpColorAttachmentReadEXT %v4float %img %s
+         %c = OpColorAttachmentReadEXT %v4float %img
+         %d = OpDepthAttachmentReadEXT %float
+        %st = OpStencilAttachmentReadEXT %uint %s
+        %sf = OpConvertUToF %float %st
+        %ab = OpFAdd %v4float %a %b
+        %abc = OpFAdd %v4float %ab %c
+        %dx = OpCompositeConstruct %v4float %d %sf %d %sf
+        %sum = OpFAdd %v4float %abc %dx
+               OpStore %out %sum
+               OpReturn
+               OpFunctionEnd

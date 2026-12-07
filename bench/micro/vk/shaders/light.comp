@@ -1,0 +1,16 @@
+#version 450
+#extension GL_EXT_samplerless_texture_functions : require
+// deferred lighting stand in: out = albedo * material per channel, integer arithmetic
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(binding = 0) uniform texture2D albedo;
+layout(binding = 1) uniform texture2D material;
+layout(rgba8, binding = 2) uniform writeonly image2D outimg;
+layout(push_constant) uniform P { uint w; uint h; } p;
+void main() {
+  uvec2 c = gl_GlobalInvocationID.xy;
+  if (c.x >= p.w || c.y >= p.h) return;
+  uvec3 a = uvec3(texelFetch(albedo, ivec2(c), 0).rgb * 255.0 + 0.5);
+  uvec3 m = uvec3(texelFetch(material, ivec2(c), 0).rgb * 255.0 + 0.5);
+  uvec3 r = (a * m + 127u) / 255u;
+  imageStore(outimg, ivec2(c), vec4(vec3(r) / 255.0, 1.0));
+}

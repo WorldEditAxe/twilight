@@ -1,0 +1,239 @@
+#version 460 core
+// Progressive path tracer: one invocation per pixel, `spp` samples per dispatch, summed into an SSBO.
+//
+// Scene (a Cornell box): spheres and triangles from storage buffers, one rectangular area light sampled with
+// next-event estimation, diffuse / mirror (fuzzy metal) / glass (dielectric) materials, a checkered floor.
+// The random numbers are integer hashes (PCG), so a run is reproducible on any implementation up to float rounding.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+struct Material { vec4 color; vec4 p; };   // color.rgb albedo (emitted radiance for lights); p = (type, fuzz, ior, checker)
+struct Sphere   { vec4 cr; ivec4 info; };  // cr = (centre, radius); info.x = material
+struct Tri      { vec4 a; vec4 b; vec4 c; }; // a.w = material index
+
+const int M_DIFFUSE = 0, M_METAL = 1, M_GLASS = 2, M_LIGHT = 3;
+
+layout(std140, binding = 0) uniform Params {
+    vec4 cam_pos;
+    vec4 cam_fwd;
+    vec4 cam_right;  // right * tan(fov / 2) * aspect
+    vec4 cam_up;     // up * tan(fov / 2)
+    vec4 light_c;    // centre of the rectangular light (facing down)
+    vec4 light_u;    // half extents
+    vec4 light_v;
+    vec4 light_e;    // emitted radiance
+    ivec4 dims;      // width, height, spheres, triangles
+    ivec4 pass_info; // pass index, samples this pass, max depth, seed
+} P;
+
+layout(std430, binding = 1) readonly buffer Materials { Material mats[]; };
+layout(std430, binding = 2) readonly buffer Spheres   { Sphere spheres[]; };
+layout(std430, binding = 3) readonly buffer Tris      { Tri tris[]; };
+layout(std430, binding = 4) buffer Accum              { vec4 accum[]; };
+
+const float PI = 3.14159265358979;
+const float T_MIN = 1.0e-4;
+const float T_MAX = 1.0e30;
+
+uint rng_state;
+uint pcg(uint v) {
+    uint s = v * 747796405u + 2891336453u;
+    uint w = ((s >> ((s >> 28u) + 4u)) ^ s) * 277803737u;
+    return (w >> 22u) ^ w;
+}
+float rnd() {
+    rng_state = pcg(rng_state);
+    return float(rng_state >> 8u) * (1.0 / 16777216.0);
+}
+
+struct Hit { float t; vec3 n; int mat; vec3 p; };
+
+bool hit_sphere(vec3 ro, vec3 rd, vec4 cr, float tmax, out float t) {
+    vec3 oc = ro - cr.xyz;
+    float b = dot(oc, rd);
+    float c = dot(oc, oc) - cr.w * cr.w;
+    float disc = b * b - c;
+    t = 0.0;
+    if (disc < 0.0) return false;
+    float s = sqrt(disc);
+    float t0 = -b - s;
+    if (t0 > T_MIN && t0 < tmax) { t = t0; return true; }
+    float t1 = -b + s;
+    if (t1 > T_MIN && t1 < tmax) { t = t1; return true; }
+    return false;
+}
+
+bool hit_tri(vec3 ro, vec3 rd, vec3 a, vec3 b, vec3 c, float tmax, out float t) {
+    vec3 e1 = b - a;
+    vec3 e2 = c - a;
+    vec3 pv = cross(rd, e2);
+    float det = dot(e1, pv);
+    t = 0.0;
+    if (abs(det) < 1.0e-9) return false;
+    float inv = 1.0 / det;
+    vec3 s = ro - a;
+    float u = dot(s, pv) * inv;
+    if (u < 0.0 || u > 1.0) return false;
+    vec3 q = cross(s, e1);
+    float v = dot(rd, q) * inv;
+    if (v < 0.0 || u + v > 1.0) return false;
+    float tt = dot(e2, q) * inv;
+    if (tt <= T_MIN || tt >= tmax) return false;
+    t = tt;
+    return true;
+}
+
+bool intersect(vec3 ro, vec3 rd, out Hit h) {
+    float best = T_MAX;
+    int kind = -1;
+    int idx = -1;
+    for (int i = 0; i < P.dims.z; i++) {
+        float t;
+        if (hit_sphere(ro, rd, spheres[i].cr, best, t)) { best = t; kind = 0; idx = i; }
+    }
+    for (int i = 0; i < P.dims.w; i++) {
+        float t;
+        if (hit_tri(ro, rd, tris[i].a.xyz, tris[i].b.xyz, tris[i].c.xyz, best, t)) { best = t; kind = 1; idx = i; }
+    }
+    h.t = best;
+    h.n = vec3(0.0, 1.0, 0.0);
+    h.mat = 0;
+    h.p = ro + rd * best;
+    if (kind < 0) return false;
+    if (kind == 0) {
+        h.n = normalize(h.p - spheres[idx].cr.xyz);
+        h.mat = spheres[idx].info.x;
+    } else {
+        h.n = normalize(cross(tris[idx].b.xyz - tris[idx].a.xyz, tris[idx].c.xyz - tris[idx].a.xyz));
+        h.mat = int(tris[idx].a.w);
+    }
+    return true;
+}
+
+bool occluded(vec3 ro, vec3 rd, float tmax) {
+    for (int i = 0; i < P.dims.z; i++) {
+        float t;
+        if (hit_sphere(ro, rd, spheres[i].cr, tmax, t)) return true;
+    }
+    for (int i = 0; i < P.dims.w; i++) {
+        float t;
+        if (hit_tri(ro, rd, tris[i].a.xyz, tris[i].b.xyz, tris[i].c.xyz, tmax, t)) return true;
+    }
+    return false;
+}
+
+// Cosine-weighted direction about n.
+vec3 cosine_hemisphere(vec3 n) {
+    float r1 = rnd();
+    float r2 = rnd();
+    float phi = 2.0 * PI * r1;
+    float r = sqrt(r2);
+    vec3 up = abs(n.y) < 0.999 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0);
+    vec3 tx = normalize(cross(up, n));
+    vec3 ty = cross(n, tx);
+    return normalize(tx * (r * cos(phi)) + ty * (r * sin(phi)) + n * sqrt(1.0 - r2));
+}
+
+vec3 random_in_unit_sphere() {
+    vec3 v;
+    do {
+        v = vec3(rnd(), rnd(), rnd()) * 2.0 - 1.0;
+    } while (dot(v, v) > 1.0);
+    return v;
+}
+
+vec3 trace(vec3 ro, vec3 rd) {
+    vec3 radiance = vec3(0.0);
+    vec3 thr = vec3(1.0);
+    bool specular = true;  // the last bounce was a camera ray or a specular one: a light hit counts
+    float light_area = 4.0 * length(cross(P.light_u.xyz, P.light_v.xyz));
+
+    for (int depth = 0; depth < P.pass_info.z; depth++) {
+        Hit h;
+        if (!intersect(ro, rd, h)) break;
+        Material m = mats[h.mat];
+        int type = int(m.p.x + 0.5);
+        if (type == M_LIGHT) {
+            if (specular) radiance += thr * m.color.rgb;
+            break;
+        }
+        vec3 n = h.n;
+        bool inside = dot(rd, n) > 0.0;
+        vec3 nn = inside ? -n : n;
+        vec3 albedo = m.color.rgb;
+        if (m.p.w > 0.5) {  // checker
+            vec2 g = floor(h.p.xz * 2.5);
+            albedo *= (mod(g.x + g.y, 2.0) < 0.5) ? 1.0 : 0.35;
+        }
+
+        if (type == M_DIFFUSE) {
+            // next-event estimation: one sample on the area light
+            vec3 lp = P.light_c.xyz + P.light_u.xyz * (2.0 * rnd() - 1.0) + P.light_v.xyz * (2.0 * rnd() - 1.0);
+            vec3 wi = lp - h.p;
+            float d2 = dot(wi, wi);
+            float d = sqrt(d2);
+            wi /= d;
+            float cs = dot(nn, wi);
+            float cl = wi.y;  // the light faces down: cos at the light is dot((0,-1,0), -wi)
+            if (cs > 0.0 && cl > 0.0 && !occluded(h.p + nn * 2.0e-4, wi, d - 2.0e-3)) {
+                radiance += thr * albedo * (1.0 / PI) * P.light_e.rgb * (cs * cl * light_area / d2);
+            }
+            thr *= albedo;
+            rd = cosine_hemisphere(nn);
+            ro = h.p + nn * 2.0e-4;
+            specular = false;
+        } else if (type == M_METAL) {
+            vec3 r = reflect(rd, nn);
+            r = normalize(r + m.p.y * random_in_unit_sphere());
+            if (dot(r, nn) <= 0.0) break;
+            thr *= albedo;
+            rd = r;
+            ro = h.p + nn * 2.0e-4;
+            specular = true;
+        } else {  // dielectric
+            float ior = m.p.z;
+            float eta = inside ? ior : 1.0 / ior;
+            float cosi = clamp(dot(-rd, nn), 0.0, 1.0);
+            float sint2 = eta * eta * (1.0 - cosi * cosi);
+            float r0 = (1.0 - ior) / (1.0 + ior);
+            r0 *= r0;
+            float fres = r0 + (1.0 - r0) * pow(1.0 - cosi, 5.0);
+            if (sint2 > 1.0 || rnd() < fres) {
+                rd = reflect(rd, nn);
+                ro = h.p + nn * 2.0e-4;
+            } else {
+                rd = normalize(refract(rd, nn, eta));
+                ro = h.p - nn * 2.0e-4;
+                thr *= albedo;
+            }
+            specular = true;
+        }
+
+        if (depth >= 3) {  // Russian roulette
+            float q = clamp(max(thr.r, max(thr.g, thr.b)), 0.05, 0.95);
+            if (rnd() > q) break;
+            thr /= q;
+        }
+    }
+    return radiance;
+}
+
+void main() {
+    ivec2 px = ivec2(gl_GlobalInvocationID.xy);
+    int w = P.dims.x;
+    int hgt = P.dims.y;
+    if (px.x >= w || px.y >= hgt) return;
+    uint pix = uint(px.y * w + px.x);
+    rng_state = pcg(pix ^ pcg(uint(P.pass_info.x) * 0x9e3779b9u + uint(P.pass_info.w)));
+
+    vec3 sum = vec3(0.0);
+    int spp = P.pass_info.y;
+    for (int s = 0; s < spp; s++) {
+        // pixel row 0 is the top row of the image
+        vec2 uv = (vec2(px) + vec2(rnd(), rnd())) / vec2(float(w), float(hgt));
+        vec2 ndc = vec2(uv.x * 2.0 - 1.0, 1.0 - uv.y * 2.0);
+        vec3 rd = normalize(P.cam_fwd.xyz + P.cam_right.xyz * ndc.x + P.cam_up.xyz * ndc.y);
+        vec3 c = trace(P.cam_pos.xyz, rd);
+        sum += min(c, vec3(30.0));  // clamp fireflies
+    }
+    accum[pix] += vec4(sum, float(spp));
+}

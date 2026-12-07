@@ -1,0 +1,45 @@
+; SPV_AMD_shader_early_and_late_fragment_tests: the tests come before the shader and again after it; the shader counts its fragments in a storage buffer.
+               OpCapability Shader
+               OpExtension "SPV_AMD_shader_early_and_late_fragment_tests"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %color
+               OpExecutionMode %main OriginUpperLeft
+               OpExecutionMode %main EarlyAndLateFragmentTestsAMD
+               OpDecorate %color Location 0
+               OpDecorate %Counter Block
+               OpMemberDecorate %Counter 0 Offset 0
+               OpDecorate %buf Binding 0
+               OpDecorate %buf DescriptorSet 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+%_ptr_out_v4 = OpTypePointer Output %v4float
+      %color = OpVariable %_ptr_out_v4 Output
+    %Counter = OpTypeStruct %uint
+%_ptr_ssbo_C = OpTypePointer StorageBuffer %Counter
+%_ptr_ssbo_u = OpTypePointer StorageBuffer %uint
+        %buf = OpVariable %_ptr_ssbo_C StorageBuffer
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_5 = OpConstant %uint 5
+     %float_1 = OpConstant %float 1
+     %float_0 = OpConstant %float 0
+        %red = OpConstantComposite %v4float %float_1 %float_0 %float_0 %float_1
+       %bool = OpTypeBool
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pc = OpAccessChain %_ptr_ssbo_u %buf %uint_0
+          %n = OpAtomicIAdd %uint %pc %uint_1 %uint_0 %uint_1
+       %even = OpULessThan %bool %n %uint_5
+               OpSelectionMerge %merge None
+               OpBranchConditional %even %keep %drop
+       %drop = OpLabel
+               OpKill
+       %keep = OpLabel
+               OpStore %color %red
+               OpBranch %merge
+      %merge = OpLabel
+               OpReturn
+               OpFunctionEnd

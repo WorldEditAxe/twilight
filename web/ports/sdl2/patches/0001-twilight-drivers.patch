@@ -1,0 +1,60 @@
+diff -ru a/src/audio/SDL_audio.c b/src/audio/SDL_audio.c
+--- a/src/audio/SDL_audio.c	2026-12-07 00:12:39.430866891 -0800
++++ b/src/audio/SDL_audio.c	2026-12-07 00:12:39.510655909 -0800
+@@ -117,6 +117,9 @@
+ #ifdef SDL_AUDIO_DRIVER_EMSCRIPTEN
+     &EMSCRIPTENAUDIO_bootstrap,
+ #endif
++#ifdef SDL_AUDIO_DRIVER_TWILIGHT
++    &TWILIGHT_audio_bootstrap,
++#endif
+ #ifdef SDL_AUDIO_DRIVER_JACK
+     &JACK_bootstrap,
+ #endif
+diff -ru a/src/audio/SDL_sysaudio.h b/src/audio/SDL_sysaudio.h
+--- a/src/audio/SDL_sysaudio.h	2026-12-07 00:12:39.438866639 -0800
++++ b/src/audio/SDL_sysaudio.h	2026-12-07 00:12:39.524863903 -0800
+@@ -208,6 +208,7 @@
+ extern AudioBootStrap VITAAUD_bootstrap;
+ extern AudioBootStrap N3DSAUDIO_bootstrap;
+ extern AudioBootStrap EMSCRIPTENAUDIO_bootstrap;
++extern AudioBootStrap TWILIGHT_audio_bootstrap;
+ extern AudioBootStrap OS2AUDIO_bootstrap;
+ 
+ #endif /* SDL_sysaudio_h_ */
+diff -ru a/src/dynapi/SDL_dynapi.h b/src/dynapi/SDL_dynapi.h
+--- a/src/dynapi/SDL_dynapi.h	2026-12-07 00:12:39.449866292 -0800
++++ b/src/dynapi/SDL_dynapi.h	2026-12-07 00:12:39.531912167 -0800
+@@ -51,6 +51,8 @@
+ #define SDL_DYNAMIC_API 0
+ #elif defined(__EMSCRIPTEN__) && __EMSCRIPTEN__  /* probably not useful on Emscripten. */
+ #define SDL_DYNAMIC_API 0
++#elif defined(__wasi__) /* a static library linked into one wasm module */
++#define SDL_DYNAMIC_API 0
+ #elif defined(SDL_BUILDING_WINRT) && SDL_BUILDING_WINRT /* probably not useful on WinRT, given current .dll loading restrictions */
+ #define SDL_DYNAMIC_API 0
+ #elif defined(__PS2__)
+diff -ru a/src/video/SDL_sysvideo.h b/src/video/SDL_sysvideo.h
+--- a/src/video/SDL_sysvideo.h	2026-12-07 00:12:39.420867207 -0800
++++ b/src/video/SDL_sysvideo.h	2026-12-07 00:12:39.501130401 -0800
+@@ -473,6 +473,7 @@
+ extern VideoBootStrap RPI_bootstrap;
+ extern VideoBootStrap KMSDRM_bootstrap;
+ extern VideoBootStrap KMSDRM_LEGACY_bootstrap;
++extern VideoBootStrap TWILIGHT_bootstrap;
+ extern VideoBootStrap DUMMY_bootstrap;
+ extern VideoBootStrap DUMMY_evdev_bootstrap;
+ extern VideoBootStrap Wayland_bootstrap;
+diff -ru a/src/video/SDL_video.c b/src/video/SDL_video.c
+--- a/src/video/SDL_video.c	2026-12-07 00:12:39.009880174 -0800
++++ b/src/video/SDL_video.c	2026-12-07 00:12:39.496689298 -0800
+@@ -145,6 +145,9 @@
+ #ifdef SDL_VIDEO_DRIVER_OFFSCREEN
+     &OFFSCREEN_bootstrap,
+ #endif
++#ifdef SDL_VIDEO_DRIVER_TWILIGHT
++    &TWILIGHT_bootstrap,
++#endif
+ #ifdef SDL_VIDEO_DRIVER_DUMMY
+     &DUMMY_bootstrap,
+ #ifdef SDL_INPUT_LINUXEV

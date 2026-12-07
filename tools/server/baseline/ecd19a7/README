@@ -1,0 +1,17 @@
+Baseline of wgpu2ogl master ecd19a7, built 2026-10-04 04:06 UTC by the r9 measurement agent (setup.sh, setup.log).
+  repo/        git archive of ecd19a7 (repo.tar) + node_modules (reflink copy of ~/baseline/cb84dcf/repo/node_modules; package-lock
+               identical) + dist/ (tsc, no errors) + tools/native/gen regenerated from ~/rerun-r2/repo/tools/native/gen/gl.xml
+               (3318 commands; includes the new __eglImage internal command)
+  shim/        native shim built inside ~/hosttools/enter: libGL/libEGL/libGLX/libOpenGL/libGLESv2 -> libwgpu2ogl-native.so,
+               libwgpu2ogl-inproc.so, glvnd/; shim/piglit-util = displayed-window surfaceless util + patched Piglit texelFetch
+               (tools/native/piglit-sl-display.sh; piglit-run.sh links shim/piglit-util/texelFetch over bin/texelFetch via
+               PIGLIT_UTIL_LIB, which defaults to $SHIM_LIB/piglit-util)
+  gles1/       libGLESv1_CM.so.1 + libwgpu2ogl-inproc.so symlinks (LD_LIBRARY_PATH for deqp-egl)
+  glcts/glcts  glcts relinked with repo/tools/glcts/platform (wgpuBridge.cpp + tcuWgpuPlatform.cpp, committed wgpuGLStubs.inl with
+               the 7 appended commands: glMultiDrawMeshTasksIndirect[Count]EXT, glDepthRangeArrayfvOES, glDepthRangeIndexedfOES,
+               glInsertEventMarkerEXT, glPushGroupMarkerEXT, glPopGroupMarkerEXT) against ~/rerun-r2/build objects; data symlinks
+               common gl gl_cts gles2 gles3 gles31 gles32 glesext. Smoke: one.sh KHR-GL46.texture_view.view_sampling Pass.
+  Slow lane: repo/tools/glcts/durations.txt (read by tools/glcts/run.mjs by default) has the new fbo_max_samples constancy
+  (140 s) and KHR-Single fp64 subgroups (80 s) entries.
+Scripts (pinned 0,1,12-23, builds.slice, temp files in ~/rerun-r9/tmp): khr.sh, piglit.sh, one.sh, p1.sh as in cb84dcf
+(paths switched to ecd19a7). Full run of this baseline: ~/rerun-r9.

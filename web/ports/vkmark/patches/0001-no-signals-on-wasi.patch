@@ -1,0 +1,20 @@
+diff -ru a/src/main.cpp b/src/main.cpp
+--- a/src/main.cpp	2026-12-07 00:51:03.143177512 -0800
++++ b/src/main.cpp	2026-12-07 00:51:03.153647013 -0800
+@@ -61,11 +61,16 @@
+ {
+     main_loop_global = &main_loop;
+ 
++#ifndef __wasi__
+     struct sigaction sa{};
+     sa.sa_handler = sighandler;
+ 
+     sigaction(SIGTERM, &sa, nullptr);
+     sigaction(SIGINT, &sa, nullptr);
++#else
++    /* WASI has no signals (a web page stops the run with Escape, through the window system's should_quit). */
++    (void)sighandler;
++#endif
+ }
+ 
+ void populate_scene_collection(SceneCollection& sc)

@@ -1,0 +1,57 @@
+; OpSpecConstantOp on 16-bit integers whose values a specialization gives as two bytes (-4 and 2, the CTS's
+; `opspecconstantop.shiftrightarithmetic_i16`): the shifts and divisions read the bits of the type's own width, and a result of
+; that width wraps to it.
+               OpCapability Shader
+               OpCapability Int16
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 4
+               OpMemberDecorate %block 2 Offset 8
+               OpMemberDecorate %block 3 Offset 12
+               OpMemberDecorate %block 4 Offset 16
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+               OpDecorate %a SpecId 0
+               OpDecorate %b SpecId 1
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+      %short = OpTypeInt 16 1
+      %block = OpTypeStruct %int %int %int %int %int
+        %ptr = OpTypePointer StorageBuffer %block
+        %buf = OpVariable %ptr StorageBuffer
+      %p_int = OpTypePointer StorageBuffer %int
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+          %a = OpSpecConstant %short 0
+          %b = OpSpecConstant %short 0
+        %sra = OpSpecConstantOp %short ShiftRightArithmetic %a %b
+        %srl = OpSpecConstantOp %short ShiftRightLogical %a %b
+       %sdiv = OpSpecConstantOp %short SDiv %a %b
+       %udiv = OpSpecConstantOp %short UDiv %a %b
+        %sum = OpSpecConstantOp %short IAdd %srl %udiv
+       %isra = OpSpecConstantOp %int SConvert %sra
+       %isrl = OpSpecConstantOp %int SConvert %srl
+      %isdiv = OpSpecConstantOp %int SConvert %sdiv
+      %iudiv = OpSpecConstantOp %int SConvert %udiv
+       %isum = OpSpecConstantOp %int SConvert %sum
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %p0 = OpAccessChain %p_int %buf %c0
+               OpStore %p0 %isra
+         %p1 = OpAccessChain %p_int %buf %c1
+               OpStore %p1 %isrl
+         %p2 = OpAccessChain %p_int %buf %c2
+               OpStore %p2 %isdiv
+         %p3 = OpAccessChain %p_int %buf %c3
+               OpStore %p3 %iudiv
+         %p4 = OpAccessChain %p_int %buf %c4
+               OpStore %p4 %isum
+               OpReturn
+               OpFunctionEnd

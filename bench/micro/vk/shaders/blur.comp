@@ -1,0 +1,17 @@
+#version 450
+// separable 9 tap binomial filter on r32f storage images (weights are dyadic: exact for small integer inputs)
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(r32f, binding = 0) uniform readonly image2D src;
+layout(r32f, binding = 1) uniform writeonly image2D dst;
+layout(push_constant) uniform P { int w; int h; int dx; int dy; } p;
+const float K[9] = float[](1.0, 8.0, 28.0, 56.0, 70.0, 56.0, 28.0, 8.0, 1.0);
+void main() {
+  ivec2 c = ivec2(gl_GlobalInvocationID.xy);
+  if (c.x >= p.w || c.y >= p.h) return;
+  float s = 0.0;
+  for (int i = -4; i <= 4; i++) {
+    ivec2 q = clamp(c + ivec2(p.dx, p.dy) * i, ivec2(0), ivec2(p.w - 1, p.h - 1));
+    s += K[i + 4] * imageLoad(src, q).x;
+  }
+  imageStore(dst, c, vec4(s / 256.0));
+}

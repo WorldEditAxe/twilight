@@ -1,0 +1,33 @@
+diff --git a/neo/sys/DeviceManager_VK.cpp b/neo/sys/DeviceManager_VK.cpp
+index b8a4081..264c84c 100644
+--- a/neo/sys/DeviceManager_VK.cpp
++++ b/neo/sys/DeviceManager_VK.cpp
+@@ -1318,7 +1318,8 @@ bool DeviceManager_VK::CreateDeviceAndSwapChain()
+ 	m_DeviceParams.enableDebugRuntime = r_useValidationLayers.GetInteger() > 1;
+ 
+ 	// SRS - DynamicLoader is in a separate namespace in newer versions of Vulkan-Hpp
+-#if VK_HEADER_VERSION >= 301
++#if defined( __wasm__ )
++#elif VK_HEADER_VERSION >= 301
+ 	using VulkanDynamicLoader = vk::detail::DynamicLoader;
+ #else
+ 	using VulkanDynamicLoader = vk::DynamicLoader;
+@@ -1353,10 +1354,18 @@ bool DeviceManager_VK::CreateDeviceAndSwapChain()
+ #endif
+ 	}
+ 
++#if !defined( __wasm__ )
+ 	// SRS - make static so ~DynamicLoader() does not prematurely unload vulkan dynamic lib
+ 	static const VulkanDynamicLoader dl;
+ #endif
++#endif
++#if defined( __wasm__ )
++	// The browser build has no loader library to open: Vulkan is linked in (the vk* functions are imports bound to
++	// Twilight's exports), and the function pointers its vkGetInstanceProcAddr returns are callable from the program.
++	vkGetInstanceProcAddr = ::vkGetInstanceProcAddr;
++#else
+ 	vkGetInstanceProcAddr = dl.getProcAddress<PFN_vkGetInstanceProcAddr>( "vkGetInstanceProcAddr" );
++#endif
+ 	VULKAN_HPP_DEFAULT_DISPATCHER.init( vkGetInstanceProcAddr );
+ 
+ #define CHECK(a) if (!(a)) { return false; }

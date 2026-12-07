@@ -1,0 +1,14 @@
+#version 450
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : enable
+#extension GL_NV_shader_atomic_fp16_vector : enable
+layout(local_size_x = 4) in;
+layout(rgba16f, binding = 0) coherent uniform image2D img;
+layout(r32f, binding = 1) writeonly uniform image2D outimg;
+void main() {
+    ivec2 c = ivec2(gl_LocalInvocationID.x, 0);
+    f16vec4 old = imageAtomicAdd(img, c, f16vec4(1.0hf, 2.0hf, 3.0hf, 4.0hf));
+    f16vec4 o2 = imageAtomicMin(img, c, f16vec4(1.5hf));
+    f16vec4 o3 = imageAtomicMax(img, c, f16vec4(0.5hf));
+    f16vec4 o4 = imageAtomicExchange(img, c, f16vec4(7.0hf));
+    imageStore(outimg, c, vec4(float(old.x + o2.y + o3.z + o4.w)));
+}

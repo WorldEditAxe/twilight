@@ -1,0 +1,97 @@
+; 64-bit atomics (SPV_EXT_shader_atomic_float_add for the double): add, signed maximum, unsigned minimum, compare-exchange,
+; exchange, load and store on members of a storage buffer, and an add and a load on a shared variable.
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability Int64Atomics
+               OpCapability Float64
+               OpCapability AtomicFloat64AddEXT
+               OpExtension "SPV_EXT_shader_atomic_float_add"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %lidx
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %lidx BuiltIn LocalInvocationIndex
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 8
+               OpMemberDecorate %B 2 Offset 16
+               OpMemberDecorate %B 3 Offset 24
+               OpMemberDecorate %B 4 Offset 32
+               OpMemberDecorate %B 5 Offset 40
+               OpDecorate %b Binding 0
+               OpDecorate %b DescriptorSet 0
+               OpDecorate %O Block
+               OpMemberDecorate %O 0 Offset 0
+               OpMemberDecorate %O 1 Offset 8
+               OpMemberDecorate %O 2 Offset 16
+               OpMemberDecorate %O 3 Offset 24
+               OpMemberDecorate %O 4 Offset 32
+               OpMemberDecorate %O 5 Offset 40
+               OpDecorate %o Binding 1
+               OpDecorate %o DescriptorSet 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+      %ulong = OpTypeInt 64 0
+       %long = OpTypeInt 64 1
+     %double = OpTypeFloat 64
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+      %int_2 = OpConstant %int 2
+      %int_3 = OpConstant %int 3
+      %int_4 = OpConstant %int 4
+      %int_5 = OpConstant %int 5
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+     %uint_2 = OpConstant %uint 2
+   %uint_264 = OpConstant %uint 264
+    %ulong_0 = OpConstant %ulong 0
+          %B = OpTypeStruct %ulong %long %ulong %ulong %double %ulong
+          %O = OpTypeStruct %ulong %long %ulong %ulong %double %ulong
+     %ptr_b = OpTypePointer StorageBuffer %B
+     %ptr_o = OpTypePointer StorageBuffer %O
+  %ptr_b_ul = OpTypePointer StorageBuffer %ulong
+   %ptr_b_l = OpTypePointer StorageBuffer %long
+   %ptr_b_d = OpTypePointer StorageBuffer %double
+  %ptr_wg_ul = OpTypePointer Workgroup %ulong
+  %ptr_in_u = OpTypePointer Input %uint
+          %b = OpVariable %ptr_b StorageBuffer
+          %o = OpVariable %ptr_o StorageBuffer
+         %sh = OpVariable %ptr_wg_ul Workgroup
+       %lidx = OpVariable %ptr_in_u Input
+  %void_func = OpTypeFunction %void
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+        %lid = OpLoad %uint %lidx
+          %v = OpUConvert %ulong %lid
+         %sv = OpBitcast %long %v
+         %dv = OpConvertUToF %double %lid
+         %p0 = OpAccessChain %ptr_b_ul %b %int_0
+         %r0 = OpAtomicIAdd %ulong %p0 %uint_1 %uint_0 %v
+         %p1 = OpAccessChain %ptr_b_l %b %int_1
+         %r1 = OpAtomicSMax %long %p1 %uint_1 %uint_0 %sv
+         %p2 = OpAccessChain %ptr_b_ul %b %int_2
+         %r2 = OpAtomicCompareExchange %ulong %p2 %uint_1 %uint_0 %uint_0 %v %ulong_0
+         %p3 = OpAccessChain %ptr_b_ul %b %int_3
+         %r3 = OpAtomicExchange %ulong %p3 %uint_1 %uint_0 %v
+         %p4 = OpAccessChain %ptr_b_d %b %int_4
+         %r4 = OpAtomicFAddEXT %double %p4 %uint_1 %uint_0 %dv
+         %p5 = OpAccessChain %ptr_b_ul %b %int_5
+         %r5 = OpAtomicUMin %ulong %p5 %uint_1 %uint_0 %v
+         %s0 = OpAtomicIAdd %ulong %sh %uint_2 %uint_0 %r0
+               OpControlBarrier %uint_2 %uint_2 %uint_264
+         %s1 = OpAtomicLoad %ulong %sh %uint_2 %uint_0
+               OpAtomicStore %p3 %uint_1 %uint_0 %s1
+         %q0 = OpAccessChain %ptr_b_ul %o %int_0
+               OpStore %q0 %r0
+         %q1 = OpAccessChain %ptr_b_l %o %int_1
+               OpStore %q1 %r1
+         %q2 = OpAccessChain %ptr_b_ul %o %int_2
+               OpStore %q2 %r2
+         %q3 = OpAccessChain %ptr_b_ul %o %int_3
+               OpStore %q3 %r3
+         %q4 = OpAccessChain %ptr_b_d %o %int_4
+               OpStore %q4 %r4
+         %q5 = OpAccessChain %ptr_b_ul %o %int_5
+               OpStore %q5 %r5
+               OpReturn
+               OpFunctionEnd

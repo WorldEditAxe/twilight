@@ -1,0 +1,171 @@
+diff --git a/code/qcommon/common.c b/code/qcommon/common.c
+index d97312c..a21ad2a 100644
+--- a/code/qcommon/common.c
++++ b/code/qcommon/common.c
+@@ -2548,7 +2548,7 @@ static void Com_WriteCDKey( const char *filename, const char *ikey ) {
+ 		return;
+ 	}
+ 
+-#ifndef _WIN32
++#if !defined(_WIN32) && !defined(__wasi__)
+ 	savedumask = umask(0077);
+ #endif
+ 	f = FS_BaseDir_FOpenFileWrite_HomeState( fbuffer );
+@@ -2567,7 +2567,7 @@ static void Com_WriteCDKey( const char *filename, const char *ikey ) {
+ 
+ 	FS_FCloseFile( f );
+ out:
+-#ifndef _WIN32
++#if !defined(_WIN32) && !defined(__wasi__)
+ 	umask(savedumask);
+ #else
+ 	;
+@@ -2751,7 +2751,7 @@ void Com_Init( char *commandLine ) {
+ 	// init commands and vars
+ 	//
+ 	com_altivec = Cvar_Get ("com_altivec", "1", CVAR_ARCHIVE);
+-#ifdef __EMSCRIPTEN__
++#if defined(__EMSCRIPTEN__) || defined(__wasi__)
+ 	// Under Emscripten the browser handles throttling the frame rate.
+ 	// Manual framerate throttling interacts poorly with Emscripten's
+ 	// browser-driven event loop. So default throttling to off.
+diff --git a/code/qcommon/q_platform.h b/code/qcommon/q_platform.h
+index 960f844..58f3967 100644
+--- a/code/qcommon/q_platform.h
++++ b/code/qcommon/q_platform.h
+@@ -326,6 +326,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ 
+ #endif
+ 
++//=============================================================== WASI ===
++
++// A WebAssembly program in a web page (wasi-sdk, wasi-libc): the Twilight port.
++#ifdef __wasi__
++
++#define OS_STRING "wasi"
++#define ID_INLINE inline
++#define PATH_SEP '/'
++
++#define ARCH_STRING "wasm32"
++
++#define Q3_LITTLE_ENDIAN
++
++#define DLL_EXT ".wasm"
++
++#endif
++
+ //================================================================== Q3VM ===
+ 
+ #ifdef Q3_VM
+diff --git a/code/sys/sys_unix.c b/code/sys/sys_unix.c
+index 2ed5f1b..8facddf 100644
+--- a/code/sys/sys_unix.c
++++ b/code/sys/sys_unix.c
+@@ -34,13 +34,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+ #include <unistd.h>
+ #include <sys/mman.h>
+ #include <sys/time.h>
++#ifndef __wasi__
+ #include <pwd.h>
++#endif
+ #include <libgen.h>
+ #include <fcntl.h>
+ #include <fenv.h>
++#ifndef __wasi__
+ #include <sys/wait.h>
++#endif
+ #include <time.h>
++#ifndef __wasi__
+ #include <sys/resource.h>
++#endif
+ 
+ qboolean stdinIsATTY;
+ 
+@@ -87,6 +93,10 @@ Sys_Exec
+ */
+ static int Sys_Exec( void )
+ {
++#ifdef __wasi__
++	// No other programs to run in a web page
++	return -1;
++#else
+ 	pid_t pid = fork( );
+ 
+ 	if( pid < 0 )
+@@ -111,6 +121,7 @@ static int Sys_Exec( void )
+ 
+ 		return -1;
+ 	}
++#endif
+ }
+ 
+ #ifdef __APPLE__
+@@ -270,6 +281,10 @@ Sys_MigrateToXDG
+ */
+ qboolean Sys_MigrateToXDG(void)
+ {
++#ifdef __wasi__
++	// No shell in a web page (and no earlier home directory to move)
++	return qfalse;
++#else
+ 	const char *scriptTemplate =
+ 		"#!/bin/sh\n"
+ 
+@@ -375,6 +390,7 @@ qboolean Sys_MigrateToXDG(void)
+ 	unlink( scriptPath );
+ 
+ 	return result == 0;
++#endif
+ }
+ 
+ /*
+@@ -576,12 +592,17 @@ Sys_GetCurrentUser
+ */
+ char *Sys_GetCurrentUser( void )
+ {
++#ifdef __wasi__
++	// No user database in a web page
++	return "player";
++#else
+ 	struct passwd *p;
+ 
+ 	if ( (p = getpwuid( getuid() )) == NULL ) {
+ 		return "player";
+ 	}
+ 	return p->pw_name;
++#endif
+ }
+ 
+ #define MEM_THRESHOLD 96*1024*1024
+@@ -664,6 +685,10 @@ FILE *Sys_Mkfifo( const char *ospath )
+ 	if( !stat( ospath, &buf ) && S_ISFIFO( buf.st_mode ) )
+ 		FS_Remove( ospath );
+ 
++#ifdef __wasi__
++	// No named pipes in wasi-libc
++	return NULL;
++#else
+ 	result = mkfifo( ospath, 0600 );
+ 	if( result != 0 )
+ 		return NULL;
+@@ -675,6 +700,7 @@ FILE *Sys_Mkfifo( const char *ospath )
+ 		fcntl( fn, F_SETFL, O_NONBLOCK );
+ 	}
+ 
++#endif
+ 	return fifo;
+ }
+ 
+@@ -1256,7 +1282,12 @@ Sys_PIDIsRunning
+ */
+ qboolean Sys_PIDIsRunning( int pid )
+ {
++#ifdef __wasi__
++	// The program is the only process of the page
++	return pid == Sys_PID( );
++#else
+ 	return kill( pid, 0 ) == 0;
++#endif
+ }
+ 
+ /*

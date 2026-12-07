@@ -1,0 +1,20 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_buffer_reference2 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x=1) in;
+layout(buffer_reference) buffer Node;
+layout(buffer_reference, std430, buffer_reference_align=8) buffer Node { uint value; Node next; };
+layout(buffer_reference, std430) buffer Floats { float v[]; };
+layout(push_constant) uniform PC { Node head; Floats dst; uint n; } pc;
+layout(set=0,binding=0,std430) buffer B { uint64_t addr; uint sum; } b;
+void main() {
+  uint s = 0;
+  Node p = pc.head;
+  for (uint i = 0; i < pc.n; i++) { s += p.value; p = p.next; }
+  pc.dst.v[1] = float(s);
+  Node q = Node(b.addr);
+  uint old = atomicAdd(q.value, 1u);
+  b.sum = s + old;
+  q.next = p;
+}

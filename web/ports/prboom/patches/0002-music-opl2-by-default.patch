@@ -1,0 +1,15 @@
+diff --git a/prboom2/src/m_misc.c b/prboom2/src/m_misc.c
+index dc35ac9..6c26b8e 100644
+--- a/prboom2/src/m_misc.c
++++ b/prboom2/src/m_misc.c
+@@ -444,6 +444,10 @@ default_t defaults[] =
+ #ifdef _WIN32
+   {"snd_midiplayer",{NULL, &snd_midiplayer},{0,"fluidsynth"},UL,UL,def_str,ss_none},
+   {"snd_soundfont",{NULL, &snd_soundfont},{0,"TimGM6mb.sf2"},UL,UL,def_str,ss_none}, // soundfont name for synths that support it
++#elif defined(__wasi__)
++  // a web page has no SDL_mixer: the OPL2 emulation plays the music
++  {"snd_midiplayer",{NULL, &snd_midiplayer},{0,"opl2"},UL,UL,def_str,ss_none},
++  {"snd_soundfont",{NULL, &snd_soundfont},{0,""},UL,UL,def_str,ss_none}, // soundfont name for synths that support it
+ #else
+   {"snd_midiplayer",{NULL, &snd_midiplayer},{0,"sdl"},UL,UL,def_str,ss_none},
+   {"snd_soundfont",{NULL, &snd_soundfont},{0,"/usr/share/sounds/sf3/default-GM.sf3"},UL,UL,def_str,ss_none}, // soundfont name for synths that support it

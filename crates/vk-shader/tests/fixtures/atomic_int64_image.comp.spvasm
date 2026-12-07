@@ -1,0 +1,89 @@
+; 64-bit atomics on images (SPV_EXT_shader_image_int64): add, compare-exchange, minimum, exchange, load and store on the texels of
+; an R64ui image, a signed maximum on an R64i image and an add on an R64ui image buffer; and the reads and writes of the images.
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability Int64Atomics
+               OpCapability Int64ImageEXT
+               OpCapability ImageBuffer
+               OpExtension "SPV_EXT_shader_image_int64"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gid
+               OpExecutionMode %main LocalSize 4 4 1
+               OpDecorate %gid BuiltIn GlobalInvocationId
+               OpDecorate %uimg DescriptorSet 0
+               OpDecorate %uimg Binding 0
+               OpDecorate %simg DescriptorSet 0
+               OpDecorate %simg Binding 1
+               OpDecorate %bimg DescriptorSet 0
+               OpDecorate %bimg Binding 2
+               OpDecorate %words ArrayStride 8
+               OpMemberDecorate %block 0 Offset 0
+               OpDecorate %block Block
+               OpDecorate %out DescriptorSet 0
+               OpDecorate %out Binding 3
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %ulong = OpTypeInt 64 0
+       %long = OpTypeInt 64 1
+      %v2int = OpTypeVector %int 2
+     %v3uint = OpTypeVector %uint 3
+    %v4ulong = OpTypeVector %ulong 4
+     %v4long = OpTypeVector %long 4
+    %image_u = OpTypeImage %ulong 2D 0 0 0 2 R64ui
+    %image_s = OpTypeImage %long 2D 0 0 0 2 R64i
+    %image_b = OpTypeImage %ulong Buffer 0 0 0 2 R64ui
+%ptr_image_u = OpTypePointer UniformConstant %image_u
+%ptr_image_s = OpTypePointer UniformConstant %image_s
+%ptr_image_b = OpTypePointer UniformConstant %image_b
+       %uimg = OpVariable %ptr_image_u UniformConstant
+       %simg = OpVariable %ptr_image_s UniformConstant
+       %bimg = OpVariable %ptr_image_b UniformConstant
+%ptr_texel_u = OpTypePointer Image %ulong
+%ptr_texel_s = OpTypePointer Image %long
+      %words = OpTypeRuntimeArray %ulong
+      %block = OpTypeStruct %words
+  %ptr_block = OpTypePointer StorageBuffer %block
+        %out = OpVariable %ptr_block StorageBuffer
+    %ptr_in3 = OpTypePointer Input %v3uint
+        %gid = OpVariable %ptr_in3 Input
+%ptr_out_u = OpTypePointer StorageBuffer %ulong
+      %int_0 = OpConstant %int 0
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+    %ulong_0 = OpConstant %ulong 0
+    %ulong_5 = OpConstant %ulong 5
+ %ulong_big = OpConstant %ulong 4294967297
+     %long_3 = OpConstant %long 3
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %g = OpLoad %v3uint %gid
+         %gx = OpCompositeExtract %uint %g 0
+         %gy = OpCompositeExtract %uint %g 1
+        %gxi = OpBitcast %int %gx
+        %gyi = OpBitcast %int %gy
+          %p = OpCompositeConstruct %v2int %gxi %gyi
+         %tu = OpImageTexelPointer %ptr_texel_u %uimg %p %uint_0
+         %r0 = OpAtomicIAdd %ulong %tu %uint_1 %uint_0 %ulong_big
+         %r1 = OpAtomicCompareExchange %ulong %tu %uint_1 %uint_0 %uint_0 %ulong_5 %ulong_0
+         %r2 = OpAtomicUMin %ulong %tu %uint_1 %uint_0 %ulong_5
+         %r3 = OpAtomicExchange %ulong %tu %uint_1 %uint_0 %r0
+         %r4 = OpAtomicLoad %ulong %tu %uint_1 %uint_0
+               OpAtomicStore %tu %uint_1 %uint_0 %r4
+         %ts = OpImageTexelPointer %ptr_texel_s %simg %p %uint_0
+         %s0 = OpAtomicSMax %long %ts %uint_1 %uint_0 %long_3
+         %tb = OpImageTexelPointer %ptr_texel_u %bimg %gxi %uint_0
+         %b0 = OpAtomicIAdd %ulong %tb %uint_1 %uint_0 %ulong_5
+        %liu = OpLoad %image_u %uimg
+        %lis = OpLoad %image_s %simg
+         %rd = OpImageRead %v4ulong %liu %p
+         %rx = OpCompositeExtract %ulong %rd 0
+         %rs = OpImageRead %v4long %lis %p
+         %sx = OpCompositeExtract %long %rs 0
+               OpImageWrite %liu %p %rd
+               OpImageWrite %lis %p %rs
+         %o0 = OpAccessChain %ptr_out_u %out %int_0 %gx
+               OpStore %o0 %r0
+               OpReturn
+               OpFunctionEnd

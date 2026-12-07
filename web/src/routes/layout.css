@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+
+/* Plain pages: system font, the browser's colours. Tailwind is here only for the demos' own overlays. */
+:root {
+	color-scheme: light dark;
+	font-family: system-ui, sans-serif;
+}
+
+/* The demos' small buttons over the canvas. */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	border: 1px solid rgb(255 255 255 / 0.3);
+	border-radius: 4px;
+	padding: 0.3rem 0.6rem;
+	font-size: 0.8125rem;
+	color: #ddd;
+	background: rgb(0 0 0 / 0.5);
+}
+.chip:hover,
+.chip[aria-pressed='true'],
+.chip[aria-checked='true'] {
+	color: #fff;
+	border-color: rgb(255 255 255 / 0.7);
+}

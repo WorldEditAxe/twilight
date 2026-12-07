@@ -1,0 +1,34 @@
+; The size and the sample count of a multisampled sampled image, the only things the shader does with it.
+               OpCapability Shader
+               OpCapability ImageQuery
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %color Location 0
+               OpDecorate %img Binding 0
+               OpDecorate %img DescriptorSet 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+        %int = OpTypeInt 32 1
+      %float = OpTypeFloat 32
+     %v2int = OpTypeVector %int 2
+    %v4float = OpTypeVector %float 4
+    %imgtype = OpTypeImage %float 2D 0 0 1 1 Unknown
+%_ptr_uc_img = OpTypePointer UniformConstant %imgtype
+%_ptr_out_v4 = OpTypePointer Output %v4float
+        %img = OpVariable %_ptr_uc_img UniformConstant
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %im = OpLoad %imgtype %img
+       %size = OpImageQuerySize %v2int %im
+    %samples = OpImageQuerySamples %int %im
+          %w = OpCompositeExtract %int %size 0
+          %h = OpCompositeExtract %int %size 1
+         %wf = OpConvertSToF %float %w
+         %hf = OpConvertSToF %float %h
+         %sf = OpConvertSToF %float %samples
+        %out = OpCompositeConstruct %v4float %wf %hf %sf %sf
+               OpStore %color %out
+               OpReturn
+               OpFunctionEnd

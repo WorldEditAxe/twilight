@@ -1,0 +1,28 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+static/nanite/roots/alpine-desktop-x86_64.tar.gz
+
+# The statically served files (thumbnails, licence texts, the ports' game data) live in WorldEditAxe/twilight-data, not
+# here: scripts/fetch-static.sh fills static/ from it, and ports/*/build.sh write their builds into static/ports/<name>/.
+/static/

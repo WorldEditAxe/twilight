@@ -1,0 +1,19 @@
+#version 450
+// escape time iteration counts: ALU bound with divergence
+layout(local_size_x = 16, local_size_y = 16) in;
+layout(std430, binding = 0) writeonly buffer Out { uint iters[]; };
+layout(push_constant) uniform P { uint w; uint h; uint max_iter; float x0; float y0; float dx; } p;
+void main() {
+  uint x = gl_GlobalInvocationID.x, y = gl_GlobalInvocationID.y;
+  if (x >= p.w || y >= p.h) return;
+  float cr = p.x0 + float(x) * p.dx, ci = p.y0 + float(y) * p.dx;
+  float zr = 0.0, zi = 0.0;
+  uint it = 0u;
+  while (it < p.max_iter && zr * zr + zi * zi <= 4.0) {
+    float t = zr * zr - zi * zi + cr;
+    zi = 2.0 * zr * zi + ci;
+    zr = t;
+    it++;
+  }
+  iters[y * p.w + x] = it;
+}

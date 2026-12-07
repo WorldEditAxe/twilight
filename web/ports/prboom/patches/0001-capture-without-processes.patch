@@ -1,0 +1,24 @@
+diff --git a/prboom2/src/i_capture.c b/prboom2/src/i_capture.c
+index 509ba14..8b20c11 100644
+--- a/prboom2/src/i_capture.c
++++ b/prboom2/src/i_capture.c
+@@ -315,6 +315,19 @@ static void my_pclose3 (pipeinfo_t *p)
+   free (puser);
+ }
+ 
++#elif defined(__wasi__)
++// a web page (wasm32-wasi): there are no processes to start, so no encoder to pipe the frames to
++
++static int my_popen3 (pipeinfo_t *p)
++{
++  lprintf (LO_WARN, "my_popen3: cannot run \"%s\": a web page has no processes\n", p->command);
++  return 0;
++}
++
++static void my_pclose3 (pipeinfo_t *p)
++{
++}
++
+ #else // _WIN32
+ // posix implementation
+ // not tested

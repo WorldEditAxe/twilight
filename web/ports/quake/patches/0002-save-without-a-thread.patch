@@ -1,0 +1,34 @@
+diff --git a/Quake/host_cmd.c b/Quake/host_cmd.c
+index 393f0e5c..2a8f9a37 100644
+--- a/Quake/host_cmd.c
++++ b/Quake/host_cmd.c
+@@ -1971,6 +1971,9 @@ static int Host_BackgroundSave (void *param)
+ 		Atomic_StoreUInt32 (&save_pending, 0);
+ 		SDL_SignalCondition (save_finished_condition);
+ 		SDL_UnlockMutex (save_mutex);
++#if defined(__wasm__)
++		break; // web: one thread, so one save per call, made where it is requested (Host_Savegame_f)
++#endif
+ 	}
+ 
+ 	return 0;
+@@ -1986,7 +1989,9 @@ static void Host_InitSaveThread (void)
+ 	save_mutex = SDL_CreateMutex ();
+ 	save_finished_condition = SDL_CreateCondition ();
+ 	save_pending_condition = SDL_CreateCondition ();
++#if !defined(__wasm__)
+ 	save_thread = SDL_CreateThread (Host_BackgroundSave, "Save", &save_data);
++#endif
+ }
+ 
+ /*
+@@ -2240,6 +2245,9 @@ static void Host_Savegame_f (void)
+ 	Atomic_StoreUInt32 (&save_pending, 1);
+ 	SDL_SignalCondition (save_pending_condition);
+ 	SDL_UnlockMutex (save_mutex);
++#if defined(__wasm__)
++	Host_BackgroundSave (&save_data); // web: no save thread, the save is written now
++#endif
+ 
+ 	COM_StripExtension (relname, name, sizeof (name));
+ 	FileList_Add (name, &savelist);

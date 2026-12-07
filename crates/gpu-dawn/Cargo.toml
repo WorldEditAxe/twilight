@@ -1,0 +1,25 @@
+[package]
+name = "gpu-dawn"
+description = "The GraphicsAdapter over Dawn's webgpu.h (desktop)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+# Lets dependents read DEP_WEBGPU_DAWN_LIB_DIR in their build scripts (to add an rpath to libwebgpu_dawn.so).
+links = "webgpu_dawn"
+
+[features]
+# The guest's /dev/webgpu: link libwebgpu.so.1 (webgpu-browser) and its webgpu.h in place of Dawn's. Dawn's toggles and
+# backend choice do not exist there; the host's browser and GPU answer for themselves.
+browser = []
+
+[dependencies]
+gpu = { workspace = true }
+
+[dev-dependencies]
+gl-core = { workspace = true, features = ["wgsl-variants"] }
+gl-api = { workspace = true }
+gl-shader = { workspace = true }
+
+[lints]
+workspace = true

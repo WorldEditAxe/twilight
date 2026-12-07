@@ -1,0 +1,24 @@
+diff --git a/third_party/basisu/transcoder/basisu_containers_impl.h b/third_party/basisu/transcoder/basisu_containers_impl.h
+index 2ac13029..1756a598 100644
+--- a/third_party/basisu/transcoder/basisu_containers_impl.h
++++ b/third_party/basisu/transcoder/basisu_containers_impl.h
+@@ -1,6 +1,7 @@
+ // basisu_containers_impl.h
+ // Do not include directly
+ 
++#include <exception>
+ #include <ctype.h>
+ 
+ #ifdef _MSC_VER
+diff --git a/third_party/draco/src/draco/io/ply_reader.cc b/third_party/draco/src/draco/io/ply_reader.cc
+index ea7f2689..0da9ab5f 100644
+--- a/third_party/draco/src/draco/io/ply_reader.cc
++++ b/third_party/draco/src/draco/io/ply_reader.cc
+@@ -14,6 +14,7 @@
+ //
+ #include "draco/io/ply_reader.h"
+ 
++#include <algorithm>
+ #include <array>
+ #include <regex>
+ 

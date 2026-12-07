@@ -1,0 +1,31 @@
+; A fragment shader that reads gl_SampleMaskIn[0].
+               OpCapability Shader
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %out %mask
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %out Location 0
+               OpDecorate %mask BuiltIn SampleMask
+               OpDecorate %mask Flat
+       %void = OpTypeVoid
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+      %float = OpTypeFloat 32
+    %v4float = OpTypeVector %float 4
+         %fn = OpTypeFunction %void
+     %uint_1 = OpConstant %uint 1
+      %int_0 = OpConstant %int 0
+    %arr_int = OpTypeArray %int %uint_1
+   %mask_ptr = OpTypePointer Input %arr_int
+       %mask = OpVariable %mask_ptr Input
+ %int_ptr_in = OpTypePointer Input %int
+    %out_ptr = OpTypePointer Output %v4float
+        %out = OpVariable %out_ptr Output
+       %main = OpFunction %void None %fn
+      %label = OpLabel
+          %p = OpAccessChain %int_ptr_in %mask %int_0
+          %m = OpLoad %int %p
+          %f = OpConvertSToF %float %m
+          %c = OpCompositeConstruct %v4float %f %f %f %f
+               OpStore %out %c
+               OpReturn
+               OpFunctionEnd

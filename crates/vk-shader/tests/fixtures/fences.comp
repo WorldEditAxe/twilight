@@ -1,0 +1,19 @@
+#version 450
+#extension GL_KHR_memory_scope_semantics : require
+layout(local_size_x = 4) in;
+layout(set = 0, binding = 0) buffer B { uint payload[4]; uint guard[4]; uint seen; } b;
+void main() {
+    uint i = gl_LocalInvocationID.x;
+    b.payload[i] = i + 1u;
+    // The release before the store of the guard, the acquire after the load of the partner's: a barrier each.
+    atomicStore(b.guard[i], 1u, gl_ScopeWorkgroup, gl_StorageSemanticsBuffer, gl_SemanticsRelease);
+    uint g = atomicLoad(b.guard[3u - i], gl_ScopeWorkgroup, gl_StorageSemanticsBuffer, gl_SemanticsAcquire);
+    // Only the first invocation gets here: nothing may wait for the others.
+    if (i == 0u) {
+        memoryBarrier();
+        atomicExchange(b.seen, g, gl_ScopeWorkgroup, gl_StorageSemanticsBuffer, gl_SemanticsAcquireRelease);
+    }
+    // Back in uniform flow: one more.
+    memoryBarrierBuffer();
+    b.payload[i] = g;
+}

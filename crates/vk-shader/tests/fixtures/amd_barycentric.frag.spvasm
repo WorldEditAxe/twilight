@@ -1,0 +1,32 @@
+; SPV_AMD_shader_explicit_vertex_parameter: the weights of the second and third vertex, the smooth ones read at the centroid and the
+; linear ones at each sample (`gl_BaryCoordSmoothCentroidAMD`, `gl_BaryCoordNoPerspSampleAMD`).
+               OpCapability Shader
+               OpCapability SampleRateShading
+               OpExtension "SPV_AMD_shader_explicit_vertex_parameter"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %smooth %linear %out_color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %smooth BuiltIn BaryCoordSmoothCentroidAMD
+               OpDecorate %linear BuiltIn BaryCoordNoPerspSampleAMD
+               OpDecorate %out_color Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+       %vec2 = OpTypeVector %float 2
+       %vec4 = OpTypeVector %float 4
+   %ptr_in2 = OpTypePointer Input %vec2
+  %ptr_out4 = OpTypePointer Output %vec4
+     %smooth = OpVariable %ptr_in2 Input
+     %linear = OpVariable %ptr_in2 Input
+  %out_color = OpVariable %ptr_out4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %a = OpLoad %vec2 %smooth
+          %b = OpLoad %vec2 %linear
+          %c = OpFAdd %vec2 %a %b
+          %x = OpCompositeExtract %float %c 0
+          %y = OpCompositeExtract %float %c 1
+          %o = OpCompositeConstruct %vec4 %x %y %x %y
+               OpStore %out_color %o
+               OpReturn
+               OpFunctionEnd

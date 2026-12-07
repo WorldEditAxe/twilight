@@ -1,0 +1,147 @@
+diff -ru a/src/libmatrix/util.cc b/src/libmatrix/util.cc
+--- a/src/libmatrix/util.cc	2026-12-07 00:27:06.198519855 -0800
++++ b/src/libmatrix/util.cc	2026-12-07 00:27:06.213913276 -0800
+@@ -244,14 +244,9 @@
+ Util::list_files(const std::filesystem::path& dirName,
+                  std::vector<std::filesystem::path>& fileVec)
+ {
+-    try
+-    {
+-        for (const auto& entry : std::filesystem::directory_iterator{dirName})
+-            fileVec.push_back(entry.path());
+-    }
+-    catch (...)
+-    {
+-    }
++    std::error_code ec;
++    for (std::filesystem::directory_iterator it{dirName, ec}, end; !ec && it != end; it.increment(ec))
++        fileVec.push_back(it->path());
+ }
+ 
+ #else
+diff -ru a/src/main.cpp b/src/main.cpp
+--- a/src/main.cpp	2026-12-07 00:27:06.193520012 -0800
++++ b/src/main.cpp	2026-12-07 00:27:06.213277888 -0800
+@@ -49,6 +49,8 @@
+ #include "native-state-win32.h"
+ #elif GLMARK2_USE_NULL
+ #include "native-state-null.h"
++#elif GLMARK2_USE_WEB
++#include "native-state-web.h"
+ #endif
+ 
+ #if GLMARK2_USE_EGL
+@@ -57,6 +59,8 @@
+ #include "gl-state-glx.h"
+ #elif GLMARK2_USE_WGL
+ #include "gl-state-wgl.h"
++#elif GLMARK2_USE_WEB
++#include "gl-state-web.h"
+ #endif
+ 
+ using std::vector;
+@@ -174,11 +178,18 @@
+     NativeStateWin32 native_state;
+ #elif GLMARK2_USE_NULL
+     NativeStateNull native_state;
++#elif GLMARK2_USE_WEB
++    NativeStateWeb native_state;
+ #endif
+ 
+     if (!Options::parse_args(argc, argv))
+         return 1;
+ 
++#if GLMARK2_USE_WEB
++    /* A web page has one GL context, on its canvas: all scenes use it (as on Android). */
++    Options::reuse_context = true;
++#endif
++
+     /* Initialize Log class */
+     Log::init(std::filesystem::path(argv[0]).stem().string(), Options::show_debug);
+ 
+@@ -221,6 +232,8 @@
+     GLStateGLX gl_state;
+ #elif GLMARK2_USE_WGL
+     GLStateWGL gl_state;
++#elif GLMARK2_USE_WEB
++    GLStateWeb gl_state;
+ #elif GLMARK2_USE_FBO
+     GLStateFBO gl_state;
+ #endif
+diff -ru a/src/options.cpp b/src/options.cpp
+--- a/src/options.cpp	2026-12-07 00:27:06.195519948 -0800
++++ b/src/options.cpp	2026-12-07 00:27:06.213661433 -0800
+@@ -24,6 +24,7 @@
+ #include <cstring>
+ #include <cstdio>
+ #include <getopt.h>
++#include <cstdlib>
+ 
+ #include "options.h"
+ #include "util.h"
+@@ -147,6 +148,15 @@
+     return m;
+ }
+ 
++#if !defined(__cpp_exceptions)
++[[noreturn]] static void
++invalid_option(std::string const& message)
++{
++    fprintf(stderr, "%s\n", message.c_str());
++    exit(1);
++}
++#endif
++
+ Options::Results
+ results_from_str(std::string const& str)
+ {
+@@ -164,7 +174,11 @@
+         else if (res == "shader")
+             results = static_cast<Options::Results>(results | Options::ResultsShader);
+         else
++#if defined(__cpp_exceptions)
+             throw std::runtime_error{"Invalid result type '" + res + "'"};
++#else
++            invalid_option("Invalid result type '" + res + "'");
++#endif
+     }
+ 
+     return results;
+@@ -185,7 +199,11 @@
+         if (kv.size() == 2)
+             ret.push_back({kv[0], kv[1]});
+         else
++#if defined(__cpp_exceptions)
+             throw std::runtime_error{"Invalid window system option '" + opt + "'"};
++#else
++            invalid_option("Invalid window system option '" + opt + "'");
++#endif
+     }
+ 
+     return ret;
+@@ -195,6 +213,7 @@
+ offscreen_from_str(std::string const& str)
+ {
+     int ret = 0;
++#if defined(__cpp_exceptions)
+     try
+     {
+         ret = std::stol(str);
+@@ -208,6 +227,17 @@
+     /* Don't allow too many offscreen buffers to avoid exhausting memory. */
+     if (ret > 10)
+         throw std::runtime_error{"Too large offscreen option value '" + str + "'"};
++#else
++    char *end = nullptr;
++    long value = strtol(str.c_str(), &end, 10);
++    if (end == str.c_str() || value < 0 || value > 0x7fffffffL)
++        invalid_option("Invalid offscreen option value '" + str + "'");
++    ret = static_cast<int>(value);
++
++    /* Don't allow too many offscreen buffers to avoid exhausting memory. */
++    if (ret > 10)
++        invalid_option("Too large offscreen option value '" + str + "'");
++#endif
+ 
+     return ret;
+ }

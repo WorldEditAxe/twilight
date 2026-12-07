@@ -1,0 +1,40 @@
+               OpCapability Shader
+               OpCapability InterpolationFunction
+          %1 = OpExtInstImport "GLSL.std.450"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %arr %idx %out
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %arr Location 0
+               OpDecorate %idx Location 3
+               OpDecorate %idx Flat
+               OpDecorate %out Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+        %int = OpTypeInt 32 1
+       %uint = OpTypeInt 32 0
+         %v2 = OpTypeVector %float 2
+         %v4 = OpTypeVector %float 4
+     %uint_3 = OpConstant %uint 3
+      %arr_t = OpTypeArray %v2 %uint_3
+      %p_arr = OpTypePointer Input %arr_t
+        %arr = OpVariable %p_arr Input
+   %p_int_in = OpTypePointer Input %int
+        %idx = OpVariable %p_int_in Input
+    %p_v2_in = OpTypePointer Input %v2
+    %p_v4_out = OpTypePointer Output %v4
+        %out = OpVariable %p_v4_out Output
+     %f_0_75 = OpConstant %float 0.75
+    %f_m0_33 = OpConstant %float -0.33
+        %off = OpConstantComposite %v2 %f_0_75 %f_m0_33
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %i = OpLoad %int %idx
+         %pe = OpAccessChain %p_v2_in %arr %i
+          %r = OpExtInst %v2 %1 InterpolateAtOffset %pe %off
+          %x = OpCompositeExtract %float %r 0
+          %y = OpCompositeExtract %float %r 1
+          %c = OpCompositeConstruct %v4 %x %y %x %y
+               OpStore %out %c
+               OpReturn
+               OpFunctionEnd

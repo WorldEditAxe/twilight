@@ -1,0 +1,30 @@
+#version 460 core
+#pragma use_vulkan_memory_model
+#extension GL_EXT_shader_explicit_arithmetic_types : enable
+#extension GL_NV_cooperative_vector : enable
+layout(local_size_x = 8, local_size_y = 1, local_size_z = 1) in;
+layout(set=0, binding=0) readonly buffer InputA { float16_t x[]; } inputA;
+layout(set=0, binding=1) readonly buffer InputB { uint32_t x[]; } inputB;
+layout(set=0, binding=2) buffer InputC { uint32_t x[]; } inputC;
+layout(set=0, binding=3) coherent buffer Output { float16_t x[]; } outputO;
+shared float16_t sharedA[64];
+const uint K = 8;
+const uint N = 4;
+void main()
+{
+   uint gi = gl_GlobalInvocationID.x;
+   coopvecNV<float16_t, 8> vecA;
+   coopVecLoadNV(vecA, inputA.x, gi * 16);
+   coopvecNV<float16_t, 4> vecO;
+   coopvecNV<float16_t, 8> v = coopvecNV<float16_t, 8>(vecA);
+   coopVecMatMulAddNV(vecO, v, gl_ComponentTypeFloat16NV, inputB.x, 0, gl_ComponentTypeFloat16NV, inputC.x, 0, gl_ComponentTypeFloat16NV, N, K, gl_CooperativeVectorMatrixLayoutRowMajorNV, false, 16);
+   vecO = max(vecO, coopvecNV<float16_t, 4>(0.0));
+   vecO += coopvecNV<float16_t, 4>(vecO.length());
+   coopVecStoreNV(vecO, sharedA, gi * 8);
+   barrier();
+   coopvecNV<float16_t, 4> t;
+   coopVecLoadNV(t, sharedA, gi * 8);
+   coopVecStoreNV(t, outputO.x, gi * 8);
+   coopVecReduceSumAccumulateNV(vecA, outputO.x, 0);
+   coopVecOuterProductAccumulateNV(vecA, v, inputC.x, 0, 0, gl_CooperativeVectorMatrixLayoutRowMajorNV, gl_ComponentTypeFloat16NV);
+}

@@ -1,0 +1,200 @@
+diff --git a/neo/sound/OpenAL/AL_SoundSample.cpp b/neo/sound/OpenAL/AL_SoundSample.cpp
+index cf70153..fc9542e 100644
+--- a/neo/sound/OpenAL/AL_SoundSample.cpp
++++ b/neo/sound/OpenAL/AL_SoundSample.cpp
+@@ -187,6 +187,154 @@ bool idSoundSample_OpenAL::LoadGeneratedSample( const idStr& filename )
+ 
+ 	return false;
+ }
++#if defined( __wasm__ )
++#include "../../libs/oggvorbis/vorbis/vorbisfile.h"
++
++/*
++========================
++idSoundSample_OpenAL::LoadOgg
++
++Doom 3 (2004) has its sounds as Ogg Vorbis files, which the BFG Edition's sound code no longer reads (its own data is
++wave files). The browser build decodes them here, with the Vorbis decoder that is already in libs/oggvorbis, into
++16-bit PCM, as LoadWav would have read it.
++========================
++*/
++struct oggMemory_t
++{
++	const byte* data;
++	size_t size;
++	size_t pos;
++};
++
++static size_t OggRead( void* ptr, size_t size, size_t count, void* source )
++{
++	oggMemory_t* m = ( oggMemory_t* )source;
++	size_t n = Min( size * count, m->size - m->pos );
++	memcpy( ptr, m->data + m->pos, n );
++	m->pos += n;
++	return size ? n / size : 0;
++}
++
++static int OggSeek( void* source, ogg_int64_t offset, int whence )
++{
++	oggMemory_t* m = ( oggMemory_t* )source;
++	ogg_int64_t to = whence == SEEK_SET ? offset : whence == SEEK_CUR ? m->pos + offset : m->size + offset;
++	if( to < 0 || to > ( ogg_int64_t )m->size )
++	{
++		return -1;
++	}
++	m->pos = ( size_t )to;
++	return 0;
++}
++
++static int OggClose( void* source )
++{
++	return 0; // the memory is the caller's
++}
++
++static long OggTell( void* source )
++{
++	return ( long )( ( oggMemory_t* )source )->pos;
++}
++
++bool idSoundSample_OpenAL::LoadOgg( const idStr& filename )
++{
++	void* file = NULL;
++	ID_TIME_T fileTime = 0;
++	int size = fileSystem->ReadFile( filename, &file, &fileTime );
++	if( size <= 0 || file == NULL )
++	{
++		return false;
++	}
++
++	oggMemory_t memory = { ( const byte* )file, ( size_t )size, 0 };
++	ov_callbacks callbacks = { OggRead, OggSeek, OggClose, OggTell };
++	OggVorbis_File vf;
++	if( ov_open_callbacks( &memory, &vf, NULL, 0, callbacks ) != 0 )
++	{
++		idLib::Warning( "LoadOgg( %s ): not an Ogg Vorbis file", filename.c_str() );
++		fileSystem->FreeFile( file );
++		return false;
++	}
++	// The stream's layout, copied out of the vorbis_info: ov_clear() below frees it (and zeroes it first). Most of the
++	// demo's sounds are 22050 Hz mono, some 11025 or 44100 Hz; each buffer is played at its own rate.
++	const vorbis_info* info = ov_info( &vf, -1 );
++	const int channels = info->channels;
++	const int rate = ( int )info->rate;
++	if( channels < 1 || channels > 2 || rate <= 0 )
++	{
++		idLib::Warning( "LoadOgg( %s ): %d channels at %d Hz", filename.c_str(), channels, rate );
++		ov_clear( &vf );
++		fileSystem->FreeFile( file );
++		return false;
++	}
++
++	idList<byte> pcm;
++	ogg_int64_t total = ov_pcm_total( &vf, -1 );
++	if( total > 0 )
++	{
++		pcm.SetGranularity( ( int )( total * 2 * channels ) + 4096 );
++	}
++	char chunk[16384];
++	int section = 0;
++	for( ;; )
++	{
++		long n = ov_read( &vf, chunk, sizeof( chunk ), 0, 2, 1, &section );
++		if( n <= 0 )
++		{
++			break;
++		}
++		int at = pcm.Num();
++		pcm.SetNum( at + ( int )n );
++		memcpy( pcm.Ptr() + at, chunk, n );
++	}
++	ov_clear( &vf );
++	fileSystem->FreeFile( file );
++	if( pcm.Num() == 0 )
++	{
++		return false;
++	}
++
++	memset( &format, 0, sizeof( format ) );
++	format.basic.formatTag = idWaveFile::FORMAT_PCM;
++	format.basic.numChannels = channels;
++	format.basic.samplesPerSec = rate;
++	format.basic.bitsPerSample = 16;
++	format.basic.blockSize = 2 * channels;
++	format.basic.avgBytesPerSec = rate * 2 * channels;
++	timestamp = fileTime;
++
++	totalBufferSize = pcm.Num();
++	playBegin = 0;
++	playLength = totalBufferSize / format.basic.blockSize;
++	buffers.SetNum( 1 );
++	buffers[0].bufferSize = totalBufferSize;
++	buffers[0].numSamples = playLength;
++	buffers[0].buffer = AllocBuffer( totalBufferSize, GetName() );
++	memcpy( buffers[0].buffer, pcm.Ptr(), totalBufferSize );
++
++	// The amplitude, 60 times a second (the BFG Edition ships it as .amp files): the peak of each sixtieth of a second,
++	// 0 to 255. Materials that follow a sound's loudness (flickering lights) read it.
++	const short* samples = ( const short* )pcm.Ptr();
++	int frames = playLength;
++	int window = Max( 1, rate / 60 );
++	amplitude.SetNum( ( frames + window - 1 ) / window );
++	for( int k = 0; k < amplitude.Num(); k++ )
++	{
++		int peak = 0;
++		const short* s = samples + k * window * channels;
++		const short* end = samples + Min( frames, ( k + 1 ) * window ) * channels;
++		for( ; s < end; s++ )
++		{
++			int v = *s < 0 ? -*s : *s;
++			peak = v > peak ? v : peak;
++		}
++		amplitude[k] = ( byte )Min( 255, peak >> 7 );
++	}
++	return true;
++}
++#endif
++
+ /*
+ ========================
+ idSoundSample_OpenAL::Load
+@@ -232,6 +377,13 @@ void idSoundSample_OpenAL::LoadResource()
+ 			generatedName.Append( ".idwav" );
+ 		}
+ 		loaded = LoadGeneratedSample( generatedName ) || LoadWav( sampleName );
++#if defined( __wasm__ )
++		if( !loaded )
++		{
++			sampleName.SetFileExtension( "ogg" );
++			loaded = LoadOgg( sampleName );
++		}
++#endif
+ 
+ 		if( !loaded && s_useCompression.GetBool() )
+ 		{
+diff --git a/neo/sound/OpenAL/AL_SoundSample.h b/neo/sound/OpenAL/AL_SoundSample.h
+index d19ccae..1c69cdb 100644
+--- a/neo/sound/OpenAL/AL_SoundSample.h
++++ b/neo/sound/OpenAL/AL_SoundSample.h
+@@ -157,6 +157,9 @@ protected:
+ 	~idSoundSample_OpenAL();
+ 
+ 	bool			LoadWav( const idStr& name );
++#if defined( __wasm__ )
++	bool			LoadOgg( const idStr& name );
++#endif
+ 	bool			LoadAmplitude( const idStr& name );
+ 	void			WriteAllSamples( const idStr& sampleName );
+ 	bool			LoadGeneratedSample( const idStr& name );
+diff --git a/neo/sound/snd_emitter.cpp b/neo/sound/snd_emitter.cpp
+index b12b987..d08fa62 100644
+--- a/neo/sound/snd_emitter.cpp
++++ b/neo/sound/snd_emitter.cpp
+@@ -1089,7 +1089,7 @@ float idSoundEmitterLocal::CurrentAmplitude()
+ 		{
+ 			amplitude = Max( amplitude, chan->leadinSample->GetAmplitude( relativeTime ) );
+ 		}
+-		else if( chan->loopingSample != NULL )
++		else if( chan->loopingSample != NULL && chan->loopingSample->LengthInMsec() > 0 )
+ 		{
+ 			amplitude = Max( amplitude, chan->loopingSample->GetAmplitude( ( relativeTime - leadinLength ) % chan->loopingSample->LengthInMsec() ) );
+ 		}

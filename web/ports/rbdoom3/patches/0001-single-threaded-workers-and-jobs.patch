@@ -1,0 +1,66 @@
+diff --git a/neo/idlib/ParallelJobList.cpp b/neo/idlib/ParallelJobList.cpp
+index 8924014..9a0c2a3 100644
+--- a/neo/idlib/ParallelJobList.cpp
++++ b/neo/idlib/ParallelJobList.cpp
+@@ -1498,6 +1498,11 @@ void idParallelJobManagerLocal::Submit( idParallelJobList_Threads* jobList, int
+ 		numThreads = MAX_JOB_THREADS;
+ 	}
+ 
++#if defined( __wasm__ )
++	// The browser build has one thread: every job list runs where it is submitted.
++	numThreads = 0;
++#endif
++
+ 	if( numThreads <= 0 )
+ 	{
+ 		threadJobListState_t state( jobList->GetVersion() );
+diff --git a/neo/idlib/Thread.cpp b/neo/idlib/Thread.cpp
+index 5405284..9f1062a 100644
+--- a/neo/idlib/Thread.cpp
++++ b/neo/idlib/Thread.cpp
+@@ -92,7 +92,17 @@ bool idSysThread::StartThread( const char* name_, core_t core, xthreadPriority p
+ 		Sys_DestroyThread( threadHandle );
+ 	}
+ 
++#if defined( __wasm__ )
++	// The browser build has one thread. A worker thread is emulated: its work runs in SignalWork(), where it is
++	// signalled, so it is done when SignalWork() returns. Other threads are not run.
++	if( !isWorker )
++	{
++		idLib::Warning( "thread %s not started: no threads in this build", name_ );
++	}
++	threadHandle = 0;
++#else
+ 	threadHandle = Sys_CreateThread( ( xthread_t )ThreadProc, this, priority, name, core, stackSize, false );
++#endif
+ 
+ 	isRunning = true;
+ 	return true;
+@@ -130,6 +140,12 @@ void idSysThread::StopThread( bool wait )
+ 	{
+ 		return;
+ 	}
++#if defined( __wasm__ )
++	isTerminating = true;
++	isRunning = false;
++	signalWorkerDone.Raise();
++	return;
++#endif
+ 	if( isWorker )
+ 	{
+ 		signalMutex.Lock();
+@@ -174,6 +190,14 @@ idSysThread::SignalWork
+ */
+ void idSysThread::SignalWork()
+ {
++#if defined( __wasm__ )
++	if( isWorker && isRunning && !isTerminating )
++	{
++		Run();
++		signalWorkerDone.Raise();
++	}
++	return;
++#endif
+ 	if( isWorker )
+ 	{
+ 		signalMutex.Lock();

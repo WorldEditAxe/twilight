@@ -1,0 +1,2 @@
+{ "id": "calib-gl", "title": "sdlgl: a spinning triangle fan (probe and OpenGL video path calibration)", "apis": ["gl"], "tags": ["calibration"],
+  "size": [1280, 720], "frames": { "warmup": 60, "measure": 600 }, "timeout": 120, "license": "own" }

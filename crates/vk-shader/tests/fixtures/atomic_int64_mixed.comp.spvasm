@@ -1,0 +1,58 @@
+; 64-bit atomics on a block that is a raw array of words (it has a 16-bit member) and through a device address (a push constant points to
+; the integer): the two address spaces may be the same memory, so the operations cannot take the lock their addresses hash to.
+               OpCapability Shader
+               OpCapability Int64
+               OpCapability Int64Atomics
+               OpCapability Int16
+               OpCapability StorageBuffer16BitAccess
+               OpCapability PhysicalStorageBufferAddresses
+               OpExtension "SPV_KHR_16bit_storage"
+               OpExtension "SPV_KHR_physical_storage_buffer"
+               OpMemoryModel PhysicalStorageBuffer64 GLSL450
+               OpEntryPoint GLCompute %main "main" %lidx
+               OpExecutionMode %main LocalSize 4 1 1
+               OpDecorate %lidx BuiltIn LocalInvocationIndex
+               OpDecorate %B Block
+               OpMemberDecorate %B 0 Offset 0
+               OpMemberDecorate %B 1 Offset 8
+               OpDecorate %b Binding 0
+               OpDecorate %b DescriptorSet 0
+               OpDecorate %P Block
+               OpMemberDecorate %P 0 Offset 0
+               OpDecorate %slot AliasedPointer
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+        %int = OpTypeInt 32 1
+     %ushort = OpTypeInt 16 0
+      %ulong = OpTypeInt 64 0
+      %int_0 = OpConstant %int 0
+      %int_1 = OpConstant %int 1
+     %uint_0 = OpConstant %uint 0
+     %uint_1 = OpConstant %uint 1
+          %B = OpTypeStruct %ushort %ulong
+     %ptr_b = OpTypePointer StorageBuffer %B
+  %ptr_b_ul = OpTypePointer StorageBuffer %ulong
+  %ptr_in_u = OpTypePointer Input %uint
+          %b = OpVariable %ptr_b StorageBuffer
+       %lidx = OpVariable %ptr_in_u Input
+ %psb_ulong = OpTypePointer PhysicalStorageBuffer %ulong
+          %P = OpTypeStruct %psb_ulong
+      %ptr_p = OpTypePointer PushConstant %P
+  %ptr_p_psb = OpTypePointer PushConstant %psb_ulong
+ %ptr_fn_psb = OpTypePointer Function %psb_ulong
+         %pc = OpVariable %ptr_p PushConstant
+  %void_func = OpTypeFunction %void
+       %main = OpFunction %void None %void_func
+      %entry = OpLabel
+       %slot = OpVariable %ptr_fn_psb Function
+        %lid = OpLoad %uint %lidx
+          %v = OpUConvert %ulong %lid
+         %p1 = OpAccessChain %ptr_b_ul %b %int_1
+         %r1 = OpAtomicIAdd %ulong %p1 %uint_1 %uint_0 %v
+         %pp = OpAccessChain %ptr_p_psb %pc %int_0
+       %from = OpLoad %psb_ulong %pp
+               OpStore %slot %from
+       %addr = OpLoad %psb_ulong %slot
+         %r0 = OpAtomicIAdd %ulong %addr %uint_1 %uint_0 %r1
+               OpReturn
+               OpFunctionEnd

@@ -1,0 +1,26 @@
+#version 450
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_ballot : require
+// radix sort pass, step 1: per workgroup (256 keys) digit counts, 4 bit digits, written digit-major: counts[digit * nblocks + block]
+layout(local_size_x = 256) in;
+layout(std430, binding = 0) readonly buffer Keys { uint keys[]; };
+layout(std430, binding = 1) writeonly buffer Counts { uint counts[]; };
+layout(push_constant) uniform P { uint n; uint shift; uint nblocks; } p;
+shared uint cnt[64][16];
+void main() {
+  uint t = gl_LocalInvocationID.x;
+  uint d = (keys[gl_GlobalInvocationID.x] >> p.shift) & 15u;
+  for (uint k = t; k < 1024u; k += 256u) cnt[k / 16u][k % 16u] = 0u;
+  barrier();
+  for (uint v = 0u; v < 16u; v++) {
+    uvec4 m = subgroupBallot(d == v);
+    uint c = subgroupBallotBitCount(m);
+    if (subgroupElect()) cnt[gl_SubgroupID][v] = c;
+  }
+  barrier();
+  if (t < 16u) {
+    uint s = 0u;
+    for (uint i = 0u; i < gl_NumSubgroups; i++) s += cnt[i][t];
+    counts[t * p.nblocks + gl_WorkGroupID.x] = s;
+  }
+}

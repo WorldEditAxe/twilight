@@ -1,0 +1,12 @@
+--- a/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleImageTests.cpp	2026-10-29 15:24:40.457692806 +0000
++++ b/external/vulkancts/modules/vulkan/pipeline/vktPipelineMultisampleImageTests.cpp	2026-10-29 15:24:40.464580092 +0000
+@@ -2292,7 +2292,8 @@
+ 
+     if (caseDef.numSamples == VK_SAMPLE_COUNT_32_BIT || caseDef.numSamples == VK_SAMPLE_COUNT_64_BIT)
+     {
+-        TCU_THROW(InternalError, "Standard does not define sample positions for 32x or 64x multisample modes");
++        // (The standard sample locations are defined up to 16 samples: a device with 32 or 64 has nothing standard to check.)
++        TCU_THROW(NotSupportedError, "Standard does not define sample positions for 32x or 64x multisample modes");
+     }
+ 
+     checkPipelineConstructionRequirements(context.getInstanceInterface(), context.getPhysicalDevice(),

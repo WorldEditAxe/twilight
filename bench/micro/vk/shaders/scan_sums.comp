@@ -1,0 +1,29 @@
+#version 450
+#extension GL_KHR_shader_subgroup_basic : require
+#extension GL_KHR_shader_subgroup_arithmetic : require
+// one workgroup: exclusive scan in place of up to 4096 block sums
+layout(local_size_x = 1024) in;
+layout(std430, binding = 0) buffer Sums { uvec4 s4[]; };
+layout(push_constant) uniform P { uint n4; } p;
+shared uint sh[256];
+void main() {
+  uint t = gl_LocalInvocationID.x;
+  uvec4 v = t < p.n4 ? s4[t] : uvec4(0u);
+  uvec4 e = uvec4(0u, v.x, v.x + v.y, v.x + v.y + v.z);
+  uint total = e.w + v.w;
+  uint incl = subgroupInclusiveAdd(total);
+  uint excl = incl - total;
+  if (gl_SubgroupInvocationID == gl_SubgroupSize - 1u) sh[gl_SubgroupID] = incl;
+  barrier();
+  if (t == 0u) {
+    uint acc = 0u;
+    for (uint i = 0u; i < gl_NumSubgroups; i++) {
+      uint x = sh[i];
+      sh[i] = acc;
+      acc += x;
+    }
+  }
+  barrier();
+  e += uvec4(sh[gl_SubgroupID] + excl);
+  if (t < p.n4) s4[t] = e;
+}

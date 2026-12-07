@@ -1,0 +1,40 @@
+; SPV_AMD_texture_gather_bias_lod: a gather at an explicit level of detail, one at the level the derivatives give plus a bias, and a plain one.
+               OpCapability Shader
+               OpCapability ImageGatherBiasLodAMD
+               OpExtension "SPV_AMD_texture_gather_bias_lod"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %uv %color
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %uv Location 0
+               OpDecorate %color Location 0
+               OpDecorate %tex DescriptorSet 0
+               OpDecorate %tex Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+      %float = OpTypeFloat 32
+    %v2float = OpTypeVector %float 2
+    %v4float = OpTypeVector %float 4
+        %int = OpTypeInt 32 1
+      %int_1 = OpConstant %int 1
+    %float_1p5 = OpConstant %float 1.5
+    %float_0p5 = OpConstant %float 0.5
+    %img = OpTypeImage %float 2D 0 0 0 1 Unknown
+    %simg = OpTypeSampledImage %img
+%_ptr_uc_simg = OpTypePointer UniformConstant %simg
+        %tex = OpVariable %_ptr_uc_simg UniformConstant
+%_ptr_in_v2 = OpTypePointer Input %v2float
+         %uv = OpVariable %_ptr_in_v2 Input
+%_ptr_out_v4 = OpTypePointer Output %v4float
+      %color = OpVariable %_ptr_out_v4 Output
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %c = OpLoad %v2float %uv
+         %t = OpLoad %simg %tex
+         %a = OpImageGather %v4float %t %c %int_1 Lod %float_1p5
+         %b = OpImageGather %v4float %t %c %int_1 Bias %float_0p5
+         %e = OpImageGather %v4float %t %c %int_1
+         %ab = OpFAdd %v4float %a %b
+         %abe = OpFAdd %v4float %ab %e
+               OpStore %color %abe
+               OpReturn
+               OpFunctionEnd

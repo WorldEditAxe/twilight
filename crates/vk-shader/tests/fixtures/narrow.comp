@@ -1,0 +1,16 @@
+#version 450
+#extension GL_EXT_shader_16bit_storage : require
+#extension GL_EXT_shader_8bit_storage : require
+#extension GL_EXT_shader_explicit_arithmetic_types_float16 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int16 : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int8 : require
+layout(local_size_x=1) in;
+layout(set=0,binding=0,std430) buffer B { f16vec3 h; int16_t s[3]; uint8_t b[5]; float f; } d;
+layout(set=0,binding=1,std140) uniform U { f16vec2 k; int8_t t; } u;
+layout(push_constant) uniform PC { uint16_t n; int8_t m; } pc;
+void main() {
+  d.h = f16vec3(float16_t(d.f) * u.k.x);
+  d.s[1] = int16_t(d.s[0] + pc.n) * int16_t(3);
+  d.b[4] = uint8_t(d.b[3] + uint8_t(pc.m) + uint8_t(u.t));
+  d.f = float(d.h.y) + float(d.s[1]);
+}

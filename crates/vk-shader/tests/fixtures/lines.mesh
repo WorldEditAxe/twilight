@@ -1,0 +1,18 @@
+#version 450
+#extension GL_EXT_mesh_shader : require
+layout(local_size_x = 2) in;
+layout(lines, max_vertices = 4, max_primitives = 2) out;
+layout(location = 0) out flat int id[];
+layout(location = 1) perprimitiveEXT out int pid[];
+void main() {
+    SetMeshOutputsEXT(4, 2);
+    uint i = gl_LocalInvocationIndex;
+    for (uint v = i; v < 4; v += 2) {
+        gl_MeshVerticesEXT[v].gl_Position = vec4(float(v) * 0.25 - 0.5, 0.0, 0.0, 1.0);
+        id[v] = int(v);
+    }
+    gl_PrimitiveLineIndicesEXT[i] = uvec2(i * 2, i * 2 + 1);
+    pid[i] = int(i) + 10;
+    gl_MeshPrimitivesEXT[i].gl_CullPrimitiveEXT = (i == 1);
+    gl_MeshPrimitivesEXT[i].gl_Layer = int(i);
+}

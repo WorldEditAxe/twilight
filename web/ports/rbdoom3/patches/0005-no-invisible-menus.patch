@@ -1,0 +1,138 @@
+diff --git a/neo/d3xp/Game_local.cpp b/neo/d3xp/Game_local.cpp
+index e48c700..660c069 100644
+--- a/neo/d3xp/Game_local.cpp
++++ b/neo/d3xp/Game_local.cpp
+@@ -5912,6 +5912,18 @@ bool idGameLocal::Shell_IsActive() const
+ 	return false;
+ }
+ 
++#if defined( __wasm__ )
++/*
++========================
++idGameLocal::Shell_IsLoaded
++========================
++*/
++bool idGameLocal::Shell_IsLoaded() const
++{
++	return shellHandler != NULL && shellHandler->GetGUI() != NULL && shellHandler->GetGUI()->IsLoaded();
++}
++#endif
++
+ /*
+ ========================
+ idGameLocal::Shell_HandleGuiEvent
+diff --git a/neo/d3xp/Game_local.h b/neo/d3xp/Game_local.h
+index 1b06f8d..d0a70c5 100644
+--- a/neo/d3xp/Game_local.h
++++ b/neo/d3xp/Game_local.h
+@@ -598,6 +598,9 @@ public:
+ 	virtual void					Shell_ClosePause();
+ 	virtual void					Shell_CreateMenu( bool inGame );
+ 	virtual bool					Shell_IsActive() const;
++#if defined( __wasm__ )
++	bool							Shell_IsLoaded() const;	// its Flash file was found
++#endif
+ 	virtual bool					Shell_HandleGuiEvent( const sysEvent_t* sev );
+ 	virtual void					Shell_Render();
+ 	virtual void					Shell_ResetMenu();
+diff --git a/neo/d3xp/MultiplayerGame.cpp b/neo/d3xp/MultiplayerGame.cpp
+index 959fec8..99e0e7f 100644
+--- a/neo/d3xp/MultiplayerGame.cpp
++++ b/neo/d3xp/MultiplayerGame.cpp
+@@ -2977,6 +2977,14 @@ void idMultiplayerGame::MessageMode( const idCmdArgs& args )
+ 		return;
+ 	}
+ 	idPlayer* player = static_cast< idPlayer* >( ent );
++#if defined( __wasm__ )
++	// The chat line is on the HUD, a Flash file of the BFG Edition the 2004 demo's data does not have: chatting would
++	// hold the player still with nothing on screen and no way to end it.
++	if( player && ( player->hudManager == NULL || player->hudManager->GetGUI() == NULL || !player->hudManager->GetGUI()->IsLoaded() ) )
++	{
++		return;
++	}
++#endif
+ 	if( player && !player->spectating )
+ 	{
+ 		if( args.Argc() != 2 )
+diff --git a/neo/d3xp/Player.cpp b/neo/d3xp/Player.cpp
+index fa9b89e..615dae3 100644
+--- a/neo/d3xp/Player.cpp
++++ b/neo/d3xp/Player.cpp
+@@ -7587,6 +7587,15 @@ void idPlayer::TogglePDA()
+ 		return;
+ 	}
+ 
++#if defined( __wasm__ )
++	// The PDA is a Flash file of the BFG Edition, not in the 2004 demo's data: open, it would be invisible and hold the
++	// player still (the PDA weapon puts itself away again when the PDA does not open).
++	if( !objectiveSystemOpen && pdaMenu != NULL && ( pdaMenu->GetGUI() == NULL || !pdaMenu->GetGUI()->IsLoaded() ) )
++	{
++		return;
++	}
++#endif
++
+ 	if( pdaMenu != NULL )
+ 	{
+ 		objectiveSystemOpen = !objectiveSystemOpen;
+@@ -7908,6 +7917,22 @@ void idPlayer::EvaluateControls()
+ 		else
+ 		{
+ 			// in single player, we let the session handle restarting the level or loading a game
++#if defined( __wasm__ )
++			// That is the pause menu's "dead" screen, a Flash file the 2004 demo's data does not have: without it, fire
++			// restarts the map once the death is played out, or it restarts by itself a few seconds later.
++			if( !gameLocal.Shell_IsLoaded() )
++			{
++				if( gameLocal.time > minRespawnTime && ( ( usercmd.buttons & BUTTON_ATTACK ) || gameLocal.time > maxRespawnTime ) )
++				{
++					idStr map = gameLocal.GetMapName();
++					map.StripLeading( "maps/" );
++					map.StripFileExtension();
++					cmdSystem->AppendCommandText( va( "map %s\n", map.c_str() ) );
++					minRespawnTime = maxRespawnTime = 0x7fffffff; // once
++				}
++			}
++			else
++#endif
+ 			if( gameLocal.time > minRespawnTime )
+ 			{
+ 				gameLocal.sessionCommand = "died";
+diff --git a/neo/d3xp/menus/MenuHandler_Shell.cpp b/neo/d3xp/menus/MenuHandler_Shell.cpp
+index 40010ed..8b6445c 100644
+--- a/neo/d3xp/menus/MenuHandler_Shell.cpp
++++ b/neo/d3xp/menus/MenuHandler_Shell.cpp
+@@ -700,6 +700,14 @@ idMenuHandler_Shell::ActivateMenu
+ */
+ void idMenuHandler_Shell::ActivateMenu( bool show )
+ {
++#if defined( __wasm__ )
++	// The shell is a Flash file of the BFG Edition, which the 2004 demo's data does not have: active, it would be an
++	// invisible pause menu that stops the game and takes the keys. Without it there is no menu to enter.
++	if( show && ( gui == NULL || !gui->IsLoaded() ) )
++	{
++		return;
++	}
++#endif
+ 
+ 	if( show && gui != NULL && gui->IsActive() )
+ 	{
+diff --git a/neo/framework/Common_dialog.cpp b/neo/framework/Common_dialog.cpp
+index e08d7fe..0fe577f 100644
+--- a/neo/framework/Common_dialog.cpp
++++ b/neo/framework/Common_dialog.cpp
+@@ -813,6 +813,15 @@ void idCommonDialog::Init()
+ 
+ 	dialog = new( TAG_SWF ) idSWF( "dialog", NULL );
+ 	saveIndicator = new( TAG_SWF ) idSWF( "save_indicator", NULL );
++#if defined( __wasm__ )
++	// Without its Flash file (the 2004 demo's data has none) a dialog would be invisible, pause the game and take every
++	// key until answered: no dialog file means no dialogs, as when it is not created.
++	if( !dialog->IsLoaded() )
++	{
++		delete dialog;
++		dialog = NULL;
++	}
++#endif
+ 
+ #define BIND_DIALOG_CONSTANT( x ) dialog->SetGlobal( #x, x )
+ 	if( dialog != NULL )

@@ -1,0 +1,28 @@
+diff --git a/external/vulkancts/modules/vulkan/ycbcr/vktYCbCrUtil.cpp b/external/vulkancts/modules/vulkan/ycbcr/vktYCbCrUtil.cpp
+index 8325006..6399949 100644
+--- a/external/vulkancts/modules/vulkan/ycbcr/vktYCbCrUtil.cpp
++++ b/external/vulkancts/modules/vulkan/ycbcr/vktYCbCrUtil.cpp
+@@ -1562,9 +1562,9 @@ tcu::Interval reconstructLinearXChromaSample(const tcu::FloatFormat &filteringFo
+         offset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? (i % 2 == 0 ? 0.0 : 0.5) : (i % 2 == 0 ? 0.25 : 0.75);
+ 
+     const tcu::Interval A(filteringFormat.roundOut(
+-        a * lookupWrapped(access, conversionFormat, addressModeU, addressModeV, tcu::IVec2(subI, j)), false));
++        (offset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? 1.0 - a : a) * lookupWrapped(access, conversionFormat, addressModeU, addressModeV, tcu::IVec2(subI, j)), false));
+     const tcu::Interval B(filteringFormat.roundOut(
+-        (1.0 - a) * lookupWrapped(access, conversionFormat, addressModeU, addressModeV, tcu::IVec2(subI + 1, j)),
++        (offset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? a : 1.0 - a) * lookupWrapped(access, conversionFormat, addressModeU, addressModeV, tcu::IVec2(subI + 1, j)),
+         false));
+     return filteringFormat.roundOut(A + B, false);
+ }
+@@ -1583,9 +1583,9 @@ tcu::Interval reconstructLinearXYChromaSample(const tcu::FloatFormat &filteringF
+                          (j % 2 == 0 ? divFloor(j, 2) - 1 : divFloor(j, 2));
+ 
+     const double a =
+-        xOffset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? (i % 2 == 0 ? 0.0 : 0.5) : (i % 2 == 0 ? 0.25 : 0.75);
++        xOffset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? (i % 2 == 0 ? 0.0 : 0.5) : (i % 2 == 0 ? 0.75 : 0.25);
+     const double b =
+-        yOffset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? (j % 2 == 0 ? 0.0 : 0.5) : (j % 2 == 0 ? 0.25 : 0.75);
++        yOffset == vk::VK_CHROMA_LOCATION_COSITED_EVEN ? (j % 2 == 0 ? 0.0 : 0.5) : (j % 2 == 0 ? 0.75 : 0.25);
+ 
+     return linearSample(access, conversionFormat, filteringFormat, addressModeU, addressModeV, tcu::IVec2(subI, subJ),
+                         a, b);

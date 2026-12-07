@@ -1,0 +1,14 @@
+diff --git a/libs/bluevk/CMakeLists.txt b/libs/bluevk/CMakeLists.txt
+index 9e7ee651..f7f583ec 100644
+--- a/libs/bluevk/CMakeLists.txt
++++ b/libs/bluevk/CMakeLists.txt
+@@ -15,6 +15,9 @@ elseif (APPLE)
+     set(SRCS ${SRCS} src/BlueVKDarwin.cpp)
+ elseif (LINUX OR ANDROID)
+     set(SRCS ${SRCS} src/BlueVKLinuxAndroid.cpp)
++elseif (WASM)
++    # Twilight: the program imports its vkGetInstanceProcAddr, the loader's entry point (src/BlueVKTwilight.cpp).
++    set(SRCS ${SRCS} src/BlueVKTwilight.cpp)
+ else()
+     message(FATAL_ERROR "Platform not supported. BlueVK supports Linux, Android, MacOS X, and Windows.")
+ endif()

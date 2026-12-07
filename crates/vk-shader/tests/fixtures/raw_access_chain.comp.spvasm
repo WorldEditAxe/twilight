@@ -1,0 +1,58 @@
+; OpRawAccessChainNV (SPV_NV_raw_access_chains): a 16-bit vector loaded per component, a byte scalar stored per element, a
+; 64-bit scalar loaded with no robustness operand.
+               OpCapability Shader
+               OpCapability Int8
+               OpCapability Int16
+               OpCapability Int64
+               OpCapability RawAccessChainsNV
+               OpExtension "SPV_NV_raw_access_chains"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %gl_LocalInvocationID %inputBuffer %outputBuffer
+               OpExecutionMode %main LocalSize 32 1 1
+               OpDecorate %gl_LocalInvocationID BuiltIn LocalInvocationId
+               OpDecorate %TypeStructUint Block
+               OpMemberDecorate %TypeStructUint 0 Offset 0
+               OpDecorate %outputBuffer DescriptorSet 1
+               OpDecorate %outputBuffer Binding 0
+               OpDecorate %inputBuffer DescriptorSet 0
+               OpDecorate %inputBuffer Binding 0
+       %void = OpTypeVoid
+       %uint = OpTypeInt 32 0
+      %short = OpTypeInt 16 1
+      %ulong = OpTypeInt 64 0
+      %uchar = OpTypeInt 8 0
+    %v2short = OpTypeVector %short 2
+     %v3uint = OpTypeVector %uint 3
+         %fn = OpTypeFunction %void
+%_ptr_Input_v3uint = OpTypePointer Input %v3uint
+%_ptr_Input_uint = OpTypePointer Input %uint
+%gl_LocalInvocationID = OpVariable %_ptr_Input_v3uint Input
+%TypeStructUint = OpTypeStruct %uint
+%TypePointerBuffer = OpTypePointer StorageBuffer %TypeStructUint
+%_ptr_Storage_v2short = OpTypePointer StorageBuffer %v2short
+%_ptr_Storage_uchar = OpTypePointer StorageBuffer %uchar
+%_ptr_Storage_ulong = OpTypePointer StorageBuffer %ulong
+%outputBuffer = OpVariable %TypePointerBuffer StorageBuffer
+%inputBuffer = OpVariable %TypePointerBuffer StorageBuffer
+     %uint_0 = OpConstant %uint 0
+     %uint_4 = OpConstant %uint 4
+     %uint_8 = OpConstant %uint 8
+    %uint_16 = OpConstant %uint 16
+       %main = OpFunction %void None %fn
+  %mainLabel = OpLabel
+    %localPtr = OpAccessChain %_ptr_Input_uint %gl_LocalInvocationID %uint_0
+      %local = OpLoad %uint %localPtr
+    %pointer = OpRawAccessChainNV %_ptr_Storage_v2short %inputBuffer %uint_16 %local %uint_4 RobustnessPerComponentNV
+      %value = OpLoad %v2short %pointer Aligned 2
+         %x = OpCompositeExtract %short %value 0
+         %y = OpCompositeExtract %short %value 1
+       %sum = OpIAdd %short %x %y
+     %store = OpUConvert %uchar %sum
+%storePointer = OpRawAccessChainNV %_ptr_Storage_uchar %outputBuffer %uint_8 %local %uint_4 RobustnessPerElementNV
+               OpStore %storePointer %store Aligned 1
+%widePointer = OpRawAccessChainNV %_ptr_Storage_ulong %inputBuffer %uint_0 %uint_0 %uint_8
+       %wide = OpLoad %ulong %widePointer Aligned 8
+%wideStorePtr = OpRawAccessChainNV %_ptr_Storage_ulong %outputBuffer %uint_8 %local %uint_0
+               OpStore %wideStorePtr %wide Aligned 8
+               OpReturn
+               OpFunctionEnd

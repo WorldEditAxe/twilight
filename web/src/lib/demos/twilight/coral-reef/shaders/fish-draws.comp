@@ -1,0 +1,21 @@
+#version 450
+// After fish.comp: the length of each list of visible fish becomes the instance count of its indirect draw, so the
+// number of fish drawn never passes through the CPU.
+
+layout(local_size_x = 16) in;
+
+struct DrawIndexedIndirect {       // VkDrawIndexedIndirectCommand
+	uint indexCount;
+	uint instanceCount;
+	uint firstIndex;
+	int vertexOffset;
+	uint firstInstance;
+};
+
+layout(set = 0, binding = 3) readonly buffer Counts { uint counts[]; };
+layout(set = 0, binding = 5) buffer Draws { DrawIndexedIndirect draws[]; };
+
+void main() {
+	uint list = gl_GlobalInvocationID.x;
+	draws[list].instanceCount = counts[list];
+}

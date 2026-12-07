@@ -1,0 +1,3 @@
+{ "id": "freecad", "title": "FreeCAD 1.1 (EngineBlock.FCStd, orbiting camera, Qt 6 / Coin3D, OpenGL compatibility profile)", "apis": ["gl"], "size": [1280, 720],
+  "frames": { "warmup": 100, "measure": 600 }, "timeout": 420, 
+  "bytes": 820812280, "license": "LGPL-2.1+ (FreeCAD)", "tags": ["app"] }

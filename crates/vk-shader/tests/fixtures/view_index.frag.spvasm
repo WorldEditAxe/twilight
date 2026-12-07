@@ -1,0 +1,25 @@
+               OpCapability Shader
+               OpCapability MultiView
+               OpExtension "SPV_KHR_multiview"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint Fragment %main "main" %view %out
+               OpExecutionMode %main OriginUpperLeft
+               OpDecorate %view BuiltIn ViewIndex
+               OpDecorate %view Flat
+               OpDecorate %out Location 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+       %uint = OpTypeInt 32 0
+         %v4 = OpTypeVector %uint 4
+   %p_uint_in = OpTypePointer Input %uint
+       %view = OpVariable %p_uint_in Input
+   %p_v4_out = OpTypePointer Output %v4
+        %out = OpVariable %p_v4_out Output
+     %uint_0 = OpConstant %uint 0
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+          %i = OpLoad %uint %view
+          %c = OpCompositeConstruct %v4 %i %uint_0 %uint_0 %i
+               OpStore %out %c
+               OpReturn
+               OpFunctionEnd

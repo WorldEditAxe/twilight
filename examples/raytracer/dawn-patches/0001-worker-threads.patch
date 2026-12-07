@@ -1,0 +1,49 @@
+diff --git a/src/dawn/platform/DawnPlatform.cpp b/src/dawn/platform/DawnPlatform.cpp
+index ad564a8ff..15a9bf9dc 100644
+--- a/src/dawn/platform/DawnPlatform.cpp
++++ b/src/dawn/platform/DawnPlatform.cpp
+@@ -27,7 +27,11 @@
+ 
+ #include "dawn/platform/DawnPlatform.h"
+ 
++#include <algorithm>
++#include <cstdio>
++#include <cstdlib>
+ #include <memory>
++#include <thread>
+ 
+ #include "src/dawn/platform/WorkerThread.h"
+ #include "src/utils/assert.h"
+@@ -88,7 +92,31 @@ dawn::platform::CachingInterface* Platform::GetCachingInterface() {
+ }
+ 
+ std::unique_ptr<dawn::platform::WorkerTaskPool> Platform::CreateWorkerTaskPool() {
+-    return WorkerTaskPool::CreateDawnDefault(AsyncWorkerThreadPool::kDefaultTaskHandlingJobCount);
++    // Twilight: pipelines compile on these threads (a game asks for dozens of heavy ones at once, and each takes seconds
++    // and up to a gigabyte in the driver), so the pool follows the machine: half the hardware threads, and one thread for
++    // each 2.5 GiB of RAM, 2 to 8; TWILIGHT_DAWN_WORKERS=n sets it.
++    uint32_t count = AsyncWorkerThreadPool::kDefaultTaskHandlingJobCount;
++    const char* env = std::getenv("TWILIGHT_DAWN_WORKERS");
++    if (env != nullptr && std::atoi(env) > 0) {
++        count = static_cast<uint32_t>(std::min(std::atoi(env), 64));
++    } else {
++        uint32_t threads = std::thread::hardware_concurrency() / 2;
++        uint64_t mem_kib = 0;
++        if (FILE* f = std::fopen("/proc/meminfo", "r")) {
++            char line[128];
++            while (std::fgets(line, sizeof(line), f) != nullptr) {
++                if (std::sscanf(line, "MemTotal: %lu kB", &mem_kib) == 1) {
++                    break;
++                }
++            }
++            std::fclose(f);
++        }
++        if (mem_kib != 0) {
++            threads = std::min<uint32_t>(threads, static_cast<uint32_t>(mem_kib / (2560u * 1024u)));
++        }
++        count = std::clamp<uint32_t>(threads, count, 8);
++    }
++    return WorkerTaskPool::CreateDawnDefault(count);
+ }
+ 
+ std::unique_ptr<dawn::platform::WorkerTaskPool> WorkerTaskPool::CreateDawnDefault(

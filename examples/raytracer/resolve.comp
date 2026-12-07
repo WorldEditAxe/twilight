@@ -1,0 +1,23 @@
+#version 460 core
+// Divides the accumulated samples, tone maps (ACES fit) and writes sRGB into an RGBA8 image.
+layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
+
+layout(rgba8, binding = 0) uniform writeonly image2D out_img;
+layout(std430, binding = 4) readonly buffer Accum { vec4 accum[]; };
+layout(location = 0) uniform ivec2 u_size;
+
+vec3 aces(vec3 x) {
+    return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
+vec3 srgb(vec3 c) {
+    return mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), c));
+}
+
+void main() {
+    ivec2 px = ivec2(gl_GlobalInvocationID.xy);
+    if (px.x >= u_size.x || px.y >= u_size.y) return;
+    vec4 a = accum[px.y * u_size.x + px.x];
+    vec3 c = a.rgb / max(a.a, 1.0);
+    imageStore(out_img, px, vec4(srgb(aces(c)), 1.0));
+}

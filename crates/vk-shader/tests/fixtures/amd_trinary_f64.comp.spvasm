@@ -1,0 +1,51 @@
+; FMin3AMD, FMax3AMD and FMid3AMD on doubles (the CTS's `spirv_assembly.instruction.compute.amd_trinary_minmax.*.f64.*`):
+; the double `min` and `max` of the 64-bit emulation, not those of the two words that hold a double.
+               OpCapability Shader
+               OpCapability Float64
+               OpExtension "SPV_AMD_shader_trinary_minmax"
+          %1 = OpExtInstImport "SPV_AMD_shader_trinary_minmax"
+               OpMemoryModel Logical GLSL450
+               OpEntryPoint GLCompute %main "main" %buf
+               OpExecutionMode %main LocalSize 1 1 1
+               OpDecorate %block Block
+               OpMemberDecorate %block 0 Offset 0
+               OpMemberDecorate %block 1 Offset 8
+               OpMemberDecorate %block 2 Offset 16
+               OpMemberDecorate %block 3 Offset 24
+               OpMemberDecorate %block 4 Offset 32
+               OpMemberDecorate %block 5 Offset 40
+               OpDecorate %buf DescriptorSet 0
+               OpDecorate %buf Binding 0
+       %void = OpTypeVoid
+         %fn = OpTypeFunction %void
+     %double = OpTypeFloat 64
+        %int = OpTypeInt 32 1
+      %block = OpTypeStruct %double %double %double %double %double %double
+        %ptr = OpTypePointer StorageBuffer %block
+       %pd = OpTypePointer StorageBuffer %double
+        %buf = OpVariable %ptr StorageBuffer
+         %c0 = OpConstant %int 0
+         %c1 = OpConstant %int 1
+         %c2 = OpConstant %int 2
+         %c3 = OpConstant %int 3
+         %c4 = OpConstant %int 4
+         %c5 = OpConstant %int 5
+       %main = OpFunction %void None %fn
+      %entry = OpLabel
+         %pa = OpAccessChain %pd %buf %c0
+          %a = OpLoad %double %pa
+         %pb = OpAccessChain %pd %buf %c1
+          %b = OpLoad %double %pb
+         %pc = OpAccessChain %pd %buf %c2
+          %c = OpLoad %double %pc
+        %lo = OpExtInst %double %1 FMin3AMD %a %b %c
+        %hi = OpExtInst %double %1 FMax3AMD %a %b %c
+        %mid = OpExtInst %double %1 FMid3AMD %a %b %c
+         %p3 = OpAccessChain %pd %buf %c3
+               OpStore %p3 %lo
+         %p4 = OpAccessChain %pd %buf %c4
+               OpStore %p4 %hi
+         %p5 = OpAccessChain %pd %buf %c5
+               OpStore %p5 %mid
+               OpReturn
+               OpFunctionEnd
