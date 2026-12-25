@@ -851,6 +851,9 @@ pub struct PullAttribData {
     pub limit: u64,
 }
 
+/// The vertex attributes the pull parameters have room for (locations `0..MAX_VERTEX_ATTRIBS`).
+pub const MAX_VERTEX_ATTRIBS: u32 = gl_shader::compat::GENERIC_VERTEX_ATTRIBS;
+
 /// The values of the pull parameters of one draw.
 #[derive(Clone, Debug, Default)]
 pub struct PullParams {

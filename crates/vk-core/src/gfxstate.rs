@@ -50,13 +50,21 @@ impl VertexInput {
 
     /// Whether the attributes at `inputs` come from more buffer slots (a binding takes one slot for each part of its
     /// buffer the attributes are fetched from, see [`VertexLayout`]) or are more than a WebGPU vertex stage takes
-    /// (`max_buffers` buffers, `max_attributes` attributes): the pulled vertex stage fetches them from storage buffers.
+    /// (`max_buffers` buffers, `max_attributes` attributes, whose locations are below that number): the pulled vertex stage fetches them
+    /// from storage buffers.
     pub fn exceeds_vertex_limits(&self, inputs: &[u32], max_buffers: usize, max_attributes: usize, dynamic_stride: bool) -> bool {
-        if self.attributes.iter().filter(|a| inputs.contains(&a.location)).count() > max_attributes {
+        if locations_exceed(inputs, max_attributes) {
             return true;
         }
         VertexLayout::exceeds_slots(inputs, &self.bindings, &self.attributes, dynamic_stride, max_buffers).unwrap_or(false)
     }
+}
+
+/// Whether a vertex shader that reads `inputs` has one at a location WebGPU's vertex stage does not have (its locations are below
+/// `maxVertexAttributes`, so more inputs than that have one too). It counts without a description as well: an input no attribute
+/// describes is given a default value at its location.
+pub fn locations_exceed(inputs: &[u32], max_attributes: usize) -> bool {
+    inputs.iter().any(|&l| l as usize >= max_attributes)
 }
 
 /// `VK_EXT_discard_rectangles`: the mode and the rectangles (all of them when the pipeline states them) of the pipeline, and how
@@ -510,6 +518,31 @@ mod tests {
         assert!(input(VK_FORMAT_R16_SINT, 1).needs_reinterpret(&[(0, SampleKind::Sint)]));
         // (An attribute the shader does not read does not count.)
         assert!(!input(VK_FORMAT_R32_UINT, 2).needs_reinterpret(&[(1, SampleKind::Uint)]));
+    }
+
+    /// `n` attributes from `n` bindings, the first at location `first`.
+    fn many(first: u32, n: u32) -> VertexInput {
+        VertexInput {
+            bindings: (0..n).map(|binding| VkVertexInputBindingDescription { binding, stride: 16, inputRate: VK_VERTEX_INPUT_RATE_VERTEX }).collect(),
+            attributes: (0..n).map(|i| VkVertexInputAttributeDescription { location: first + i, binding: i, format: VK_FORMAT_R32G32B32A32_SFLOAT, offset: 0 }).collect(),
+            divisors: Vec::new(),
+        }
+    }
+
+    #[test]
+    fn locations_past_the_vertex_stage_are_pulled() {
+        let all: Vec<u32> = (0..32).collect();
+        assert!(!many(0, 16).exceeds_vertex_limits(&all[..16], 32, 16, false));
+        assert!(many(0, 17).exceeds_vertex_limits(&all[..17], 32, 16, false));
+        assert!(many(0, 32).exceeds_vertex_limits(&all, 32, 16, false));
+        // One attribute is within the count, its location is not.
+        assert!(!many(15, 1).exceeds_vertex_limits(&[15], 8, 16, false));
+        assert!(many(16, 1).exceeds_vertex_limits(&[16], 8, 16, false));
+        // An input nothing describes takes a location too, an attribute the shader does not read takes none.
+        assert!(many(0, 1).exceeds_vertex_limits(&[0, 20], 8, 16, false));
+        assert!(!many(0, 32).exceeds_vertex_limits(&[0], 8, 16, false));
+        // (A device with more attributes fetches them itself.)
+        assert!(!many(0, 32).exceeds_vertex_limits(&all, 32, 32, false));
     }
 
     #[test]

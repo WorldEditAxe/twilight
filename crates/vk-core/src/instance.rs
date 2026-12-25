@@ -1030,9 +1030,10 @@ fn compute_limits(adapter: &SharedAdapter, features: Features) -> VkPhysicalDevi
     o.maxDescriptorSetSampledImages = o.maxPerStageDescriptorSampledImages * 6;
     o.maxDescriptorSetStorageImages = (o.maxPerStageDescriptorStorageImages * 6).max(SET_STORAGE_IMAGES);
     o.maxDescriptorSetInputAttachments = o.maxPerStageDescriptorInputAttachments;
-    o.maxVertexInputAttributes = l.max_vertex_attributes as u32;
-    // (A draw with more bindings than WebGPU takes is pulled: the vertex stage fetches the attributes itself.)
-    o.maxVertexInputBindings = 16;
+    // (A draw with more attributes, a higher location or more bindings than WebGPU takes is pulled: the vertex stage fetches the
+    // attributes itself, see `VertexInput::exceeds_vertex_limits`. 32 of each is what Direct3D 11 has.)
+    o.maxVertexInputAttributes = vk_shader::MAX_VERTEX_ATTRIBS;
+    o.maxVertexInputBindings = vk_shader::MAX_VERTEX_ATTRIBS;
     o.maxVertexInputAttributeOffset = (l.max_vertex_buffer_array_stride as u32).saturating_sub(1);
     o.maxVertexInputBindingStride = l.max_vertex_buffer_array_stride as u32;
     // (Vulkan's 64 components are the 16 variables of every WebGPU device. Past 16 one variable stays for the emulation's varyings.)
@@ -1235,6 +1236,8 @@ mod tests {
         let l = p.limits;
         assert_eq!(l.maxImageDimension2D, 8192);
         assert_eq!(l.maxBoundDescriptorSets, 32);
+        // more than the adapter's 16 vertex attributes: the vertex stage fetches the rest
+        assert_eq!((l.maxVertexInputAttributes, l.maxVertexInputBindings), (32, 32));
         assert_eq!(l.maxPushConstantsSize, 256);
         assert_eq!(l.minUniformBufferOffsetAlignment, 256);
         // the state buffer and the uniform blocks past the uniform buffers cost storage buffers per stage (4 is the minimum)

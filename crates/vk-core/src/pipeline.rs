@@ -5673,13 +5673,13 @@ impl Pipeline {
         };
         // Create the default variant now so that errors show up at pipeline creation. (Not for a vertex input no WebGPU vertex
         // stage takes, a 64-bit attribute or more buffers or attributes than it has: the draws of such a pipeline are pulled,
-        // and a pipeline with a vertex state of its own would not be valid.)
+        // and a pipeline with a vertex state of its own would not be valid. The locations are the shader's, also when the vertex
+        // input is dynamic.)
         let limits = dev.adapter.limits();
-        let pulled_only = !g.dynamic.vertex_input
-            && g.static_input.as_ref().is_some_and(|vi| {
-                vi.needs_pull(&g.vs_inputs)
-                    || vi.exceeds_vertex_limits(&g.vs_inputs, limits.max_vertex_buffers as usize, limits.max_vertex_attributes as usize, g.dynamic.vertex_stride)
-            });
+        let (max_buffers, max_attributes) = (limits.max_vertex_buffers as usize, limits.max_vertex_attributes as usize);
+        let pulled_only = (g.tess.is_none() && crate::gfxstate::locations_exceed(&g.vs_inputs, max_attributes))
+            || (!g.dynamic.vertex_input
+                && g.static_input.as_ref().is_some_and(|vi| vi.needs_pull(&g.vs_inputs) || vi.exceeds_vertex_limits(&g.vs_inputs, max_buffers, max_attributes, g.dynamic.vertex_stride)));
         if !pulled_only {
             g.variant(dev, &VariantKey::default_for(&g), &g.layout);
         }
